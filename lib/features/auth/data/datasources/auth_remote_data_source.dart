@@ -1,8 +1,14 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
 import '../../../../core/observers/logger.dart';
 
 abstract class AuthRemoteDataSource {
+  Future<void> signUp({
+    required String name,
+    required String email,
+    required String password,
+  });
   Future<void> signIn({
     required String email,
     required String password,
@@ -13,10 +19,39 @@ abstract class AuthRemoteDataSource {
 
 class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   final FirebaseAuth firebaseAuth;
+  final FirebaseFirestore firebaseFirestore;
 
   AuthRemoteDataSourceImpl({
     required this.firebaseAuth,
+    required this.firebaseFirestore,
   });
+
+  @override
+  Future<void> signUp({
+    required String name,
+    required String email,
+    required String password,
+  }) async {
+    try {
+      Logger.info(
+          'signUp params: name $name, email $email, password $password');
+
+      final result = await firebaseAuth.createUserWithEmailAndPassword(
+        email: email,
+        password: password,
+      );
+      Logger.success('signUp result: $result');
+
+      await firebaseFirestore.collection('users').doc(result.user!.uid).set({
+        'name': name,
+        'email': email,
+      });
+    } catch (error) {
+      Logger.error('signUp error: $error');
+
+      rethrow;
+    }
+  }
 
   @override
   Future<void> signIn({

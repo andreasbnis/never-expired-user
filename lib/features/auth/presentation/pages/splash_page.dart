@@ -14,6 +14,7 @@ import '../../../../shared/extensions/context_parsing.dart';
 import '../../../../shared/extensions/object_parsing.dart';
 import '../../../../shared/extensions/router_parsing.dart';
 import '../../../../shared/widgets/logo/app_logo_widget.dart';
+import '../../../locale/presentation/cubit/locale/locale_cubit.dart';
 import '../../domain/usecases/check_sign_in_status_use_case.dart';
 import '../cubit/yaml/yaml_cubit.dart';
 
@@ -34,11 +35,16 @@ class _SplashPageState extends State<SplashPage> {
 
   Future<void> _init() async {
     try {
-      // get yaml
-      await BlocProvider.of<YamlCubit>(context).getYaml();
+      await Future.wait([
+        // init locale
+        BlocProvider.of<LocaleCubit>(context).init(),
 
-      // delay 1 seconds
-      await Future.delayed(const Duration(seconds: 1));
+        // get yaml
+        BlocProvider.of<YamlCubit>(context).getYaml(),
+
+        // delay 1 seconds
+        Future.delayed(const Duration(seconds: 1)),
+      ]);
 
       // check login status
       final isLogin = await _onCheckLoginStatus();
@@ -55,7 +61,7 @@ class _SplashPageState extends State<SplashPage> {
     } catch (error) {
       sl<ToastInfo>().showToast(
         type: ToastType.error,
-        message: error.errorMessage,
+        message: error.message,
       );
 
       Logger.error('_init error: $error');
@@ -88,7 +94,7 @@ class _SplashPageState extends State<SplashPage> {
               ),
             ),
             Positioned(
-              bottom: SizeConfig.verticalPadding,
+              bottom: SizeConfig.bottomPadding,
               child: SizedBox(
                 width: context.width,
                 child: BlocBuilder<YamlCubit, YamlState>(

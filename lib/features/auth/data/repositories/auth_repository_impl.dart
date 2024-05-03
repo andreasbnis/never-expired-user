@@ -15,6 +15,32 @@ class AuthRepositoryImpl implements AuthRepository {
   });
 
   @override
+  Future<void> signUp({
+    required String name,
+    required String email,
+    required String password,
+  }) async {
+    if (await networkInfo.isConnected) {
+      try {
+        await authRemoteDataSource.signUp(
+          name: name,
+          email: email,
+          password: password,
+        );
+      } on FirebaseAuthException catch (error) {
+        throw AuthException(
+          code: error.code,
+          message: error.message,
+        );
+      } catch (_) {
+        throw const ServerException();
+      }
+    } else {
+      throw const NetworkException();
+    }
+  }
+
+  @override
   Future<void> signIn({
     required String email,
     required String password,

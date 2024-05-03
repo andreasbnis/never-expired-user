@@ -3,15 +3,19 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 
 import 'core/observers/bloc_observer_info.dart';
 import 'core/observers/firebase_crashlytics_core.dart';
 import 'core/routers/router_info.dart';
 import 'features/auth/presentation/cubit/yaml/yaml_cubit.dart';
+import 'features/locale/presentation/cubit/locale/locale_cubit.dart';
 import 'firebase_options.dart';
 import 'service_locator.dart' as di;
 import 'service_locator.dart';
 import 'shared/configs/theme_config.dart';
+import 'shared/extensions/locale_parsing.dart';
 import 'shared/widgets/loadings/cubit/full_screen_loading/full_screen_loading_cubit.dart';
 import 'shared/widgets/loadings/full_screen_loading_widget.dart';
 
@@ -61,26 +65,44 @@ class MainApp extends StatelessWidget {
         BlocProvider(
           create: (context) => di.sl<YamlCubit>(),
         ),
+        BlocProvider(
+          create: (context) => di.sl<LocaleCubit>(),
+        ),
       ],
-      child: MaterialApp.router(
-        routeInformationParser: RouterInfo.router.routeInformationParser,
-        routerDelegate: RouterInfo.router.routerDelegate,
-        routeInformationProvider: RouterInfo.router.routeInformationProvider,
-        theme: ThemeConfig.light,
-        builder: (context, child) {
-          return Stack(
-            children: [
-              child!,
-              BlocBuilder<FullScreenLoadingCubit, FullScreenLoadingState>(
-                builder: (context, state) {
-                  if (state is ShowFullScreenLoading) {
-                    return const FullScreenLoadingWidget();
-                  }
-
-                  return const SizedBox.shrink();
-                },
-              )
+      child: BlocBuilder<LocaleCubit, LocaleState>(
+        builder: (context, state) {
+          return MaterialApp.router(
+            routeInformationParser: RouterInfo.router.routeInformationParser,
+            routerDelegate: RouterInfo.router.routerDelegate,
+            routeInformationProvider:
+                RouterInfo.router.routeInformationProvider,
+            theme: ThemeConfig.light,
+            supportedLocales: SupportLocale.values.map((e) {
+              return e.locale;
+            }).toList(),
+            locale: state.locale,
+            localizationsDelegates: const [
+              AppLocalizations.delegate,
+              GlobalMaterialLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
             ],
+            builder: (context, child) {
+              return Stack(
+                children: [
+                  child!,
+                  BlocBuilder<FullScreenLoadingCubit, FullScreenLoadingState>(
+                    builder: (context, state) {
+                      if (state is ShowFullScreenLoading) {
+                        return const FullScreenLoadingWidget();
+                      }
+
+                      return const SizedBox.shrink();
+                    },
+                  )
+                ],
+              );
+            },
           );
         },
       ),

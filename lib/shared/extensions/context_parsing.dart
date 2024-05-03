@@ -1,9 +1,8 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import '../../core/utils/bottom_sheet_info.dart';
-import '../../core/utils/dialog_info.dart';
 import '../../service_locator.dart';
 import '../widgets/loadings/cubit/full_screen_loading/full_screen_loading_cubit.dart';
 
@@ -33,13 +32,6 @@ extension ContextParsing on BuildContext {
   Future<T?> showDialog<T>({
     required Widget child,
   }) async {
-    if (kIsWeb) {
-      return await sl<DialogInfo>().show(
-        context: this,
-        child: child,
-      );
-    }
-
     return await sl<BottomSheetInfo>().showMaterialModal(
       context: this,
       child: child,
@@ -52,5 +44,9 @@ extension ContextParsing on BuildContext {
 
   void get hideFullScreenLoading {
     BlocProvider.of<FullScreenLoadingCubit>(this).hide();
+  }
+
+  AppLocalizations get locale {
+    return AppLocalizations.of(this)!;
   }
 }

@@ -5,7 +5,7 @@ extension CustomExceptionParsing on CustomException {
   String get errorMessage {
     Logger.info('CustomExceptionParsing errorMessage: $this');
 
-    if (message != null || message!.isNotEmpty) {
+    if (message != null && message!.isNotEmpty) {
       return message.toString();
     }
 

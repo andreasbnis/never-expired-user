@@ -3,8 +3,8 @@ import 'package:flutter/material.dart';
 import '../../configs/text_style_config.dart';
 import 'button_widget.dart';
 
-class SmallButtonWidget extends ButtonWidget {
-  SmallButtonWidget({
+class SmallTextButtonWidget extends ButtonWidget {
+  SmallTextButtonWidget({
     super.key,
     super.child,
     super.onTap,

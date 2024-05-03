@@ -16,13 +16,13 @@ class RouterInfo {
     routes: [
       RouteConfig.splash.router(),
       RouteConfig.onboarding.router(),
-      RouteConfig.signIn.router(
+      RouteConfig.signUp.router(
         routes: [
-          RouteConfig.forgotPassword.router(),
-          RouteConfig.privacyPolicySignIn.router(),
-          RouteConfig.signUp.router(
+          RouteConfig.privacyPolicySignUp.router(),
+          RouteConfig.signIn.router(
             routes: [
-              RouteConfig.privacyPolicySignUp.router(),
+              RouteConfig.forgotPassword.router(),
+              RouteConfig.privacyPolicySignIn.router(),
             ],
           ),
         ],

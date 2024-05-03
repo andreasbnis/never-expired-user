@@ -3,6 +3,7 @@ import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:get_it/get_it.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'core/networks/network_info.dart';
 import 'core/observers/firebase_analytics_observer_info.dart';
@@ -21,8 +22,15 @@ import 'features/auth/domain/usecases/check_sign_in_status_use_case.dart';
 import 'features/auth/domain/usecases/get_yaml_usecase.dart';
 import 'features/auth/domain/usecases/sign_in_use_case.dart';
 import 'features/auth/domain/usecases/sign_out_use_case.dart';
+import 'features/auth/domain/usecases/sign_up_usecase.dart';
 import 'features/auth/presentation/cubit/onboarding/onboarding_cubit.dart';
 import 'features/auth/presentation/cubit/yaml/yaml_cubit.dart';
+import 'features/locale/data/datasources/locale_local_datasource.dart';
+import 'features/locale/data/repositories/locale_repository_impl.dart';
+import 'features/locale/domain/repositories/locale_repository.dart';
+import 'features/locale/domain/usecases/get_locale_usecase.dart';
+import 'features/locale/domain/usecases/set_locale_usecase.dart';
+import 'features/locale/presentation/cubit/locale/locale_cubit.dart';
 import 'shared/widgets/loadings/cubit/full_screen_loading/full_screen_loading_cubit.dart';
 
 final sl = GetIt.instance;
@@ -33,6 +41,8 @@ Future<void> init() async {
   await _core();
 
   await _shared();
+
+  await _locale();
 
   await _auth();
 }
@@ -56,6 +66,12 @@ Future<void> _extnernal() async {
   // FirebaseAuth
   sl.registerLazySingleton<FirebaseAuth>(() {
     return FirebaseAuth.instance;
+  });
+
+  // shared preferences
+  final sharedPreferences = await SharedPreferences.getInstance();
+  sl.registerLazySingleton<SharedPreferences>(() {
+    return sharedPreferences;
   });
 }
 
@@ -106,11 +122,48 @@ Future<void> _shared() async {
   });
 }
 
+Future<void> _locale() async {
+  // datasources
+  sl.registerLazySingleton<LocaleLocalDataSource>(() {
+    return LocaleLocalDataSourceImpl(
+      sharedPreferences: sl(),
+    );
+  });
+
+  // repositories
+  sl.registerLazySingleton<LocaleRepository>(() {
+    return LocaleRepositoryImpl(
+      localeLocalDataSource: sl(),
+    );
+  });
+
+  // usecases
+  sl.registerLazySingleton<GetLocaleUseCase>(() {
+    return GetLocaleUseCase(
+      localeRepository: sl(),
+    );
+  });
+  sl.registerLazySingleton<SetLocaleUseCase>(() {
+    return SetLocaleUseCase(
+      localeRepository: sl(),
+    );
+  });
+
+  // cubit
+  sl.registerFactory<LocaleCubit>(() {
+    return LocaleCubit(
+      getLocaleUseCase: sl(),
+      setLocaleUseCase: sl(),
+    );
+  });
+}
+
 Future<void> _auth() async {
   // data source
   sl.registerLazySingleton<AuthRemoteDataSource>(() {
     return AuthRemoteDataSourceImpl(
       firebaseAuth: sl(),
+      firebaseFirestore: sl(),
     );
   });
   sl.registerLazySingleton<ConfigLocalDataSource>(() {
@@ -133,6 +186,11 @@ Future<void> _auth() async {
   // use case
   sl.registerLazySingleton<CheckSignInStatusUseCase>(() {
     return CheckSignInStatusUseCase(
+      authRepository: sl(),
+    );
+  });
+  sl.registerLazySingleton<SignUpUseCase>(() {
+    return SignUpUseCase(
       authRepository: sl(),
     );
   });

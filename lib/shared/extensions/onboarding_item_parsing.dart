@@ -1,4 +1,7 @@
-import 'package:expiring_products_user/shared/configs/asset_path.dart';
+import 'package:flutter/material.dart';
+
+import '../configs/asset_path.dart';
+import 'context_parsing.dart';
 
 enum OnboardingItem {
   first,
@@ -7,25 +10,25 @@ enum OnboardingItem {
 }
 
 extension OnboardingItemParsing on OnboardingItem {
-  String get title {
+  String title(BuildContext context) {
     switch (this) {
       case OnboardingItem.first:
-        return 'Note the expiration date of your products';
+        return context.locale.onboardingItemFirstTitle;
       case OnboardingItem.second:
-        return 'Group your products easily';
+        return context.locale.onboardingItemSecondTitle;
       case OnboardingItem.third:
-        return 'Get expired notifications';
+        return context.locale.onboardingItemThirdTitle;
     }
   }
 
-  String get description {
+  String description(BuildContext context) {
     switch (this) {
       case OnboardingItem.first:
-        return 'You can note the expiration date of your products and get notifications when they expire.';
+        return context.locale.onboardingItemFirstDescription;
       case OnboardingItem.second:
-        return 'You can group your products by category and easily access them.';
+        return context.locale.onboardingItemSecondDescription;
       case OnboardingItem.third:
-        return 'You can get notifications when your products expire.';
+        return context.locale.onboardingItemThirdDescription;
     }
   }
 

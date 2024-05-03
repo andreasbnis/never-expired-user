@@ -24,14 +24,14 @@ extension RouterParsing on RouteConfig {
         return 'SPLASH';
       case RouteConfig.onboarding:
         return 'ONBOARDING';
-      case RouteConfig.signIn:
-        return 'SIGN_IN';
-      case RouteConfig.privacyPolicySignIn:
-        return 'PRIVACY_POLICY_SIGN_IN';
       case RouteConfig.signUp:
         return 'SIGN_UP';
       case RouteConfig.privacyPolicySignUp:
         return 'PRIVACY_POLICY_SIGN_UP';
+      case RouteConfig.signIn:
+        return 'SIGN_IN';
+      case RouteConfig.privacyPolicySignIn:
+        return 'PRIVACY_POLICY_SIGN_IN';
       case RouteConfig.forgotPassword:
         return 'FORGOT_PASSWORD';
       case RouteConfig.main:
@@ -63,16 +63,16 @@ extension RouterParsing on RouteConfig {
         return '/';
       case RouteConfig.onboarding:
         return '/onboarding';
+      case RouteConfig.signUp:
+        return '/sign-up';
+      case RouteConfig.privacyPolicySignUp:
+        return 'privacy-policy-sign-up';
       case RouteConfig.signIn:
-        return '/sign-in';
+        return 'sign-in';
       case RouteConfig.forgotPassword:
         return 'forgot-password';
       case RouteConfig.privacyPolicySignIn:
         return 'privacy-policy-sign-in';
-      case RouteConfig.signUp:
-        return 'sign-up';
-      case RouteConfig.privacyPolicySignUp:
-        return 'privacy-policy-sign-up';
       case RouteConfig.main:
         return '/main';
       case RouteConfig.searchProduct:
@@ -104,17 +104,17 @@ extension RouterParsing on RouteConfig {
         return const SplashPage();
       case RouteConfig.onboarding:
         return const OnboardingPage();
+      case RouteConfig.signUp:
+        return const SignUpPage();
+      case RouteConfig.privacyPolicySignUp:
+        final params = arguments?['params'] as WebviewPageParams?;
+
+        return WebviewPage(params: params);
       case RouteConfig.signIn:
         return const SignInPage();
       case RouteConfig.forgotPassword:
         return const ForgotPasswordPage();
       case RouteConfig.privacyPolicySignIn:
-        final params = arguments?['params'] as WebviewPageParams?;
-
-        return WebviewPage(params: params);
-      case RouteConfig.signUp:
-        return const SignUpPage();
-      case RouteConfig.privacyPolicySignUp:
         final params = arguments?['params'] as WebviewPageParams?;
 
         return WebviewPage(params: params);

@@ -1,4 +1,3 @@
-import 'package:expiring_products_user/shared/extensions/router_parsing.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
@@ -12,7 +11,9 @@ import '../../../../shared/configs/size_config.dart';
 import '../../../../shared/configs/text_style_config.dart';
 import '../../../../shared/extensions/context_parsing.dart';
 import '../../../../shared/extensions/onboarding_item_parsing.dart';
+import '../../../../shared/extensions/router_parsing.dart';
 import '../../../../shared/widgets/buttons/normal_text_icon_button_widget.dart';
+import '../../../../shared/widgets/languages/swicth_language_widget.dart';
 import '../../../../shared/widgets/logo/app_logo_widget.dart';
 import '../cubit/onboarding/onboarding_cubit.dart';
 
@@ -48,122 +49,142 @@ class _BodyState extends State<_Body> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: BlocBuilder<OnboardingCubit, OnboardingState>(
-        builder: (context, state) {
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              SizedBox(
-                height: context.height * 0.2,
-              ),
-              Padding(
-                padding: EdgeInsets.symmetric(
-                  horizontal: SizeConfig.horizontalPadding,
+      body: SafeArea(
+        child: BlocBuilder<OnboardingCubit, OnboardingState>(
+          builder: (context, state) {
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SizedBox(
+                  height: SizeConfig.topPadding,
                 ),
-                child: Column(
-                  children: [
-                    const AppLogoWidget(
-                      height: 60,
-                    ),
-                    const SizedBox(
-                      height: 20,
-                    ),
-                    AnimatedSmoothIndicator(
-                      activeIndex: state.currentItem.index,
-                      count: OnboardingItem.values.length,
-                      effect: const ExpandingDotsEffect(
-                        dotColor: ColorConfig.divider,
-                        activeDotColor: ColorConfig.black1,
-                        dotWidth: 8,
-                        dotHeight: 8,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(
-                height: 20,
-              ),
-              Expanded(
-                child: PageView(
-                  controller: _pageController,
-                  onPageChanged:
-                      BlocProvider.of<OnboardingCubit>(context).onChanged,
-                  children: OnboardingItem.values
-                      .map(
-                        (item) => Padding(
-                          padding: EdgeInsets.symmetric(
-                            horizontal: SizeConfig.horizontalPadding,
+                Padding(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: SizeConfig.horizontalPadding,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Expanded(
+                            child: SizedBox(
+                              height: context.height * 0.1,
+                            ),
                           ),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                item.title,
-                                style: TextStyleConfig.title,
-                              ),
-                              SizedBox(
-                                height: context.height * 0.05,
-                              ),
-                              Expanded(
-                                child: Center(
-                                  child: SvgPicture.asset(
-                                    item.imageSvgPath,
-                                    width: context.width * 0.7,
+                          const SwicthLanguageWidget(),
+                        ],
+                      ),
+                      const AppLogoWidget(
+                        height: 60,
+                      ),
+                      const SizedBox(
+                        height: 20,
+                      ),
+                      AnimatedSmoothIndicator(
+                        activeIndex: state.currentItem.index,
+                        count: OnboardingItem.values.length,
+                        effect: const ExpandingDotsEffect(
+                          dotColor: ColorConfig.divider,
+                          activeDotColor: ColorConfig.black1,
+                          dotWidth: 8,
+                          dotHeight: 8,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(
+                  height: 20,
+                ),
+                Expanded(
+                  child: PageView(
+                    controller: _pageController,
+                    onPageChanged:
+                        BlocProvider.of<OnboardingCubit>(context).onChanged,
+                    children: OnboardingItem.values
+                        .map(
+                          (item) => Padding(
+                            padding: EdgeInsets.symmetric(
+                              horizontal: SizeConfig.horizontalPadding,
+                            ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  item.title(context),
+                                  style: TextStyleConfig.title,
+                                ),
+                                SizedBox(
+                                  height: context.height * 0.05,
+                                ),
+                                Expanded(
+                                  child: Center(
+                                    child: SvgPicture.asset(
+                                      item.imageSvgPath,
+                                      width: context.width * 0.7,
+                                    ),
                                   ),
                                 ),
-                              ),
-                              SizedBox(
-                                height: context.height * 0.05,
-                              ),
-                              Text(
-                                item.description,
-                                textAlign: TextAlign.center,
-                                style: TextStyleConfig.description2.copyWith(
-                                  color: ColorConfig.textGrey3,
+                                SizedBox(
+                                  height: context.height * 0.05,
                                 ),
-                              ),
-                            ],
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 10,
+                                  ),
+                                  child: Text(
+                                    item.description(context),
+                                    textAlign: TextAlign.center,
+                                    style:
+                                        TextStyleConfig.description2.copyWith(
+                                      color: ColorConfig.textGrey3,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
-                        ),
-                      )
-                      .toList(),
+                        )
+                        .toList(),
+                  ),
                 ),
-              ),
-              SizedBox(
-                height: context.height * 0.05,
-              ),
-              Padding(
-                padding: EdgeInsets.symmetric(
-                  horizontal: SizeConfig.horizontalPadding,
+                SizedBox(
+                  height: context.height * 0.05,
                 ),
-                child: NormalTextIconButtonWidget(
-                  title:
-                      state.currentItem.index < OnboardingItem.values.length - 1
-                          ? 'Next'
-                          : 'Sign Up',
-                  iconData: Icons.arrow_forward_ios,
-                  onTap: () {
-                    if (state.currentItem.index <
-                        OnboardingItem.values.length - 1) {
-                      // next page
-                      _pageController.nextPage(
-                        duration: const Duration(milliseconds: 300),
-                        curve: Curves.easeInOut,
-                      );
-                    } else {
-                      // Navigate to sign up page
-                      context.goNamed(RouteConfig.signUp.name);
-                    }
-                  },
+                Padding(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: SizeConfig.horizontalPadding,
+                  ),
+                  child: NormalTextIconButtonWidget(
+                    title: state.currentItem.index <
+                            OnboardingItem.values.length - 1
+                        ? 'Next'
+                        : 'Sign Up',
+                    iconData: Icons.arrow_forward_ios,
+                    onTap: () {
+                      if (state.currentItem.index <
+                          OnboardingItem.values.length - 1) {
+                        // next page
+                        _pageController.nextPage(
+                          duration: const Duration(milliseconds: 300),
+                          curve: Curves.easeInOut,
+                        );
+                      } else {
+                        // Navigate to sign up page
+                        context.goNamed(RouteConfig.signUp.name);
+                      }
+                    },
+                  ),
                 ),
-              ),
-              SizedBox(
-                height: SizeConfig.verticalPadding,
-              ),
-            ],
-          );
-        },
+                SizedBox(
+                  height: SizeConfig.bottomPadding,
+                ),
+              ],
+            );
+          },
+        ),
       ),
     );
   }

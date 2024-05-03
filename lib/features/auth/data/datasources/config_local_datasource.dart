@@ -1,7 +1,8 @@
-import 'package:expiring_products_user/core/observers/logger.dart';
-import 'package:expiring_products_user/features/auth/data/models/yaml_model.dart';
 import 'package:flutter/services.dart';
 import 'package:yaml/yaml.dart';
+
+import '../../../../core/observers/logger.dart';
+import '../models/yaml_model.dart';
 
 abstract class ConfigLocalDataSource {
   Future<YamlModel> getYaml();

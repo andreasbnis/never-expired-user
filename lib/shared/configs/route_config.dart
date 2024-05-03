@@ -1,11 +1,11 @@
 enum RouteConfig {
   splash,
   onboarding,
+  signUp,
+  privacyPolicySignUp,
   signIn,
   forgotPassword,
   privacyPolicySignIn,
-  signUp,
-  privacyPolicySignUp,
   main,
   searchProduct,
   searchProductDetails,

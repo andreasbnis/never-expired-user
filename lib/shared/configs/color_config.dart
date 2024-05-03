@@ -26,4 +26,5 @@ class ColorConfig {
   );
 
   static const Color disable = Color(0xFFD6D4D7);
+  static const Color blue = Color(0xFF516EC9);
 }
