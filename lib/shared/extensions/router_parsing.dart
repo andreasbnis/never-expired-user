@@ -1,0 +1,165 @@
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../features/auth/presentation/pages/forgot_password_page.dart';
+import '../../features/auth/presentation/pages/onboarding_page.dart';
+import '../../features/auth/presentation/pages/sign_in_page.dart';
+import '../../features/auth/presentation/pages/sign_up_page.dart';
+import '../../features/auth/presentation/pages/splash_page.dart';
+import '../../features/main/presentation/pages/main_page.dart';
+import '../../features/product/presentation/pages/add_new_product_page.dart';
+import '../../features/product/presentation/pages/add_product_page.dart';
+import '../../features/product/presentation/pages/product_details_page.dart';
+import '../../features/product/presentation/pages/scan_product_page.dart';
+import '../../features/product/presentation/pages/search_product_page.dart';
+import '../../features/setting/presentation/pages/display_settings_page.dart';
+import '../../features/setting/presentation/pages/notification_settings_page.dart';
+import '../../features/webview/presentation/pages/webview_page.dart';
+import '../configs/route_config.dart';
+
+extension RouterParsing on RouteConfig {
+  String get name {
+    switch (this) {
+      case RouteConfig.splash:
+        return 'SPLASH';
+      case RouteConfig.onboarding:
+        return 'ONBOARDING';
+      case RouteConfig.signIn:
+        return 'SIGN_IN';
+      case RouteConfig.privacyPolicySignIn:
+        return 'PRIVACY_POLICY_SIGN_IN';
+      case RouteConfig.signUp:
+        return 'SIGN_UP';
+      case RouteConfig.privacyPolicySignUp:
+        return 'PRIVACY_POLICY_SIGN_UP';
+      case RouteConfig.forgotPassword:
+        return 'FORGOT_PASSWORD';
+      case RouteConfig.main:
+        return 'MAIN';
+      case RouteConfig.searchProduct:
+        return 'SEARCH_PRODUCT';
+      case RouteConfig.searchProductDetails:
+        return 'SEARCH_PRODUCT_DETAILS';
+      case RouteConfig.productDetails:
+        return 'PRODUCT_DETAILS';
+      case RouteConfig.scanProduct:
+        return 'SCAN_PRODUCT';
+      case RouteConfig.addProduct:
+        return 'ADD_PRODUCT';
+      case RouteConfig.addNewProduct:
+        return 'ADD_NEW_PRODUCT';
+      case RouteConfig.notificationSettings:
+        return 'NOTIFICATION_SETTINGS';
+      case RouteConfig.displaySettings:
+        return 'DISPLAY_SETTINGS';
+      case RouteConfig.privacyPolicySetting:
+        return 'PRIVACY_POLICY_SETTING';
+    }
+  }
+
+  String get path {
+    switch (this) {
+      case RouteConfig.splash:
+        return '/';
+      case RouteConfig.onboarding:
+        return '/onboarding';
+      case RouteConfig.signIn:
+        return '/sign-in';
+      case RouteConfig.forgotPassword:
+        return 'forgot-password';
+      case RouteConfig.privacyPolicySignIn:
+        return 'privacy-policy-sign-in';
+      case RouteConfig.signUp:
+        return 'sign-up';
+      case RouteConfig.privacyPolicySignUp:
+        return 'privacy-policy-sign-up';
+      case RouteConfig.main:
+        return '/main';
+      case RouteConfig.searchProduct:
+        return 'search-product';
+      case RouteConfig.searchProductDetails:
+        return 'search-product-details';
+      case RouteConfig.productDetails:
+        return 'product-details';
+      case RouteConfig.scanProduct:
+        return 'scan-product';
+      case RouteConfig.addProduct:
+        return 'add-product';
+      case RouteConfig.addNewProduct:
+        return 'add-new-product';
+      case RouteConfig.notificationSettings:
+        return 'notification-settings';
+      case RouteConfig.displaySettings:
+        return 'display-settings';
+      case RouteConfig.privacyPolicySetting:
+        return 'privacy-policy-setting';
+    }
+  }
+
+  Widget widget({
+    Map? arguments,
+  }) {
+    switch (this) {
+      case RouteConfig.splash:
+        return const SplashPage();
+      case RouteConfig.onboarding:
+        return const OnboardingPage();
+      case RouteConfig.signIn:
+        return const SignInPage();
+      case RouteConfig.forgotPassword:
+        return const ForgotPasswordPage();
+      case RouteConfig.privacyPolicySignIn:
+        final params = arguments?['params'] as WebviewPageParams?;
+
+        return WebviewPage(params: params);
+      case RouteConfig.signUp:
+        return const SignUpPage();
+      case RouteConfig.privacyPolicySignUp:
+        final params = arguments?['params'] as WebviewPageParams?;
+
+        return WebviewPage(params: params);
+      case RouteConfig.main:
+        return const MainPage();
+      case RouteConfig.searchProduct:
+        return const SearchProductPage();
+      case RouteConfig.searchProductDetails:
+        return const ProductDetailsPage();
+      case RouteConfig.productDetails:
+        return const ProductDetailsPage();
+      case RouteConfig.scanProduct:
+        return const ScanProductPage();
+      case RouteConfig.addProduct:
+        return const AddProductPage();
+      case RouteConfig.addNewProduct:
+        return const AddNewProductPage();
+      case RouteConfig.notificationSettings:
+        return const NotificationSettingsPage();
+      case RouteConfig.displaySettings:
+        return const DisplaySettingsPage();
+
+      case RouteConfig.privacyPolicySetting:
+        final params = arguments?['params'] as WebviewPageParams?;
+
+        return WebviewPage(params: params);
+    }
+  }
+
+  GoRoute router({
+    List<RouteBase> routes = const [],
+  }) {
+    return GoRoute(
+      path: path,
+      name: name,
+      routes: routes,
+      builder: (context, state) {
+        final extra = state.extra;
+
+        if (extra != null && extra is Map) {
+          return widget(arguments: extra);
+        }
+
+        return widget();
+      },
+    );
+  }
+}
