@@ -21,6 +21,7 @@ import 'features/auth/domain/usecases/check_sign_in_status_use_case.dart';
 import 'features/auth/domain/usecases/get_yaml_usecase.dart';
 import 'features/auth/domain/usecases/sign_in_use_case.dart';
 import 'features/auth/domain/usecases/sign_out_use_case.dart';
+import 'features/auth/presentation/cubit/onboarding/onboarding_cubit.dart';
 import 'features/auth/presentation/cubit/yaml/yaml_cubit.dart';
 import 'shared/widgets/loadings/cubit/full_screen_loading/full_screen_loading_cubit.dart';
 
@@ -156,5 +157,8 @@ Future<void> _auth() async {
     return YamlCubit(
       getYamlUseCase: sl(),
     );
+  });
+  sl.registerFactory<OnboardingCubit>(() {
+    return OnboardingCubit();
   });
 }

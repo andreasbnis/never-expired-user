@@ -9,7 +9,7 @@ class ThemeConfig {
 
     return ThemeData(
       scaffoldBackgroundColor: const Color(0xFFFFFFFF),
-      textTheme: GoogleFonts.nunitoSansTextTheme(baseTheme.textTheme),
+      textTheme: GoogleFonts.interTextTheme(baseTheme.textTheme),
       progressIndicatorTheme: const ProgressIndicatorThemeData(
         color: ColorConfig.primary,
       ),

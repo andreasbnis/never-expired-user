@@ -24,4 +24,6 @@ class ColorConfig {
     begin: Alignment.topCenter,
     end: Alignment.bottomCenter,
   );
+
+  static const Color disable = Color(0xFFD6D4D7);
 }

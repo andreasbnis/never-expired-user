@@ -2,7 +2,7 @@
 
     <uses-permission android:name="android.permission.INTERNET"/>
     <application
-        android:label="expiring_products_user"
+        android:label="Expiring Products"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
