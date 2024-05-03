@@ -23,13 +23,6 @@ class NetworkException extends CustomException {
   });
 }
 
-class InsufficientBalanceException extends CustomException {
-  const InsufficientBalanceException({
-    super.code,
-    super.message,
-  });
-}
-
 class ServerException extends CustomException {
   const ServerException({
     super.code,
@@ -37,8 +30,8 @@ class ServerException extends CustomException {
   });
 }
 
-class UserException extends CustomException {
-  const UserException({
+class AuthException extends CustomException {
+  const AuthException({
     super.code,
     super.message,
   });

@@ -1,4 +1,4 @@
-package com.example.expiring_products_user
+package com.expiringproducts.app
 
 import io.flutter.embedding.android.FlutterActivity
 

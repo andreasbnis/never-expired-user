@@ -7,6 +7,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'core/observers/bloc_observer_info.dart';
 import 'core/observers/firebase_crashlytics_core.dart';
 import 'core/routers/router_info.dart';
+import 'features/auth/presentation/cubit/yaml/yaml_cubit.dart';
+import 'firebase_options.dart';
 import 'service_locator.dart' as di;
 import 'service_locator.dart';
 import 'shared/configs/theme_config.dart';
@@ -32,11 +34,13 @@ Future<void> init() async {
     DeviceOrientation.portraitDown,
   ]);
 
+  // firebase init
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+
   // Initialize dependency injection
   await di.init();
-
-  // firebase init
-  await Firebase.initializeApp();
 
   if (!kDebugMode) {
     // init firebase crashlytics
@@ -53,6 +57,9 @@ class MainApp extends StatelessWidget {
       providers: [
         BlocProvider(
           create: (context) => di.sl<FullScreenLoadingCubit>(),
+        ),
+        BlocProvider(
+          create: (context) => di.sl<YamlCubit>(),
         ),
       ],
       child: MaterialApp.router(

@@ -11,7 +11,7 @@ class RouterInfo {
     debugLogDiagnostics: true,
     routerNeglect: true,
     observers: [
-      sl<FirebaseAnalyticsObserverInfoImpl>().analyticsObserver,
+      sl<FirebaseAnalyticsObserverInfo>().analyticsObserver,
     ],
     routes: [
       RouteConfig.splash.router(),

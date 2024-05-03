@@ -1,0 +1,75 @@
+import 'package:firebase_auth/firebase_auth.dart';
+
+import '../../../../core/errors/exception.dart';
+import '../../../../core/networks/network_info.dart';
+import '../../domain/repositories/auth_repository.dart';
+import '../datasources/auth_remote_data_source.dart';
+
+class AuthRepositoryImpl implements AuthRepository {
+  final NetworkInfo networkInfo;
+  final AuthRemoteDataSource authRemoteDataSource;
+
+  const AuthRepositoryImpl({
+    required this.networkInfo,
+    required this.authRemoteDataSource,
+  });
+
+  @override
+  Future<void> signIn({
+    required String email,
+    required String password,
+  }) async {
+    if (await networkInfo.isConnected) {
+      try {
+        await authRemoteDataSource.signIn(
+          email: email,
+          password: password,
+        );
+      } on FirebaseAuthException catch (error) {
+        throw AuthException(
+          code: error.code,
+        );
+      } catch (_) {
+        throw const ServerException();
+      }
+    } else {
+      throw const NetworkException();
+    }
+  }
+
+  @override
+  Future<bool> checkSignInStatus() async {
+    if (await networkInfo.isConnected) {
+      try {
+        final result = await authRemoteDataSource.checkSignInStatus();
+
+        return result;
+      } on FirebaseAuthException catch (e) {
+        throw AuthException(
+          code: e.code,
+        );
+      } catch (_) {
+        throw const ServerException();
+      }
+    } else {
+      throw const NetworkException();
+    }
+  }
+
+  @override
+  Future<void> signOut() async {
+    if (await networkInfo.isConnected) {
+      try {
+        await authRemoteDataSource.signOut();
+      } on FirebaseAuthException catch (e) {
+        throw AuthException(
+          code: e.code,
+        );
+      } catch (_) {
+        throw const ServerException();
+      }
+    } else {
+      throw const NetworkException();
+    }
+  }
+}

@@ -16,7 +16,7 @@ extension ToastTypeParsing on ToastType {
       case ToastType.success:
         return ColorConfig.greenSuccess;
       case ToastType.warning:
-        return ColorConfig.yellow;
+        return ColorConfig.yellowPending;
     }
   }
 
