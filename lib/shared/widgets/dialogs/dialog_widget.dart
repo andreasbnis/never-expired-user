@@ -1,3 +1,6 @@
+import 'package:auto_size_text/auto_size_text.dart';
+import '../../configs/color_config.dart';
+import '../../configs/text_style_config.dart';
 import 'package:flutter/material.dart';
 
 import '../../extensions/context_parsing.dart';
@@ -34,24 +37,21 @@ class DialogWidget extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
+                    AutoSizeText(
                       title,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.w600,
-                      ),
+                      style: TextStyleConfig.title4,
                     ),
-                    Text(
+                    const SizedBox(
+                      height: 10,
+                    ),
+                    AutoSizeText(
                       description,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w300,
-                        overflow: TextOverflow.ellipsis,
+                      maxLines: 10,
+                      style: TextStyleConfig.description4.copyWith(
+                        color: ColorConfig.black3,
                       ),
-                      maxLines: 5,
                     ),
                   ],
                 ),

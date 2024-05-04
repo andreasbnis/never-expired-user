@@ -49,4 +49,8 @@ extension ContextParsing on BuildContext {
   AppLocalizations get locale {
     return AppLocalizations.of(this)!;
   }
+
+  bool? get isFirstRoute {
+    return ModalRoute.of(this)?.isFirst;
+  }
 }

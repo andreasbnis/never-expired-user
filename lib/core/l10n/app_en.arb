@@ -29,5 +29,10 @@
     "passwordsDoNotMatch": "Passwords do not match",
     "signUpSuccess": "Sign up success",
     "signUpFailed": "Sign up failed",
-    "checkEmailConfirmation": "Check your email for confirmation"
+    "checkEmailConfirmation": "Check your email for confirmation",
+    "signIn": "Sign In",
+    "canNotSignIn": "Can't sign in",
+    "iDontHaveAnAccount": "I don't have an account",
+    "signInSuccess": "Sign in success",
+    "signInFailed": "Sign in failed"
 }

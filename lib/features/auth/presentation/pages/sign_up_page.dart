@@ -15,8 +15,8 @@ import '../../../../shared/widgets/buttons/normal_text_button_widget.dart';
 import '../../../../shared/widgets/dialogs/error_dialog_widget.dart';
 import '../../../../shared/widgets/dialogs/warning_dialog_widget.dart';
 import '../../../../shared/widgets/forms/text_form_field_widget.dart';
-import '../../../../shared/widgets/logo/app_logo_widget.dart';
 import '../../domain/usecases/sign_up_usecase.dart';
+import '../widgets/auth_app_bar_widget.dart';
 
 class SignUpPage extends StatefulWidget {
   const SignUpPage({super.key});
@@ -78,39 +78,29 @@ class _SignUpPageState extends State<SignUpPage> {
                             const SizedBox(
                               height: 20,
                             ),
-                            const Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                AppLogoWidget(
-                                  height: 40,
-                                ),
-                                SizedBox(
-                                  width: 10,
-                                ),
-                                Text(
-                                  'Expiring Products',
-                                  style: TextStyleConfig.title4,
-                                ),
-                              ],
-                            ),
+                            const AuthAppBarWidget(),
                             const SizedBox(
                               height: 20,
                             ),
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Text(
-                                  context.locale.signUp,
-                                  style: TextStyleConfig.title,
-                                ),
-                                Text(
-                                  context.locale.iHaveAnAccount,
-                                  style: TextStyleConfig.link.copyWith(
-                                    color: ColorConfig.blue,
-                                    decorationColor: ColorConfig.blue,
+                            InkWell(
+                              onTap: _onSignIn,
+                              child: Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Text(
+                                    context.locale.signUp,
+                                    style: TextStyleConfig.title,
                                   ),
-                                ),
-                              ],
+                                  Text(
+                                    context.locale.iHaveAnAccount,
+                                    style: TextStyleConfig.link.copyWith(
+                                      color: ColorConfig.blue,
+                                      decorationColor: ColorConfig.blue,
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
                             const SizedBox(
                               height: 15,
@@ -174,28 +164,33 @@ class _SignUpPageState extends State<SignUpPage> {
                             const SizedBox(
                               height: 40,
                             ),
-                            Center(
-                              child: Text.rich(
-                                TextSpan(
-                                  children: [
-                                    TextSpan(
-                                      text: "${context.locale.bySigningUp},\n",
-                                    ),
-                                    TextSpan(
-                                      text: "${context.locale.youAgreeToThe} ",
-                                    ),
-                                    TextSpan(
-                                      text: "Privacy Policy.",
-                                      style: TextStyleConfig.link.copyWith(
-                                        color: ColorConfig.blue,
-                                        decorationColor: ColorConfig.blue,
+                            InkWell(
+                              onTap: _onPrivacyPolicy,
+                              child: Center(
+                                child: Text.rich(
+                                  TextSpan(
+                                    children: [
+                                      TextSpan(
+                                        text:
+                                            "${context.locale.bySigningUp},\n",
                                       ),
-                                    ),
-                                  ],
-                                ),
-                                textAlign: TextAlign.center,
-                                style: TextStyleConfig.description4.copyWith(
-                                  color: ColorConfig.textGrey3,
+                                      TextSpan(
+                                        text:
+                                            "${context.locale.youAgreeToThe} ",
+                                      ),
+                                      TextSpan(
+                                        text: "Privacy Policy.",
+                                        style: TextStyleConfig.link.copyWith(
+                                          color: ColorConfig.blue,
+                                          decorationColor: ColorConfig.blue,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  textAlign: TextAlign.center,
+                                  style: TextStyleConfig.description4.copyWith(
+                                    color: ColorConfig.textGrey3,
+                                  ),
                                 ),
                               ),
                             ),
@@ -222,6 +217,10 @@ class _SignUpPageState extends State<SignUpPage> {
         ),
       ),
     );
+  }
+
+  void _onPrivacyPolicy() {
+    context.goNamed(RouteConfig.privacyPolicySignUp.name);
   }
 
   Future<void> _onSignUp() async {
@@ -261,7 +260,7 @@ class _SignUpPageState extends State<SignUpPage> {
       );
 
       // go to sign in
-      context.goNamed(RouteConfig.signIn.name);
+      _onSignIn();
     } catch (error) {
       // close  fullscreen loading
       context.hideFullScreenLoading;
@@ -277,5 +276,9 @@ class _SignUpPageState extends State<SignUpPage> {
         ),
       );
     }
+  }
+
+  void _onSignIn() {
+    context.goNamed(RouteConfig.signIn.name);
   }
 }

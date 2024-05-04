@@ -32,8 +32,30 @@ class AuthRepositoryImpl implements AuthRepository {
           code: error.code,
           message: error.message,
         );
-      } catch (_) {
-        throw const ServerException();
+      } catch (error) {
+        throw ServerException(
+          code: error,
+        );
+      }
+    } else {
+      throw const NetworkException();
+    }
+  }
+
+  @override
+  Future<void> sendEmailVerification() async {
+    if (await networkInfo.isConnected) {
+      try {
+        await authRemoteDataSource.sendEmailVerification();
+      } on FirebaseAuthException catch (error) {
+        throw AuthException(
+          code: error.code,
+          message: error.message,
+        );
+      } catch (error) {
+        throw ServerException(
+          code: error,
+        );
       }
     } else {
       throw const NetworkException();
@@ -54,9 +76,12 @@ class AuthRepositoryImpl implements AuthRepository {
       } on FirebaseAuthException catch (error) {
         throw AuthException(
           code: error.code,
+          message: error.message,
         );
-      } catch (_) {
-        throw const ServerException();
+      } catch (error) {
+        throw ServerException(
+          code: error,
+        );
       }
     } else {
       throw const NetworkException();
@@ -70,12 +95,15 @@ class AuthRepositoryImpl implements AuthRepository {
         final result = await authRemoteDataSource.checkSignInStatus();
 
         return result;
-      } on FirebaseAuthException catch (e) {
+      } on FirebaseAuthException catch (error) {
         throw AuthException(
-          code: e.code,
+          code: error.code,
+          message: error.message,
         );
-      } catch (_) {
-        throw const ServerException();
+      } catch (error) {
+        throw ServerException(
+          code: error,
+        );
       }
     } else {
       throw const NetworkException();
@@ -87,12 +115,15 @@ class AuthRepositoryImpl implements AuthRepository {
     if (await networkInfo.isConnected) {
       try {
         await authRemoteDataSource.signOut();
-      } on FirebaseAuthException catch (e) {
+      } on FirebaseAuthException catch (error) {
         throw AuthException(
-          code: e.code,
+          code: error.code,
+          message: error.message,
         );
-      } catch (_) {
-        throw const ServerException();
+      } catch (error) {
+        throw ServerException(
+          code: error,
+        );
       }
     } else {
       throw const NetworkException();

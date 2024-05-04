@@ -29,5 +29,10 @@
     "passwordsDoNotMatch": "Kata sandi tidak cocok",
     "signUpSuccess": "Pendaftaran berhasil",
     "signUpError": "Pendaftaran gagal",
-    "checkEmailConfirmation": "Silakan cek email Anda untuk konfirmasi"
+    "checkEmailConfirmation": "Silakan cek email Anda untuk konfirmasi",
+    "signIn": "Masuk",
+    "canNotSignIn": "Tidak bisa masuk",
+    "iDontHaveAnAccount": "Saya tidak memiliki akun",
+    "signInSuccess": "Berhasil masuk",
+    "signInError": "Gagal masuk"
 }

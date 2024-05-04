@@ -1,5 +1,6 @@
 import '../../core/errors/exception.dart';
 import '../../core/observers/logger.dart';
+import 'exception_parsing.dart';
 
 extension CustomExceptionParsing on CustomException {
   String get errorMessage {
@@ -13,6 +14,10 @@ extension CustomExceptionParsing on CustomException {
       return 'Something went wrong with internet connection';
     } else if (this is ServerException) {
       if (code != null) {
+        if (code is Exception) {
+          return (code as Exception).message;
+        }
+
         return code.toString();
       }
     } else if (code != null) {

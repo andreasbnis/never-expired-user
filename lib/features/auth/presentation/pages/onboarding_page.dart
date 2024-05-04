@@ -132,7 +132,7 @@ class _BodyState extends State<_Body> {
                                 ),
                                 Padding(
                                   padding: const EdgeInsets.symmetric(
-                                    horizontal: 10,
+                                    horizontal: 13,
                                   ),
                                   child: Text(
                                     item.description(context),

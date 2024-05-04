@@ -26,7 +26,7 @@ class ErrorDialogWidget extends StatelessWidget {
       imageWidget: SvgPicture.asset(
         AssetPath.errorIllustration,
         fit: BoxFit.cover,
-        width: 210,
+        width: 180,
       ),
       buttonWidget: SmallTextButtonWidget(
         text: context.locale.confirm,

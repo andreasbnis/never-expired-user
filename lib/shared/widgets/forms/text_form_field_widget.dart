@@ -144,8 +144,7 @@ class _TextFormFieldWidgetState extends State<TextFormFieldWidget> {
   }
 
   TextStyle get textStyle {
-    TextStyle defaultTextStyle = const TextStyle(
-      fontSize: 12,
+    TextStyle defaultTextStyle = TextStyleConfig.description4.copyWith(
       color: Colors.black,
     );
 

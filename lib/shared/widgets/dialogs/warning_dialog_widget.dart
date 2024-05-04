@@ -26,7 +26,7 @@ class WarningDialogWidget extends StatelessWidget {
       imageWidget: SvgPicture.asset(
         AssetPath.warningIllustration,
         fit: BoxFit.cover,
-        width: 240,
+        width: 210,
       ),
       buttonWidget: SmallTextButtonWidget(
         text: context.locale.confirm,

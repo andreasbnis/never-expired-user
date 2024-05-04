@@ -9,6 +9,7 @@ abstract class AuthRemoteDataSource {
     required String email,
     required String password,
   });
+  Future<void> sendEmailVerification();
   Future<void> signIn({
     required String email,
     required String password,
@@ -36,18 +37,54 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       Logger.info(
           'signUp params: name $name, email $email, password $password');
 
+      // create user
       final result = await firebaseAuth.createUserWithEmailAndPassword(
         email: email,
         password: password,
       );
       Logger.success('signUp result: $result');
 
-      await firebaseFirestore.collection('users').doc(result.user!.uid).set({
+      final user = result.user!;
+
+      // update user profile
+      await user.updateDisplayName(name);
+
+      // save user data
+      await firebaseFirestore.collection('users').doc(user.uid).set({
         'name': name,
         'email': email,
       });
+
+      if (!user.emailVerified) {
+        // send email verification
+        await sendEmailVerification();
+
+        // sign out
+        await signOut();
+      }
     } catch (error) {
       Logger.error('signUp error: $error');
+
+      rethrow;
+    }
+  }
+
+  @override
+  Future<void> sendEmailVerification() async {
+    try {
+      Logger.info('sendEmailVerification');
+
+      final user = firebaseAuth.currentUser;
+
+      if (user == null) {
+        throw Exception('User not found');
+      }
+
+      await user.sendEmailVerification();
+
+      Logger.success('sendEmailVerification success');
+    } catch (error) {
+      Logger.error('sendEmailVerification error: $error');
 
       rethrow;
     }
@@ -65,6 +102,14 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
         email: email,
         password: password,
       );
+
+      // check email verification
+      if (!result.user!.emailVerified) {
+        // sign out
+        await signOut();
+
+        throw Exception('Email not verified');
+      }
 
       Logger.success('signIn result: $result');
     } catch (error) {
