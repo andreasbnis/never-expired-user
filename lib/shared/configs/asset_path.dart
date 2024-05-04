@@ -1,4 +1,7 @@
 class AssetPath {
+  // assets/icons
+  static const String barcodeScannerIcon = 'assets/icons/barcode-scanner.png';
+
   // assets/images
   static const String appLogo = 'assets/images/logo.png';
 

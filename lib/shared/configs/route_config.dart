@@ -7,7 +7,6 @@ enum RouteConfig {
   resetPassword,
   privacyPolicySignIn,
   main,
-  searchProduct,
   searchProductDetails,
   productDetails,
   scanProduct,

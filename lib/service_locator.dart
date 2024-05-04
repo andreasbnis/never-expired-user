@@ -33,6 +33,7 @@ import 'features/locale/domain/repositories/locale_repository.dart';
 import 'features/locale/domain/usecases/get_locale_usecase.dart';
 import 'features/locale/domain/usecases/set_locale_usecase.dart';
 import 'features/locale/presentation/cubit/locale/locale_cubit.dart';
+import 'features/main/presentation/cubit/bottom_navigation/bottom_navigation_cubit.dart';
 import 'shared/widgets/loadings/cubit/full_screen_loading/full_screen_loading_cubit.dart';
 
 final sl = GetIt.instance;
@@ -47,6 +48,8 @@ Future<void> init() async {
   await _locale();
 
   await _auth();
+
+  await _main();
 }
 
 Future<void> _extnernal() async {
@@ -230,5 +233,12 @@ Future<void> _auth() async {
   });
   sl.registerFactory<OnboardingCubit>(() {
     return OnboardingCubit();
+  });
+}
+
+Future<void> _main() async {
+  // cubit
+  sl.registerFactory<BottomNavigationCubit>(() {
+    return BottomNavigationCubit();
   });
 }

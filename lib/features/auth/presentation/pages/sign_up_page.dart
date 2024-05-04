@@ -268,7 +268,7 @@ class _SignUpPageState extends State<SignUpPage> {
       // show error dialog
       context.showDialog(
         child: ErrorDialogWidget(
-          title: context.locale.signUpFailed,
+          title: context.locale.signUpError,
           description: error.message,
           onClose: () {
             Navigator.of(context).pop();

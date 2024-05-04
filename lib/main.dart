@@ -11,6 +11,7 @@ import 'core/observers/firebase_crashlytics_core.dart';
 import 'core/routers/router_info.dart';
 import 'features/auth/presentation/cubit/yaml/yaml_cubit.dart';
 import 'features/locale/presentation/cubit/locale/locale_cubit.dart';
+import 'features/main/presentation/cubit/bottom_navigation/bottom_navigation_cubit.dart';
 import 'firebase_options.dart';
 import 'service_locator.dart' as di;
 import 'service_locator.dart';
@@ -67,6 +68,9 @@ class MainApp extends StatelessWidget {
         ),
         BlocProvider(
           create: (context) => di.sl<LocaleCubit>(),
+        ),
+        BlocProvider(
+          create: (context) => di.sl<BottomNavigationCubit>(),
         ),
       ],
       child: BlocBuilder<LocaleCubit, LocaleState>(

@@ -211,7 +211,7 @@ class _SignInPageState extends State<SignInPage> {
       // show error dialog
       context.showDialog(
         child: ErrorDialogWidget(
-          title: context.locale.signInFailed,
+          title: context.locale.signInError,
           description: error.message,
           onClose: () {
             Navigator.of(context).pop();

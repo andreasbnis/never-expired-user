@@ -181,7 +181,7 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
       // show error dialog
       context.showDialog(
         child: ErrorDialogWidget(
-          title: context.locale.resetPasswordLinkSentFailed,
+          title: context.locale.resetPasswordLinkSentError,
           description: error.message,
           onClose: () {
             Navigator.of(context).pop();

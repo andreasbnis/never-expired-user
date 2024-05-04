@@ -29,11 +29,6 @@ class RouterInfo {
       ),
       RouteConfig.main.router(
         routes: [
-          RouteConfig.searchProduct.router(
-            routes: [
-              RouteConfig.searchProductDetails.router(),
-            ],
-          ),
           RouteConfig.productDetails.router(),
           RouteConfig.scanProduct.router(
             routes: [

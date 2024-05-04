@@ -28,18 +28,18 @@
     "passwordMustContainNumber": "Password must contain at least one number",
     "passwordsDoNotMatch": "Passwords do not match",
     "signUpSuccess": "Sign up success",
-    "signUpFailed": "Sign up failed",
+    "signUpError": "Sign up failed",
     "checkEmailConfirmation": "Check your email for confirmation",
     "signIn": "Sign In",
     "canNotSignIn": "Can't sign in",
     "iDontHaveAnAccount": "I don't have an account",
     "signInSuccess": "Sign in success",
-    "signInFailed": "Sign in failed",
+    "signInError": "Sign in failed",
     "resetPassword": "Reset Password",
     "sendResetPasswordEmail": "Send Reset Email",
     "resetPasswordLinkSentSuccess": "Reset password link sent successfully",
-    "resetPasswordLinkSentFailed": "Reset password link sent failed",
+    "resetPasswordLinkSentError": "Reset password link sent failed",
     "changePassword": "Change Password",
     "changePasswordSuccess": "Change password success",
-    "changePasswordFailed": "Change password failed"
+    "changePasswordError": "Change password failed"
 }

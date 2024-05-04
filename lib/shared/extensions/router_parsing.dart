@@ -11,7 +11,6 @@ import '../../features/product/presentation/pages/add_new_product_page.dart';
 import '../../features/product/presentation/pages/add_product_page.dart';
 import '../../features/product/presentation/pages/product_details_page.dart';
 import '../../features/product/presentation/pages/scan_product_page.dart';
-import '../../features/product/presentation/pages/search_product_page.dart';
 import '../../features/setting/presentation/pages/display_settings_page.dart';
 import '../../features/setting/presentation/pages/notification_settings_page.dart';
 import '../../features/webview/presentation/pages/webview_page.dart';
@@ -36,8 +35,6 @@ extension RouterParsing on RouteConfig {
         return 'RESET_PASSWORD';
       case RouteConfig.main:
         return 'MAIN';
-      case RouteConfig.searchProduct:
-        return 'SEARCH_PRODUCT';
       case RouteConfig.searchProductDetails:
         return 'SEARCH_PRODUCT_DETAILS';
       case RouteConfig.productDetails:
@@ -75,8 +72,6 @@ extension RouterParsing on RouteConfig {
         return 'privacy-policy-sign-in';
       case RouteConfig.main:
         return '/main';
-      case RouteConfig.searchProduct:
-        return 'search-product';
       case RouteConfig.searchProductDetails:
         return 'search-product-details';
       case RouteConfig.productDetails:
@@ -120,8 +115,6 @@ extension RouterParsing on RouteConfig {
         return WebviewPage(params: params);
       case RouteConfig.main:
         return const MainPage();
-      case RouteConfig.searchProduct:
-        return const SearchProductPage();
       case RouteConfig.searchProductDetails:
         return const ProductDetailsPage();
       case RouteConfig.productDetails:
