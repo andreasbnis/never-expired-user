@@ -34,5 +34,12 @@
     "canNotSignIn": "Can't sign in",
     "iDontHaveAnAccount": "I don't have an account",
     "signInSuccess": "Sign in success",
-    "signInFailed": "Sign in failed"
+    "signInFailed": "Sign in failed",
+    "resetPassword": "Reset Password",
+    "sendResetPasswordEmail": "Send Reset Email",
+    "resetPasswordLinkSentSuccess": "Reset password link sent successfully",
+    "resetPasswordLinkSentFailed": "Reset password link sent failed",
+    "changePassword": "Change Password",
+    "changePasswordSuccess": "Change password success",
+    "changePasswordFailed": "Change password failed"
 }

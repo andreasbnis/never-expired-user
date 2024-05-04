@@ -15,6 +15,28 @@ class AuthRepositoryImpl implements AuthRepository {
   });
 
   @override
+  Future<bool> checkSignInStatus() async {
+    if (await networkInfo.isConnected) {
+      try {
+        final result = await authRemoteDataSource.checkSignInStatus();
+
+        return result;
+      } on FirebaseAuthException catch (error) {
+        throw AuthException(
+          code: error.code,
+          message: error.message,
+        );
+      } catch (error) {
+        throw ServerException(
+          code: error,
+        );
+      }
+    } else {
+      throw const NetworkException();
+    }
+  }
+
+  @override
   Future<void> signUp({
     required String name,
     required String email,
@@ -89,12 +111,14 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
-  Future<bool> checkSignInStatus() async {
+  Future<void> resetPassword({
+    required String email,
+  }) async {
     if (await networkInfo.isConnected) {
       try {
-        final result = await authRemoteDataSource.checkSignInStatus();
-
-        return result;
+        await authRemoteDataSource.resetPassword(
+          email: email,
+        );
       } on FirebaseAuthException catch (error) {
         throw AuthException(
           code: error.code,

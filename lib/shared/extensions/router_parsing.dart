@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../features/auth/presentation/pages/forgot_password_page.dart';
 import '../../features/auth/presentation/pages/onboarding_page.dart';
+import '../../features/auth/presentation/pages/reset_password_page.dart';
 import '../../features/auth/presentation/pages/sign_in_page.dart';
 import '../../features/auth/presentation/pages/sign_up_page.dart';
 import '../../features/auth/presentation/pages/splash_page.dart';
@@ -32,8 +32,8 @@ extension RouterParsing on RouteConfig {
         return 'SIGN_IN';
       case RouteConfig.privacyPolicySignIn:
         return 'PRIVACY_POLICY_SIGN_IN';
-      case RouteConfig.forgotPassword:
-        return 'FORGOT_PASSWORD';
+      case RouteConfig.resetPassword:
+        return 'RESET_PASSWORD';
       case RouteConfig.main:
         return 'MAIN';
       case RouteConfig.searchProduct:
@@ -69,8 +69,8 @@ extension RouterParsing on RouteConfig {
         return 'privacy-policy-sign-up';
       case RouteConfig.signIn:
         return 'sign-in';
-      case RouteConfig.forgotPassword:
-        return 'forgot-password';
+      case RouteConfig.resetPassword:
+        return 'reset-password';
       case RouteConfig.privacyPolicySignIn:
         return 'privacy-policy-sign-in';
       case RouteConfig.main:
@@ -112,8 +112,8 @@ extension RouterParsing on RouteConfig {
         return WebviewPage(params: params);
       case RouteConfig.signIn:
         return const SignInPage();
-      case RouteConfig.forgotPassword:
-        return const ForgotPasswordPage();
+      case RouteConfig.resetPassword:
+        return const ResetPasswordPage();
       case RouteConfig.privacyPolicySignIn:
         final params = arguments?['params'] as WebviewPageParams?;
 

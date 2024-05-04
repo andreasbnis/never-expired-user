@@ -34,5 +34,12 @@
     "canNotSignIn": "Tidak bisa masuk",
     "iDontHaveAnAccount": "Saya tidak memiliki akun",
     "signInSuccess": "Berhasil masuk",
-    "signInError": "Gagal masuk"
+    "signInError": "Gagal masuk",
+    "resetPassword": "Atur ulang kata sandi",
+    "sendResetPasswordEmail": "Kirim email atur ulang",
+    "resetPasswordLinkSentSuccess": "Tautan atur ulang kata sandi terkirim",
+    "resetPasswordLinkSentError": "Tautan atur ulang kata sandi gagal dikirim",
+    "changePassword": "Ubah kata sandi",
+    "changePasswordSuccess": "Kata sandi berhasil diubah",
+    "changePasswordError": "Kata sandi gagal diubah"
 }

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 
 import '../../../../shared/configs/text_style_config.dart';
 import '../../../../shared/extensions/context_parsing.dart';

@@ -1,6 +1,8 @@
 {
   "id": [
     "signUpFailed",
-    "signInFailed"
+    "signInFailed",
+    "resetPasswordLinkSentFailed",
+    "changePasswordFailed"
   ]
 }

@@ -21,7 +21,7 @@ class RouterInfo {
           RouteConfig.privacyPolicySignUp.router(),
           RouteConfig.signIn.router(
             routes: [
-              RouteConfig.forgotPassword.router(),
+              RouteConfig.resetPassword.router(),
               RouteConfig.privacyPolicySignIn.router(),
             ],
           ),

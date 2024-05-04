@@ -4,6 +4,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import '../../../../core/observers/logger.dart';
 
 abstract class AuthRemoteDataSource {
+  Future<bool> checkSignInStatus();
   Future<void> signUp({
     required String name,
     required String email,
@@ -14,7 +15,9 @@ abstract class AuthRemoteDataSource {
     required String email,
     required String password,
   });
-  Future<bool> checkSignInStatus();
+  Future<void> resetPassword({
+    required String email,
+  });
   Future<void> signOut();
 }
 
@@ -26,6 +29,27 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
     required this.firebaseAuth,
     required this.firebaseFirestore,
   });
+
+  @override
+  Future<bool> checkSignInStatus() async {
+    try {
+      Logger.info("checkSignInStatus");
+
+      final user = firebaseAuth.currentUser;
+
+      Logger.success("checkSignInStatus user: $user");
+
+      if (user == null) {
+        return false;
+      }
+
+      return true;
+    } catch (error) {
+      Logger.error('checkSignInStatus error: $error');
+
+      rethrow;
+    }
+  }
 
   @override
   Future<void> signUp({
@@ -120,21 +144,20 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   }
 
   @override
-  Future<bool> checkSignInStatus() async {
+  Future<void> resetPassword({
+    required String email,
+  }) async {
     try {
-      Logger.info("checkSignInStatus");
+      Logger.info('resetPassword params: email $email');
 
-      final user = firebaseAuth.currentUser;
+      // send password reset email
+      await firebaseAuth.sendPasswordResetEmail(
+        email: email,
+      );
 
-      Logger.success("checkSignInStatus user: $user");
-
-      if (user == null) {
-        return false;
-      }
-
-      return true;
+      Logger.success('resetPassword success');
     } catch (error) {
-      Logger.error('checkSignInStatus error: $error');
+      Logger.error('resetPassword error: $error');
 
       rethrow;
     }

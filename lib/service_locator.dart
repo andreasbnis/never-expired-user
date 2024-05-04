@@ -20,6 +20,7 @@ import 'features/auth/domain/repositories/auth_repository.dart';
 import 'features/auth/domain/repositories/config_repository.dart';
 import 'features/auth/domain/usecases/check_sign_in_status_use_case.dart';
 import 'features/auth/domain/usecases/get_yaml_usecase.dart';
+import 'features/auth/domain/usecases/reset_password_usecase.dart';
 import 'features/auth/domain/usecases/send_email_verification_usecase.dart';
 import 'features/auth/domain/usecases/sign_in_use_case.dart';
 import 'features/auth/domain/usecases/sign_out_use_case.dart';
@@ -202,6 +203,11 @@ Future<void> _auth() async {
   });
   sl.registerLazySingleton<SignInUseCase>(() {
     return SignInUseCase(
+      authRepository: sl(),
+    );
+  });
+  sl.registerLazySingleton<ResetPasswordUseCase>(() {
+    return ResetPasswordUseCase(
       authRepository: sl(),
     );
   });

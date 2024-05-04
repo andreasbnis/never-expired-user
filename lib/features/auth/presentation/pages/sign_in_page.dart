@@ -138,7 +138,7 @@ class _SignInPageState extends State<SignInPage> {
                               height: 15,
                             ),
                             InkWell(
-                              onTap: _onForgotPassword,
+                              onTap: _onResetPassword,
                               child: Center(
                                 child: Text(
                                   context.locale.canNotSignIn,
@@ -228,7 +228,7 @@ class _SignInPageState extends State<SignInPage> {
     context.goNamed(RouteConfig.signUp.name);
   }
 
-  void _onForgotPassword() {
-    context.goNamed(RouteConfig.forgotPassword.name);
+  void _onResetPassword() {
+    context.goNamed(RouteConfig.resetPassword.name);
   }
 }

@@ -4,7 +4,7 @@ enum RouteConfig {
   signUp,
   privacyPolicySignUp,
   signIn,
-  forgotPassword,
+  resetPassword,
   privacyPolicySignIn,
   main,
   searchProduct,

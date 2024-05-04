@@ -35,17 +35,17 @@ extension TextEditingControllerParsing on TextEditingController {
       return context.locale.cannotBeEmpty;
     }
 
-    if (text.length < 6) {
-      return context.locale.passwordsMustBe6Characters;
-    }
+    // if (text.length < 6) {
+    //   return context.locale.passwordsMustBe6Characters;
+    // }
 
-    if (!text.isContainsLetter) {
-      return 'Password must contain at least 1 letter';
-    }
+    // if (!text.isContainsLetter) {
+    //   return context.locale.passwordMustContainLetter;
+    // }
 
-    if (!text.isContainsNumber) {
-      return 'Password must contain at least 1 number';
-    }
+    // if (!text.isContainsNumber) {
+    //   return context.locale.passwordMustContainNumber;
+    // }
 
     return null;
   }
