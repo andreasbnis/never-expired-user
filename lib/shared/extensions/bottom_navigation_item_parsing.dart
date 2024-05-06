@@ -35,13 +35,13 @@ extension BottomNavigationItemParsing on BottomNavigationItem {
       case BottomNavigationItem.home:
         return Icons.home_outlined;
       case BottomNavigationItem.searchProduct:
-        return Icons.manage_search;
+        return Icons.manage_search_outlined;
       case BottomNavigationItem.scan:
         return null;
       case BottomNavigationItem.notifications:
-        return Icons.notifications;
+        return Icons.notifications_outlined;
       case BottomNavigationItem.settings:
-        return Icons.settings;
+        return Icons.settings_outlined;
     }
   }
 

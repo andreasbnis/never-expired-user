@@ -47,7 +47,6 @@ android {
     defaultConfig {
         applicationId "com.expiringproducts.app"
         minSdkVersion 21
-        minSdkVersion flutter.minSdkVersion
         targetSdkVersion flutter.targetSdkVersion
         versionCode flutterVersionCode.toInteger()
         versionName flutterVersionName

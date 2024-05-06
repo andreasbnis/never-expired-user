@@ -34,6 +34,7 @@ import 'features/locale/domain/usecases/get_locale_usecase.dart';
 import 'features/locale/domain/usecases/set_locale_usecase.dart';
 import 'features/locale/presentation/cubit/locale/locale_cubit.dart';
 import 'features/main/presentation/cubit/bottom_navigation/bottom_navigation_cubit.dart';
+import 'features/product/presentation/cubit/checking_product/checking_product_cubit.dart';
 import 'shared/widgets/loadings/cubit/full_screen_loading/full_screen_loading_cubit.dart';
 
 final sl = GetIt.instance;
@@ -50,6 +51,8 @@ Future<void> init() async {
   await _auth();
 
   await _main();
+
+  await _product();
 }
 
 Future<void> _extnernal() async {
@@ -240,5 +243,12 @@ Future<void> _main() async {
   // cubit
   sl.registerFactory<BottomNavigationCubit>(() {
     return BottomNavigationCubit();
+  });
+}
+
+Future<void> _product() async {
+  // cubit
+  sl.registerFactory<CheckingProductCubit>(() {
+    return CheckingProductCubit();
   });
 }

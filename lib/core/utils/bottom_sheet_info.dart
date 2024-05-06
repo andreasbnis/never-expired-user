@@ -46,6 +46,7 @@ class BottomSheetInfoImpl implements BottomSheetInfo {
     required Widget child,
     bool? isDismissible,
     bool? enableDrag,
+    double? maxHeight,
   }) async {
     return await showMaterialModalBottomSheet(
       context: context,
