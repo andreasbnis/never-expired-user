@@ -7,6 +7,7 @@ import '../../../../core/observers/logger.dart';
 import '../../../../shared/configs/size_config.dart';
 import '../../../../shared/extensions/context_parsing.dart';
 import '../../../../shared/extensions/exception_parsing.dart';
+import '../../../../shared/extensions/string_parsing.dart';
 import '../../../../shared/widgets/app_bars/app_bar_widget.dart';
 import '../widgets/checking_product_widget.dart';
 
@@ -150,42 +151,36 @@ class _ScanProductPageState extends State<ScanProductPage>
                               );
                             },
                           ),
-                          Padding(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: SizeConfig.horizontalPadding,
-                            ),
-                            child: Column(
-                              children: [
-                                SizedBox(
-                                  height: SizeConfig.topPadding,
-                                ),
-                                SafeArea(
-                                  child: AppBarWidget.withCloseButton(
-                                    title: 'Scan Product',
-                                    context: context,
-                                    backgroundColor: Colors.transparent,
-                                    titleColor: Colors.white,
-                                    iconColor: Colors.white,
+                          Column(
+                            children: [
+                              SizedBox(
+                                height: SizeConfig.topPadding * 2,
+                              ),
+                              AppBarWidget.withCloseButton(
+                                title:
+                                    context.locale.scanProduct.toCapitalizes(),
+                                context: context,
+                                backgroundColor: Colors.transparent,
+                                titleColor: Colors.white,
+                                iconColor: Colors.white,
+                              ),
+                              const Spacer(),
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceEvenly,
+                                children: [
+                                  ToggleFlashlightButton(
+                                    controller: controller,
                                   ),
-                                ),
-                                const Spacer(),
-                                Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceEvenly,
-                                  children: [
-                                    ToggleFlashlightButton(
-                                      controller: controller,
-                                    ),
-                                    SwitchCameraButton(
-                                      controller: controller,
-                                    ),
-                                  ],
-                                ),
-                                SizedBox(
-                                  height: SizeConfig.bottomPadding,
-                                ),
-                              ],
-                            ),
+                                  SwitchCameraButton(
+                                    controller: controller,
+                                  ),
+                                ],
+                              ),
+                              SizedBox(
+                                height: SizeConfig.bottomPadding,
+                              ),
+                            ],
                           ),
                         ],
                       );

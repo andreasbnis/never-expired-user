@@ -41,5 +41,22 @@
     "resetPasswordLinkSentError": "Tautan atur ulang kata sandi gagal dikirim",
     "changePassword": "Ubah kata sandi",
     "changePasswordSuccess": "Kata sandi berhasil diubah",
-    "changePasswordError": "Kata sandi gagal diubah"
+    "changePasswordError": "Kata sandi gagal diubah",
+    "dataNotFound": "Data tidak ditemukan",
+    "ifDataExistWillShowHere": "Jika data tersedia akan ditampilkan di sini",
+    "somethingWentWrong": "Ada yang salah",
+    "pleaseTryAgainLater": "Silakan coba lagi nanti",
+    "productNotFound": "{productName} tidak ditemukan",
+    "@productNotFound": {
+        "placeholders": {
+            "productName": {
+                "type": "String"
+            }
+        }
+    },
+    "notFound": "Tidak ditemukan",
+    "product": "Produk",
+    "checkingProduct": "Memeriksa produk",
+    "scanProduct": "Scan Produk",
+    "addNewProduct": "Tambah produk baru"
 }

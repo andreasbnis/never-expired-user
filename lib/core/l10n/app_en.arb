@@ -41,5 +41,22 @@
     "resetPasswordLinkSentError": "Reset password link sent failed",
     "changePassword": "Change Password",
     "changePasswordSuccess": "Change password success",
-    "changePasswordError": "Change password failed"
+    "changePasswordError": "Change password failed",
+    "dataNotFound": "Data not found",
+    "ifDataExistWillShowHere": "If data exists will show here",
+    "somethingWentWrong": "Something went wrong",
+    "pleaseTryAgainLater": "Please try again later",
+    "productNotFound": "{productName} not found",
+    "@productNotFound": {
+        "placeholders": {
+            "productName": {
+                "type": "String"
+            }
+        }
+    },
+    "notFound": "Not found",
+    "product": "Product",
+    "checkingProduct": "Checking Product",
+    "scanProduct": "Scan Product",
+    "addNewProduct": "Add new product"
 }

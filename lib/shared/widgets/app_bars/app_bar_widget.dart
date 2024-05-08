@@ -1,7 +1,12 @@
 import 'package:flutter/material.dart';
 
+import '../../configs/color_config.dart';
+import '../../configs/size_config.dart';
+import '../../configs/text_style_config.dart';
+import '../../extensions/context_parsing.dart';
+
 class AppBarWidget {
-  static AppBar withCloseButton({
+  static Widget withCloseButton({
     required String title,
     required BuildContext context,
     Color? backgroundColor,
@@ -9,31 +14,110 @@ class AppBarWidget {
     Color? iconColor,
     Function()? onClose,
   }) {
-    return AppBar(
-      title: Text(
-        title,
-        style: TextStyle(
-          color: titleColor,
-        ),
+    return Container(
+      width: context.width,
+      height: 50,
+      padding: EdgeInsets.symmetric(
+        horizontal: SizeConfig.horizontalPadding,
       ),
-      centerTitle: true,
-      backgroundColor: backgroundColor,
-      iconTheme: IconThemeData(
-        color: iconColor,
+      decoration: BoxDecoration(
+        color: backgroundColor,
       ),
-      automaticallyImplyLeading: false,
-      actions: [
-        IconButton(
-          icon: const Icon(
-            Icons.close,
+      child: Stack(
+        children: [
+          Center(
+            child: Text(
+              title,
+              style: TextStyleConfig.title4.copyWith(
+                color: titleColor,
+              ),
+            ),
           ),
-          onPressed: () {
-            if (onClose != null) {
-              onClose();
-            } else {
-              Navigator.of(context).pop();
-            }
-          },
+          Positioned(
+            right: 0,
+            child: IconButton(
+              icon: Icon(
+                Icons.close,
+                color: iconColor,
+              ),
+              onPressed: () {
+                if (onClose != null) {
+                  onClose();
+                } else {
+                  Navigator.of(context).pop();
+                }
+              },
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  static Widget bottomSheet({
+    required String title,
+    required BuildContext context,
+    Color? backgroundColor,
+    Color? titleColor,
+    Color? iconColor,
+    Function()? onClose,
+  }) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        const SizedBox(
+          height: 4,
+        ),
+        Container(
+          height: 6,
+          width: 60,
+          decoration: BoxDecoration(
+            color: ColorConfig.textGrey1,
+            borderRadius: BorderRadius.circular(99),
+          ),
+        ),
+        Container(
+          width: context.width,
+          height: 60,
+          padding: EdgeInsets.symmetric(
+            horizontal: SizeConfig.horizontalPadding,
+          ),
+          decoration: BoxDecoration(
+            color: backgroundColor,
+            border: const Border(
+              bottom: BorderSide(
+                color: ColorConfig.divider,
+              ),
+            ),
+          ),
+          child: Stack(
+            children: [
+              Center(
+                child: Text(
+                  title,
+                  style: TextStyleConfig.title4.copyWith(
+                    color: titleColor,
+                  ),
+                ),
+              ),
+              Positioned(
+                right: 0,
+                child: IconButton(
+                  icon: Icon(
+                    Icons.close,
+                    color: iconColor,
+                  ),
+                  onPressed: () {
+                    if (onClose != null) {
+                      onClose();
+                    } else {
+                      Navigator.of(context).pop();
+                    }
+                  },
+                ),
+              ),
+            ],
+          ),
         ),
       ],
     );

@@ -4,6 +4,7 @@ class AssetPath {
 
   // assets/images
   static const String appLogo = 'assets/images/logo.png';
+  static const String placeholderImage = 'assets/images/placeholder.jpg';
 
   // assets/illustrations
   static const String emptyIllustration = 'assets/illustrations/empty.svg';

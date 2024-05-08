@@ -10,14 +10,19 @@ sealed class CheckingProductState extends Equatable {
 final class CheckingProductLoading extends CheckingProductState {}
 
 final class CheckingProductLoaded extends CheckingProductState {
-  final ProductModel? product;
+  final ProductModel? myProduct;
+  final ProductModel? globalProduct;
 
   const CheckingProductLoaded({
-    required this.product,
+    this.myProduct,
+    this.globalProduct,
   });
 
   @override
-  List<Object?> get props => [product];
+  List<Object?> get props => [
+        myProduct,
+        globalProduct,
+      ];
 }
 
 final class CheckingProductError extends CheckingProductState {

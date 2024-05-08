@@ -116,15 +116,31 @@ extension RouterParsing on RouteConfig {
       case RouteConfig.main:
         return const MainPage();
       case RouteConfig.searchProductDetails:
-        return const ProductDetailsPage();
+        final params = arguments?['params'] as ProductDetailsPageParams?;
+
+        return ProductDetailsPage(
+          params: params,
+        );
       case RouteConfig.productDetails:
-        return const ProductDetailsPage();
+        final params = arguments?['params'] as ProductDetailsPageParams?;
+
+        return ProductDetailsPage(
+          params: params,
+        );
       case RouteConfig.scanProduct:
         return const ScanProductPage();
       case RouteConfig.addProduct:
-        return const AddProductPage();
+        final params = arguments?['params'] as AddProductPageParams?;
+
+        return AddProductPage(
+          params: params,
+        );
       case RouteConfig.addNewProduct:
-        return const AddNewProductPage();
+        final params = arguments?['params'] as AddNewProductPageParams?;
+
+        return AddNewProductPage(
+          params: params,
+        );
       case RouteConfig.notificationSettings:
         return const NotificationSettingsPage();
       case RouteConfig.displaySettings:

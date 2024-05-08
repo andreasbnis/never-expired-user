@@ -12,14 +12,27 @@ class CheckingProductCubit extends Cubit<CheckingProductState> {
     try {
       emit(CheckingProductLoading());
 
-      // TODO: implement checking product
-      // final product = await getProduct(barcode);
+      // TODO: checking on my products
+
+      // TODO: if my product is null, checking on global products
 
       await Future.delayed(const Duration(seconds: 2));
 
-      emit(const CheckingProductLoaded(product: null));
+      emit(const CheckingProductLoaded(
+        myProduct: null,
+        globalProduct: null,
+      ));
     } catch (error) {
       emit(CheckingProductError(error: error));
     }
   }
 }
+
+const mockGlobalProduct = ProductModel(
+  id: '123423',
+  name: 'Product 1',
+  barcode: '1234567890',
+  description: 'Description Product 1',
+  frontImageUrl: 'https://via.placeholder.com/150',
+  backImageUrl: 'https://via.placeholder.com/150',
+);

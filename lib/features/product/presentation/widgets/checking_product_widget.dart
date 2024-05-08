@@ -1,10 +1,21 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../service_locator.dart';
+import '../../../../shared/configs/route_config.dart';
 import '../../../../shared/extensions/context_parsing.dart';
+import '../../../../shared/extensions/object_parsing.dart';
+import '../../../../shared/extensions/router_parsing.dart';
+import '../../../../shared/extensions/string_parsing.dart';
 import '../../../../shared/widgets/app_bars/app_bar_widget.dart';
+import '../../../../shared/widgets/states/state_empty_widget.dart';
+import '../../../../shared/widgets/states/state_error_widget.dart';
 import '../cubit/checking_product/checking_product_cubit.dart';
+import '../pages/add_new_product_page.dart';
+import '../pages/add_product_page.dart';
+import '../pages/product_details_page.dart';
 
 class CheckingProductWidget extends StatelessWidget {
   final String barcode;
@@ -54,47 +65,112 @@ class __BodyState extends State<_Body> {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: context.height * 0.92,
-      child: Scaffold(
-        appBar: AppBarWidget.withCloseButton(
-          title: 'Checking Product',
-          context: context,
-          backgroundColor: Colors.red,
-          iconColor: Colors.black,
-          titleColor: Colors.black,
-        ),
-        body: BlocBuilder<CheckingProductCubit, CheckingProductState>(
-          builder: (context, state) {
-            return Column(
-              children: [
-                if (state is CheckingProductLoaded) ...[
+      height: context.height * 0.95,
+      child: BlocConsumer<CheckingProductCubit, CheckingProductState>(
+        listener: (context, state) {
+          if (state is CheckingProductLoaded) {
+            final myProduct = state.myProduct;
+            final globalProduct = state.globalProduct;
+
+            if (myProduct != null) {
+              // go to product detail
+              SchedulerBinding.instance.addPostFrameCallback((_) {
+                _onGoToPage(
+                  route: RouteConfig.productDetails,
+                  arguments: ProductDetailsPageParams(
+                    product: myProduct,
+                  ),
+                );
+              });
+
+              return;
+            }
+
+            if (globalProduct != null) {
+              // go to add product page
+              SchedulerBinding.instance.addPostFrameCallback((_) {
+                _onGoToPage(
+                  route: RouteConfig.addProduct,
+                  arguments: AddProductPageParams(
+                    product: globalProduct,
+                  ),
+                );
+              });
+
+              return;
+            }
+          }
+        },
+        builder: (context, state) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              AppBarWidget.bottomSheet(
+                title: context.locale.checkingProduct.toCapitalizes(),
+                context: context,
+                iconColor: Colors.black,
+                titleColor: Colors.black,
+              ),
+              if (state is CheckingProductLoaded) ...[
+                if (state.myProduct == null && state.globalProduct == null) ...[
                   Expanded(
-                    child: SingleChildScrollView(
-                      child: Column(
-                        children: [
-                          ListTile(
-                            title: Text(widget.barcode),
-                          ),
-                        ],
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 40,
+                      ),
+                      child: Center(
+                        child: StateEmptyWidget(
+                          title:
+                              '${context.locale.product} "${widget.barcode}" ${context.locale.notFound}',
+                          buttonText: context.locale.addNewProduct,
+                          onTapButton: () {
+                            _onGoToPage(
+                              route: RouteConfig.addNewProduct,
+                              arguments: AddNewProductPageParams(
+                                barcode: widget.barcode,
+                              ),
+                            );
+                          },
+                        ),
                       ),
                     ),
                   ),
-                ] else if (state is CheckingProductError) ...[
-                  Expanded(
-                    child: Center(
-                      child: Text(
-                        state.error.toString(),
-                      ),
-                    ),
-                  ),
-                ] else ...[
-                  const LinearProgressIndicator(),
                 ]
-              ],
-            );
-          },
-        ),
+              ] else if (state is CheckingProductError) ...[
+                Expanded(
+                  child: Center(
+                    child: StateErrorWidget(
+                      title: state.error.message,
+                    ),
+                  ),
+                ),
+              ] else ...[
+                const Expanded(
+                  child: Center(
+                    child: CircularProgressIndicator(),
+                  ),
+                ),
+              ]
+            ],
+          );
+        },
       ),
+    );
+  }
+
+  void _onGoToPage({
+    required RouteConfig route,
+    Object? arguments,
+  }) {
+    // close this page
+    Navigator.of(context).pop();
+
+    // go to the page
+    context.goNamed(
+      route.name,
+      extra: {
+        'params': arguments,
+      },
     );
   }
 }
