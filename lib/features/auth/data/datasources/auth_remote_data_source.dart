@@ -43,6 +43,17 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
         return false;
       }
 
+      // check on firestore
+      final userDocument =
+          await firebaseFirestore.collection('users').doc(user.uid).get();
+      Logger.success("checkSignInStatus userDocument: $userDocument");
+      if (!userDocument.exists) {
+        // sign out
+        await signOut();
+
+        return false;
+      }
+
       return true;
     } catch (error) {
       Logger.error('checkSignInStatus error: $error');

@@ -1,0 +1,114 @@
+import 'dart:io';
+
+import '../../../../core/errors/exception.dart';
+import '../../../../core/networks/network_info.dart';
+import '../../domain/repositories/product_repository.dart';
+import '../datasources/product_remote_datasource.dart';
+import '../models/product_model.dart';
+
+class ProductRepositoryImpl implements ProductRepository {
+  final NetworkInfo networkInfo;
+  final ProductRemoteDataSource productRemoteDataSource;
+
+  const ProductRepositoryImpl({
+    required this.networkInfo,
+    required this.productRemoteDataSource,
+  });
+
+  @override
+  Future<void> addProduct({
+    required ProductModel product,
+  }) async {
+    if (await networkInfo.isConnected) {
+      try {
+        await productRemoteDataSource.addProduct(
+          product: product,
+        );
+      } catch (error) {
+        throw ServerException(
+          code: error,
+        );
+      }
+    } else {
+      throw const NetworkException();
+    }
+  }
+
+  @override
+  Future<List<ProductModel>> getGlobalProducts({
+    required int limit,
+    String? startFromId,
+    String? barcode,
+  }) async {
+    if (await networkInfo.isConnected) {
+      try {
+        final result = await productRemoteDataSource.getGlobalProducts(
+          limit: limit,
+          startFromId: startFromId,
+          barcode: barcode,
+        );
+
+        return result;
+      } catch (error) {
+        throw ServerException(
+          code: error,
+        );
+      }
+    } else {
+      throw const NetworkException();
+    }
+  }
+
+  @override
+  Future<List<ProductModel>> getMyProducts({
+    required int limit,
+    String? startFromId,
+    String? barcode,
+    String? name,
+    String? categoryId,
+    String? locationId,
+  }) async {
+    if (await networkInfo.isConnected) {
+      try {
+        final result = await productRemoteDataSource.getMyProducts(
+          limit: limit,
+          startFromId: startFromId,
+          barcode: barcode,
+          name: name,
+          categoryId: categoryId,
+        );
+
+        return result;
+      } catch (error) {
+        throw ServerException(
+          code: error,
+        );
+      }
+    } else {
+      throw const NetworkException();
+    }
+  }
+
+  @override
+  Future<void> submitNewProduct({
+    required ProductModel product,
+    required File? frontImage,
+    required File? backImage,
+  }) async {
+    if (await networkInfo.isConnected) {
+      try {
+        await productRemoteDataSource.submitNewProduct(
+          product: product,
+          frontImage: frontImage,
+          backImage: backImage,
+        );
+      } catch (error) {
+        throw ServerException(
+          code: error,
+        );
+      }
+    } else {
+      throw const NetworkException();
+    }
+  }
+}

@@ -1,0 +1,271 @@
+import 'dart:io';
+
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_storage/firebase_storage.dart';
+
+import '../../../../core/observers/logger.dart';
+import '../models/product_model.dart';
+
+abstract class ProductRemoteDataSource {
+  Future<List<ProductModel>> getMyProducts({
+    required int limit,
+    String? startFromId,
+    String? barcode,
+    String? name,
+    String? categoryId,
+    String? locationId,
+  });
+  Future<List<ProductModel>> getGlobalProducts({
+    required int limit,
+    String? startFromId,
+    String? barcode,
+  });
+  Future<void> addProduct({
+    required ProductModel product,
+  });
+  Future<void> submitNewProduct({
+    required ProductModel product,
+    required File? frontImage,
+    required File? backImage,
+  });
+}
+
+class ProductRemoteDataSourceImpl implements ProductRemoteDataSource {
+  final FirebaseAuth firebaseAuth;
+  final FirebaseFirestore firebaseFirestore;
+  final FirebaseStorage firebaseStorage;
+
+  ProductRemoteDataSourceImpl({
+    required this.firebaseAuth,
+    required this.firebaseFirestore,
+    required this.firebaseStorage,
+  });
+
+  @override
+  Future<List<ProductModel>> getMyProducts({
+    required int limit,
+    String? startFromId,
+    String? barcode,
+    String? name,
+    String? categoryId,
+    String? locationId,
+  }) async {
+    try {
+      Logger.info(
+          'getMyProducts params: limit $limit, startFromId $startFromId, barcode $barcode, name $name, categoryId $categoryId, locationId $locationId');
+
+      final user = firebaseAuth.currentUser;
+      final userDocument = firebaseFirestore.collection('users').doc(user?.uid);
+      final userProductsCollection = userDocument.collection('products');
+
+      // QUERY START
+      Query<Map<String, dynamic>> query;
+
+      // add limit
+      query = userProductsCollection.limit(limit);
+
+      // if startFromId is not null, start after the document
+      if (startFromId != null) {
+        final startFromDocument =
+            await userProductsCollection.doc(startFromId).get();
+        Logger.success('getMyProducts startFromDocument $startFromDocument');
+
+        query = query.startAfterDocument(startFromDocument);
+      }
+
+      // if barcode is not null, filter by barcode
+      if (barcode != null) {
+        query = query.where('barcode', isEqualTo: barcode);
+      }
+
+      // if name is not null, filter by name
+      if (name != null) {
+        query = query.where('name', isEqualTo: name);
+      }
+
+      // if categoryId is not null, filter by categoryId
+      if (categoryId != null) {
+        query = query.where('category.id', isEqualTo: categoryId);
+      }
+
+      // if locationId is not null, filter by locationId
+      if (locationId != null) {
+        query = query.where('location.id', isEqualTo: locationId);
+      }
+      Logger.info('getMyProducts query $query');
+      // QUERY END
+
+      // get products
+      final products = await query.get();
+      Logger.success('getMyProducts products $products');
+
+      return products.docs.map((doc) {
+        return ProductModel.fromJson(
+          doc.data(),
+          id: doc.id,
+        );
+      }).toList();
+    } catch (error) {
+      Logger.error('getMyProducts error $error');
+
+      rethrow;
+    }
+  }
+
+  @override
+  Future<List<ProductModel>> getGlobalProducts({
+    required int limit,
+    String? startFromId,
+    String? barcode,
+  }) async {
+    try {
+      Logger.info(
+          'getGlobalProducts params: limit $limit, startFromId $startFromId, barcode $barcode');
+
+      final globalProductsCollection =
+          firebaseFirestore.collection('global_products');
+
+      // QUERY START
+      Query<Map<String, dynamic>> query;
+
+      // add limit
+      query = globalProductsCollection.limit(limit);
+
+      // if startFromId is not null, start after the document
+      if (startFromId != null) {
+        final startFromDocument =
+            await globalProductsCollection.doc(startFromId).get();
+        Logger.success(
+            'getGlobalProducts startFromDocument $startFromDocument');
+
+        query = query.startAfterDocument(startFromDocument);
+      }
+
+      // if barcode is not null, filter by barcode
+      if (barcode != null) {
+        query = query.where('barcode', isEqualTo: barcode);
+      }
+      Logger.info('getGlobalProducts query $query');
+      // QUERY END
+
+      // get products
+      final products = await query.get();
+      Logger.success('getGlobalProducts products $products');
+
+      return products.docs.map((doc) {
+        return ProductModel.fromJson(
+          doc.data(),
+          id: doc.id,
+          productId: doc
+              .id, // productId is the same as document id for global products
+        );
+      }).toList();
+    } catch (error) {
+      Logger.error('getGlobalProducts error $error');
+
+      rethrow;
+    }
+  }
+
+  @override
+  Future<void> addProduct({
+    required ProductModel product,
+  }) async {
+    try {
+      Logger.info('addProduct product $product');
+
+      final user = firebaseAuth.currentUser;
+      final userDocument = firebaseFirestore.collection('users').doc(user?.uid);
+      final userProductsCollection = userDocument.collection('products');
+
+      // add product
+      final result = await userProductsCollection.add(
+        product.addProductJson(),
+      );
+      Logger.success('addProduct result $result');
+    } catch (error) {
+      Logger.error('addProduct error $error');
+
+      rethrow;
+    }
+  }
+
+  @override
+  Future<void> submitNewProduct({
+    required ProductModel product,
+    required File? frontImage,
+    required File? backImage,
+  }) async {
+    try {
+      Logger.info('submitNewProduct product $product');
+
+      final user = firebaseAuth.currentUser;
+      final newProductsCollection =
+          firebaseFirestore.collection('new_products');
+
+      // submit new product
+      final resultSubmitProduct = await newProductsCollection.add(
+        product.newProductJson(
+          userId: user?.uid, // for user who submit new product
+          newSubmitStatus: 'pending', // add submit status
+        ),
+      );
+      Logger.success(
+          'submitNewProduct resultSubmitProduct $resultSubmitProduct');
+
+      // upload photo to storage
+      String? frontImageUrl;
+      String? backImageUrl;
+      if (frontImage != null) {
+        frontImageUrl = await uploadImage(
+          path: 'products/${resultSubmitProduct.id}',
+          fileName: 'front',
+          image: frontImage,
+        );
+      }
+      Logger.success('submitNewProduct frontImageUrl $frontImageUrl');
+      if (backImage != null) {
+        backImageUrl = await uploadImage(
+          path: 'products/${resultSubmitProduct.id}',
+          fileName: 'back',
+          image: backImage,
+        );
+      }
+      Logger.success('submitNewProduct backImageUrl $backImageUrl');
+
+      // update product with image url
+      await resultSubmitProduct.update({
+        'front_image_url': frontImageUrl,
+        'back_image_url': backImageUrl,
+      });
+      Logger.success('submitNewProduct');
+    } catch (error) {
+      Logger.error('submitNewProduct error $error');
+
+      rethrow;
+    }
+  }
+
+  Future<String> uploadImage({
+    required String path,
+    required String fileName,
+    required File image,
+  }) async {
+    try {
+      Logger.info('uploadImage path $path, fileName $fileName, image $image');
+
+      final ref = firebaseStorage.ref().child(path).child(fileName);
+      final uploadTask = ref.putFile(image);
+      final snapshot = await uploadTask.whenComplete(() => null);
+      final downloadUrl = await snapshot.ref.getDownloadURL();
+      Logger.success('uploadImage downloadUrl $downloadUrl');
+
+      return downloadUrl;
+    } catch (error) {
+      Logger.error('uploadImage error $error');
+
+      rethrow;
+    }
+  }
+}

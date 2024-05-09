@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_storage/firebase_storage.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -34,6 +35,13 @@ import 'features/locale/domain/usecases/get_locale_usecase.dart';
 import 'features/locale/domain/usecases/set_locale_usecase.dart';
 import 'features/locale/presentation/cubit/locale/locale_cubit.dart';
 import 'features/main/presentation/cubit/bottom_navigation/bottom_navigation_cubit.dart';
+import 'features/product/data/datasources/product_remote_datasource.dart';
+import 'features/product/data/repositories/product_repository_impl.dart';
+import 'features/product/domain/repositories/product_repository.dart';
+import 'features/product/domain/usecases/add_product_usecase.dart';
+import 'features/product/domain/usecases/get_global_products_usecase.dart';
+import 'features/product/domain/usecases/get_my_products_usecase.dart';
+import 'features/product/domain/usecases/submit_new_product_usecase.dart';
 import 'features/product/presentation/cubit/checking_product/checking_product_cubit.dart';
 import 'shared/widgets/loadings/cubit/full_screen_loading/full_screen_loading_cubit.dart';
 
@@ -61,17 +69,17 @@ Future<void> _extnernal() async {
     return Connectivity();
   });
 
-  // FirebaseAnalytics
+  // Firebase Analytics
   sl.registerLazySingleton<FirebaseAnalytics>(() {
     return FirebaseAnalytics.instance;
   });
 
-  // FirebaseFirestore
+  // Firebase Firestore
   sl.registerLazySingleton<FirebaseFirestore>(() {
     return FirebaseFirestore.instance;
   });
 
-  // FirebaseAuth
+  // Firebase Auth
   sl.registerLazySingleton<FirebaseAuth>(() {
     return FirebaseAuth.instance;
   });
@@ -80,6 +88,11 @@ Future<void> _extnernal() async {
   final sharedPreferences = await SharedPreferences.getInstance();
   sl.registerLazySingleton<SharedPreferences>(() {
     return sharedPreferences;
+  });
+
+  // Firebase Storage
+  sl.registerLazySingleton<FirebaseStorage>(() {
+    return FirebaseStorage.instance;
   });
 }
 
@@ -247,8 +260,50 @@ Future<void> _main() async {
 }
 
 Future<void> _product() async {
+  // data sources
+  sl.registerLazySingleton<ProductRemoteDataSource>(() {
+    return ProductRemoteDataSourceImpl(
+      firebaseFirestore: sl(),
+      firebaseAuth: sl(),
+      firebaseStorage: sl(),
+    );
+  });
+
+  // repositories
+  sl.registerLazySingleton<ProductRepository>(() {
+    return ProductRepositoryImpl(
+      networkInfo: sl(),
+      productRemoteDataSource: sl(),
+    );
+  });
+
+  // use cases
+  sl.registerLazySingleton<GetMyProductsUseCase>(() {
+    return GetMyProductsUseCase(
+      productRepository: sl(),
+    );
+  });
+  sl.registerLazySingleton<GetGlobalProductsUseCase>(() {
+    return GetGlobalProductsUseCase(
+      productRepository: sl(),
+    );
+  });
+  sl.registerLazySingleton<AddProductUseCase>(() {
+    return AddProductUseCase(
+      productRepository: sl(),
+    );
+  });
+  sl.registerLazySingleton<SubmitNewProductUseCase>(() {
+    return SubmitNewProductUseCase(
+      productRepository: sl(),
+    );
+  });
+
   // cubit
   sl.registerFactory<CheckingProductCubit>(() {
-    return CheckingProductCubit();
+    return CheckingProductCubit(
+      getMyProductsUseCase: sl(),
+      getGlobalProductsUseCase: sl(),
+    );
   });
 }
