@@ -13,7 +13,7 @@ import '../../../../shared/widgets/app_bars/app_bar_widget.dart';
 import '../../../../shared/widgets/states/state_empty_widget.dart';
 import '../../../../shared/widgets/states/state_error_widget.dart';
 import '../cubit/checking_product/checking_product_cubit.dart';
-import '../pages/add_new_product_page.dart';
+import '../pages/submit_new_product_page.dart';
 import '../pages/add_product_page.dart';
 import '../pages/product_details_page.dart';
 
@@ -125,8 +125,8 @@ class __BodyState extends State<_Body> {
                           buttonText: context.locale.addNewProduct,
                           onTapButton: () {
                             _onGoToPage(
-                              route: RouteConfig.addNewProduct,
-                              arguments: AddNewProductPageParams(
+                              route: RouteConfig.submitNewProduct,
+                              arguments: SubmitNewProductPageParams(
                                 barcode: widget.barcode,
                               ),
                             );

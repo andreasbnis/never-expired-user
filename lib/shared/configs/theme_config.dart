@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import 'color_config.dart';
+import 'text_style_config.dart';
 
 class ThemeConfig {
   static ThemeData get light {
@@ -17,12 +18,10 @@ class ThemeConfig {
         color: const Color(0xFFFFFFFF),
         elevation: 0,
         iconTheme: const IconThemeData(
-          color: Color(0xFF000000),
-        ),
-        titleTextStyle: GoogleFonts.poppins(
           color: Colors.black,
-          fontSize: 22,
-          fontWeight: FontWeight.w500,
+        ),
+        titleTextStyle: TextStyleConfig.title4.copyWith(
+          color: Colors.black,
         ),
       ),
     );

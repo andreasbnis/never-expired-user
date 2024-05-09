@@ -346,7 +346,7 @@ class SwitchCameraButton extends StatelessWidget {
           color: Colors.white,
           onPressed: () async {
             // show fullscreen loading
-            context.showFullScreenLoading;
+            context.showFullScreenLoading();
 
             await Future.wait([
               controller.switchCamera(),

@@ -38,8 +38,12 @@ extension ContextParsing on BuildContext {
     );
   }
 
-  void get showFullScreenLoading {
-    BlocProvider.of<FullScreenLoadingCubit>(this).show();
+  void showFullScreenLoading({
+    String? message,
+  }) {
+    BlocProvider.of<FullScreenLoadingCubit>(this).show(
+      message: message,
+    );
   }
 
   void get hideFullScreenLoading {

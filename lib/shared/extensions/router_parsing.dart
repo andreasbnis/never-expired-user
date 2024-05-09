@@ -7,7 +7,7 @@ import '../../features/auth/presentation/pages/sign_in_page.dart';
 import '../../features/auth/presentation/pages/sign_up_page.dart';
 import '../../features/auth/presentation/pages/splash_page.dart';
 import '../../features/main/presentation/pages/main_page.dart';
-import '../../features/product/presentation/pages/add_new_product_page.dart';
+import '../../features/product/presentation/pages/submit_new_product_page.dart';
 import '../../features/product/presentation/pages/add_product_page.dart';
 import '../../features/product/presentation/pages/product_details_page.dart';
 import '../../features/product/presentation/pages/scan_product_page.dart';
@@ -43,7 +43,7 @@ extension RouterParsing on RouteConfig {
         return 'SCAN_PRODUCT';
       case RouteConfig.addProduct:
         return 'ADD_PRODUCT';
-      case RouteConfig.addNewProduct:
+      case RouteConfig.submitNewProduct:
         return 'ADD_NEW_PRODUCT';
       case RouteConfig.notificationSettings:
         return 'NOTIFICATION_SETTINGS';
@@ -80,7 +80,7 @@ extension RouterParsing on RouteConfig {
         return 'scan-product';
       case RouteConfig.addProduct:
         return 'add-product';
-      case RouteConfig.addNewProduct:
+      case RouteConfig.submitNewProduct:
         return 'add-new-product';
       case RouteConfig.notificationSettings:
         return 'notification-settings';
@@ -135,10 +135,10 @@ extension RouterParsing on RouteConfig {
         return AddProductPage(
           params: params,
         );
-      case RouteConfig.addNewProduct:
-        final params = arguments?['params'] as AddNewProductPageParams?;
+      case RouteConfig.submitNewProduct:
+        final params = arguments?['params'] as SubmitNewProductPageParams?;
 
-        return AddNewProductPage(
+        return SubmitNewProductPage(
           params: params,
         );
       case RouteConfig.notificationSettings:

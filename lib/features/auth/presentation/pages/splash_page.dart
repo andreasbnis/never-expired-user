@@ -71,7 +71,7 @@ class _SplashPageState extends State<SplashPage> {
   Future<bool> _onCheckLoginStatus() async {
     try {
       // check login status
-      final result = sl<CheckSignInStatusUseCase>().call(NoParams());
+      final result = await sl<CheckSignInStatusUseCase>().call(NoParams());
 
       return result;
     } catch (_) {

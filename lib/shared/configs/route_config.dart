@@ -11,7 +11,7 @@ enum RouteConfig {
   productDetails,
   scanProduct,
   addProduct,
-  addNewProduct,
+  submitNewProduct,
   notificationSettings,
   displaySettings,
   privacyPolicySetting,

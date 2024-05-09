@@ -98,7 +98,9 @@ class MainApp extends StatelessWidget {
                   BlocBuilder<FullScreenLoadingCubit, FullScreenLoadingState>(
                     builder: (context, state) {
                       if (state is ShowFullScreenLoading) {
-                        return const FullScreenLoadingWidget();
+                        return FullScreenLoadingWidget(
+                          message: state.message,
+                        );
                       }
 
                       return const SizedBox.shrink();

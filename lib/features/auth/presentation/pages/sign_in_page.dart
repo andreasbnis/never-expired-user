@@ -195,7 +195,7 @@ class _SignInPageState extends State<SignInPage> {
       context.closeKeyboard;
 
       // show fullscreen loading
-      context.showFullScreenLoading;
+      context.showFullScreenLoading();
 
       // sign in
       await sl<SignInUseCase>().call(

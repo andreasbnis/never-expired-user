@@ -6,8 +6,12 @@ part 'full_screen_loading_state.dart';
 class FullScreenLoadingCubit extends Cubit<FullScreenLoadingState> {
   FullScreenLoadingCubit() : super(HideFullScreenLoading());
 
-  void show() {
-    emit(ShowFullScreenLoading());
+  void show({
+    String? message,
+  }) {
+    emit(ShowFullScreenLoading(
+      message: message,
+    ));
   }
 
   void hide() {

@@ -1,16 +1,60 @@
 import 'package:flutter/material.dart';
 
+import '../../configs/color_config.dart';
+import '../../configs/text_style_config.dart';
+import '../../extensions/context_parsing.dart';
+
 class FullScreenLoadingWidget extends StatelessWidget {
-  const FullScreenLoadingWidget({super.key});
+  final String? message;
+
+  const FullScreenLoadingWidget({
+    super.key,
+    this.message,
+  });
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.5),
-      ),
-      child: const Center(
-        child: CircularProgressIndicator(),
+    return Scaffold(
+      backgroundColor: Colors.black.withOpacity(0.5),
+      body: SizedBox(
+        width: context.width,
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Container(
+              height: 130,
+              width: 130,
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const SizedBox(
+                    width: 50,
+                    height: 50,
+                    child: CircularProgressIndicator(
+                      color: ColorConfig.main,
+                      strokeWidth: 2.5,
+                    ),
+                  ),
+                  const SizedBox(
+                    height: 12,
+                  ),
+                  Text(
+                    message ?? "Loading...",
+                    style: TextStyleConfig.title3,
+                    maxLines: 2,
+                    textAlign: TextAlign.center,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

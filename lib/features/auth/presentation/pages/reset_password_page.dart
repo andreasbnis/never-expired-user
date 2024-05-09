@@ -149,7 +149,7 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
       context.closeKeyboard;
 
       // show fullscreen loading
-      context.showFullScreenLoading;
+      context.showFullScreenLoading();
 
       // reset password
       await sl<ResetPasswordUseCase>().call(

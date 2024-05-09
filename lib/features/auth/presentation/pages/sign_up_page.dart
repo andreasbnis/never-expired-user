@@ -234,7 +234,7 @@ class _SignUpPageState extends State<SignUpPage> {
       context.closeKeyboard;
 
       // show fullscreen loading
-      context.showFullScreenLoading;
+      context.showFullScreenLoading();
 
       // sign up
       await sl<SignUpUseCase>().call(
