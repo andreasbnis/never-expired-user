@@ -1,0 +1,299 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../../../../../service_locator.dart';
+import '../../../../../shared/configs/color_config.dart';
+import '../../../../../shared/configs/size_config.dart';
+import '../../../../../shared/configs/text_style_config.dart';
+import '../../../../../shared/extensions/add_product_step_parsing.dart';
+import '../../../../../shared/extensions/add_product_type_parsing.dart';
+import '../../../../../shared/extensions/context_parsing.dart';
+import '../../../../../shared/extensions/object_parsing.dart';
+import '../../../../../shared/widgets/buttons/normal_text_button_widget.dart';
+import '../../../../../shared/widgets/dialogs/confirmation_dialog_widget.dart';
+import '../../../../../shared/widgets/dialogs/error_dialog_widget.dart';
+import '../../../../../shared/widgets/indicators/circular_page_indicator_widget.dart';
+import '../../../data/models/product_model.dart';
+import '../../cubit/add_product/add_product_cubit.dart';
+
+class AddProductPageParams {
+  final ProductModel? product;
+  final AddProductType addProductType;
+
+  const AddProductPageParams({
+    required this.product,
+    required this.addProductType,
+  });
+}
+
+class AddProductPage extends StatelessWidget {
+  final AddProductPageParams params;
+
+  const AddProductPage({
+    super.key,
+    required this.params,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocProvider(
+      create: (context) => sl<AddProductCubit>(),
+      child: _Body(
+        params: params,
+      ),
+    );
+  }
+}
+
+class _Body extends StatefulWidget {
+  final AddProductPageParams params;
+
+  const _Body({
+    required this.params,
+  });
+
+  @override
+  State<_Body> createState() => __BodyState();
+}
+
+class __BodyState extends State<_Body> {
+  final _pageController = PageController();
+
+  @override
+  void initState() {
+    super.initState();
+
+    BlocProvider.of<AddProductCubit>(context).init(
+      type: widget.params.addProductType,
+      product: widget.params.product,
+    );
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+
+    _pageController.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocBuilder<AddProductCubit, AddProductState>(
+      builder: (context, state) {
+        return PopScope(
+          canPop: false,
+          onPopInvoked: (didPop) {
+            if (didPop) {
+              return;
+            }
+
+            _onBack(
+              currentStep: state.currentStep,
+            );
+          },
+          child: Scaffold(
+              appBar: AppBar(
+                title: Text(
+                  widget.params.addProductType.appbarTitle(context),
+                ),
+              ),
+              body: Padding(
+                padding: EdgeInsets.symmetric(
+                  horizontal: SizeConfig.horizontalPadding,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const SizedBox(
+                      height: 10,
+                    ),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                state.currentStep.title(context),
+                                style: TextStyleConfig.title4.copyWith(
+                                  color: ColorConfig.black3,
+                                ),
+                              ),
+                              const SizedBox(
+                                height: 3,
+                              ),
+                              Text(
+                                "${context.locale.next} - ${state.currentStep.nextStep()?.title(context) ?? context.locale.saveData}",
+                                style: TextStyleConfig.description5.copyWith(
+                                  color: ColorConfig.textGrey3,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        CircularPageIndicatorWidget(
+                          currentPage: state.currentStep.index + 1,
+                          totalPage: AddProductStep.values.length,
+                        ),
+                      ],
+                    ),
+                    Expanded(
+                      child: PageView(
+                        controller: _pageController,
+                        children: AddProductStep.values
+                            .map(
+                              (step) => step.stepWidget,
+                            )
+                            .toList(),
+                      ),
+                    ),
+                    const SizedBox(
+                      height: 10,
+                    ),
+                    Row(
+                      children: [
+                        if (state.currentStep != AddProductStep.first) ...[
+                          // if not first step, show back button
+                          Expanded(
+                            child: NormalTextButtonWidget(
+                              text: context.locale.back,
+                              borderColor: ColorConfig.main,
+                              backgroundColor: Colors.white,
+                              textColor: ColorConfig.main,
+                              onTap: () {
+                                _onBack(
+                                  currentStep: state.currentStep,
+                                );
+                              },
+                            ),
+                          ),
+                          const SizedBox(
+                            width: 10,
+                          ),
+                        ],
+                        Expanded(
+                          child: NormalTextButtonWidget(
+                            text: state.currentStep.confirmButtonText(context),
+                            width: context.width,
+                            onTap: () {
+                              _onNext(
+                                currentStep: state.currentStep,
+                              );
+                            },
+                          ),
+                        ),
+                      ],
+                    ),
+                    SizedBox(
+                      height: SizeConfig.bottomPadding,
+                    ),
+                  ],
+                ),
+              )),
+        );
+      },
+    );
+  }
+
+  Future<void> _onNext({
+    required AddProductStep currentStep,
+  }) async {
+    if (_pageController.page != AddProductStep.values.length - 1) {
+      _pageController.nextPage(
+        duration: const Duration(milliseconds: 300),
+        curve: Curves.easeInOut,
+      );
+
+      BlocProvider.of<AddProductCubit>(context).onNextStep(
+        step: currentStep.nextStep(),
+      );
+    } else {
+      // show dialog confirmation
+      final isConfirm = await context.showDialog(
+        child: ConfirmationDialogWidget(
+          title:
+              '${context.locale.areYouSureWantSave(context.locale.product)}?',
+          description: "${context.locale.makeSureDataIsCorrect}.",
+          onClose: () {
+            Navigator.of(context).pop(false);
+          },
+          onConfirm: () {
+            Navigator.of(context).pop(true);
+          },
+        ),
+      );
+
+      if (!isConfirm) {
+        return;
+      }
+
+      // submit data
+      _onSubmitNewProduct();
+    }
+  }
+
+  Future<void> _onBack({
+    required AddProductStep currentStep,
+  }) async {
+    if (_pageController.page != 0) {
+      // back to previous step
+      _pageController.previousPage(
+        duration: const Duration(milliseconds: 300),
+        curve: Curves.easeInOut,
+      );
+
+      BlocProvider.of<AddProductCubit>(context).onBackStep(
+        step: currentStep.previousStep(),
+      );
+    } else {
+      // show dialog confirmation
+      final isConfirm = await context.showDialog(
+        child: ConfirmationDialogWidget(
+          title: '${context.locale.areYouSureWantBack}?',
+          description: "${context.locale.allYourFilledDataWillBeLose}.",
+          onClose: () {
+            Navigator.of(context).pop(false);
+          },
+          onConfirm: () {
+            Navigator.of(context).pop(true);
+          },
+        ),
+      );
+
+      if (!isConfirm) {
+        return;
+      }
+
+      // back to previous page
+      Navigator.of(context).pop();
+    }
+  }
+
+  Future<void> _onSubmitNewProduct() async {
+    try {
+      // show loading
+      context.showFullScreenLoading;
+
+      // submit product
+      await BlocProvider.of<AddProductCubit>(context).submitProduct();
+
+      // show success dialog
+      context.showDialog(
+        child: ErrorDialogWidget(
+          title: context.locale.successSubmitNewProduct,
+          description: context.locale.weWillReviewYourProduct,
+        ),
+      );
+    } catch (error) {
+      context.showDialog(
+        child: ErrorDialogWidget(
+          title: context.locale.failedSubmitProduct,
+          description: error.message,
+        ),
+      );
+    } finally {
+      // hide loading
+      context.hideFullScreenLoading;
+    }
+  }
+}

@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../service_locator.dart';
 import '../../../../shared/configs/route_config.dart';
+import '../../../../shared/extensions/add_product_type_parsing.dart';
 import '../../../../shared/extensions/context_parsing.dart';
 import '../../../../shared/extensions/object_parsing.dart';
 import '../../../../shared/extensions/router_parsing.dart';
@@ -12,9 +13,9 @@ import '../../../../shared/extensions/string_parsing.dart';
 import '../../../../shared/widgets/app_bars/app_bar_widget.dart';
 import '../../../../shared/widgets/states/state_empty_widget.dart';
 import '../../../../shared/widgets/states/state_error_widget.dart';
+import '../../data/models/product_model.dart';
 import '../cubit/checking_product/checking_product_cubit.dart';
-import '../pages/submit_new_product_page.dart';
-import '../pages/add_product_page.dart';
+import '../pages/add_product/add_product_page.dart';
 import '../pages/product_details_page.dart';
 
 class CheckingProductWidget extends StatelessWidget {
@@ -93,6 +94,7 @@ class __BodyState extends State<_Body> {
                   route: RouteConfig.addProduct,
                   arguments: AddProductPageParams(
                     product: globalProduct,
+                    addProductType: AddProductType.add,
                   ),
                 );
               });
@@ -125,9 +127,12 @@ class __BodyState extends State<_Body> {
                           buttonText: context.locale.addNewProduct,
                           onTapButton: () {
                             _onGoToPage(
-                              route: RouteConfig.submitNewProduct,
-                              arguments: SubmitNewProductPageParams(
-                                barcode: widget.barcode,
+                              route: RouteConfig.addProduct,
+                              arguments: AddProductPageParams(
+                                product: ProductModel(
+                                  barcode: widget.barcode,
+                                ),
+                                addProductType: AddProductType.submitNew,
                               ),
                             );
                           },

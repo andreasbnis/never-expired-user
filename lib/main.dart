@@ -12,7 +12,6 @@ import 'core/routers/router_info.dart';
 import 'features/auth/presentation/cubit/yaml/yaml_cubit.dart';
 import 'features/locale/presentation/cubit/locale/locale_cubit.dart';
 import 'features/main/presentation/cubit/bottom_navigation/bottom_navigation_cubit.dart';
-import 'firebase_options.dart';
 import 'service_locator.dart' as di;
 import 'service_locator.dart';
 import 'shared/configs/theme_config.dart';
@@ -40,9 +39,7 @@ Future<void> init() async {
   ]);
 
   // firebase init
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
+  await Firebase.initializeApp();
 
   // Initialize dependency injection
   await di.init();

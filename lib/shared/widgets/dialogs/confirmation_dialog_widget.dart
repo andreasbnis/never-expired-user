@@ -28,7 +28,7 @@ class ConfirmationDialogWidget extends StatelessWidget {
       imageWidget: SvgPicture.asset(
         AssetPath.wellDoneIllustration,
         fit: BoxFit.cover,
-        width: 200,
+        width: 180,
       ),
       buttonWidget: Column(
         mainAxisSize: MainAxisSize.min,

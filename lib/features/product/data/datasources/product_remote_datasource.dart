@@ -255,8 +255,12 @@ class ProductRemoteDataSourceImpl implements ProductRemoteDataSource {
     try {
       Logger.info('uploadImage path $path, fileName $fileName, image $image');
 
+      // TODO: compress image
+
       final ref = firebaseStorage.ref().child(path).child(fileName);
       final uploadTask = ref.putFile(image);
+
+      // upload image
       final snapshot = await uploadTask.whenComplete(() => null);
       final downloadUrl = await snapshot.ref.getDownloadURL();
       Logger.success('uploadImage downloadUrl $downloadUrl');

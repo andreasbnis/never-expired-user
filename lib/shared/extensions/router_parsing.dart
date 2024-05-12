@@ -7,10 +7,10 @@ import '../../features/auth/presentation/pages/sign_in_page.dart';
 import '../../features/auth/presentation/pages/sign_up_page.dart';
 import '../../features/auth/presentation/pages/splash_page.dart';
 import '../../features/main/presentation/pages/main_page.dart';
-import '../../features/product/presentation/pages/submit_new_product_page.dart';
-import '../../features/product/presentation/pages/add_product_page.dart';
+import '../../features/product/presentation/pages/add_product/add_product_page.dart';
 import '../../features/product/presentation/pages/product_details_page.dart';
 import '../../features/product/presentation/pages/scan_product_page.dart';
+import '../../features/product/presentation/pages/submit_new_product_page.dart';
 import '../../features/setting/presentation/pages/display_settings_page.dart';
 import '../../features/setting/presentation/pages/notification_settings_page.dart';
 import '../../features/webview/presentation/pages/webview_page.dart';
@@ -130,7 +130,7 @@ extension RouterParsing on RouteConfig {
       case RouteConfig.scanProduct:
         return const ScanProductPage();
       case RouteConfig.addProduct:
-        final params = arguments?['params'] as AddProductPageParams?;
+        final params = arguments?['params'] as AddProductPageParams;
 
         return AddProductPage(
           params: params,

@@ -58,5 +58,28 @@
     "product": "Produk",
     "checkingProduct": "Memeriksa produk",
     "scanProduct": "Scan Produk",
-    "addNewProduct": "Tambah produk baru"
+    "addNewProduct": "Tambah produk baru",
+    "addProduct": "Tambah produk",
+    "photos": "Foto",
+    "details": "Detail",
+    "quantityAndExpirationDate": "Jumlah dan Tanggal Kedaluwarsa",
+    "reviewAndConfirmation": "Tinjauan dan Konfirmasi",
+    "saveData": "Simpan data",
+    "next": "Selanjutnya",
+    "back": "Kembali",
+    "areYouSureWantSave": "Apakah Anda yakin ingin menyimpan {item} ini",
+    "@areYouSureWantSave": {
+        "placeholders": {
+            "item": {
+                "type": "String"
+            }
+        }
+    },
+    "makeSureDataIsCorrect": "Pastikan data Anda sudah benar",
+    "submit": "Kirim",
+    "areYouSureWantBack": "Apakah Anda yakin ingin menutup halaman ini",
+    "allYourFilledDataWillBeLose": "Semua data yang Anda isi akan hilang",
+    "successSubmitNewProduct": "Successfully submit new product",
+    "weWillReviewYourProduct": "We will review the products you submit soon",
+    "failedSubmitProduct": "Failed submit product"
 }

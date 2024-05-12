@@ -58,5 +58,28 @@
     "product": "Product",
     "checkingProduct": "Checking Product",
     "scanProduct": "Scan Product",
-    "addNewProduct": "Add new product"
+    "addNewProduct": "Add new product",
+    "addProduct": "Add product",
+    "photos": "Photos",
+    "details": "Details",
+    "quantityAndExpirationDate": "Quantity and Expiration Date",
+    "reviewAndConfirmation": "Review and Confirmation",
+    "saveData": "Save data",
+    "next": "Next",
+    "back": "Back",
+    "areYouSureWantSave": "Are you sure want save this {item}",
+    "@areYouSureWantSave": {
+        "placeholders": {
+            "item": {
+                "type": "String"
+            }
+        }
+    },
+    "makeSureDataIsCorrect": "Make sure your data is correct",
+    "submit": "Submit",
+    "areYouSureWantBack": "Are you sure want close this page",
+    "allYourFilledDataWillBeLose": "All your filled data will be lose",
+    "successSubmitNewProduct": "Berhasil mengirimkan produk baru",
+    "weWillReviewYourProduct": "Produk yang kamu tambahkan akan segera kami review",
+    "failedSubmitProduct": "Gagal menambahkan produk"
 }

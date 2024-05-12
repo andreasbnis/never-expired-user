@@ -42,6 +42,7 @@ import 'features/product/domain/usecases/add_product_usecase.dart';
 import 'features/product/domain/usecases/get_global_products_usecase.dart';
 import 'features/product/domain/usecases/get_my_products_usecase.dart';
 import 'features/product/domain/usecases/submit_new_product_usecase.dart';
+import 'features/product/presentation/cubit/add_product/add_product_cubit.dart';
 import 'features/product/presentation/cubit/checking_product/checking_product_cubit.dart';
 import 'shared/widgets/loadings/cubit/full_screen_loading/full_screen_loading_cubit.dart';
 
@@ -304,6 +305,12 @@ Future<void> _product() async {
     return CheckingProductCubit(
       getMyProductsUseCase: sl(),
       getGlobalProductsUseCase: sl(),
+    );
+  });
+  sl.registerFactory<AddProductCubit>(() {
+    return AddProductCubit(
+      addProductUseCase: sl(),
+      submitNewProductUseCase: sl(),
     );
   });
 }
