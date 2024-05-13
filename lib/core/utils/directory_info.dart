@@ -10,11 +10,6 @@ abstract class DirectoryInfo {
   Future<File> createNewFileInDocumentsDirectory({
     required String fileName,
   });
-  Future<File> saveFileInDirectory({
-    required Directory directory,
-    required String fileName,
-    required List<int> bytes,
-  });
 }
 
 class DirectoryInfoImpl implements DirectoryInfo {
@@ -47,27 +42,6 @@ class DirectoryInfoImpl implements DirectoryInfo {
       return file;
     } catch (error) {
       Logger.error('createNewFileInDocumentsDirectory error $error');
-
-      rethrow;
-    }
-  }
-
-  @override
-  Future<File> saveFileInDirectory({
-    required Directory directory,
-    required String fileName,
-    required List<int> bytes,
-  }) async {
-    try {
-      final file = File('${directory.path}/$fileName');
-      Logger.info('saveFileInDirectory file $file');
-
-      await file.writeAsBytes(bytes);
-      Logger.info('saveFileInDirectory file $file, size ${file.lengthSync()}');
-
-      return file;
-    } catch (error) {
-      Logger.error('saveFileInDirectory error $error');
 
       rethrow;
     }

@@ -101,6 +101,7 @@ class _BodyState extends State<_Body> {
                 Expanded(
                   child: PageView(
                     controller: _pageController,
+                    physics: const NeverScrollableScrollPhysics(),
                     onPageChanged:
                         BlocProvider.of<OnboardingCubit>(context).onChanged,
                     children: OnboardingItem.values

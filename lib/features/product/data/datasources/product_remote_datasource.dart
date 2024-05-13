@@ -5,6 +5,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 
 import '../../../../core/observers/logger.dart';
+import '../../../../core/utils/image_compress_info.dart';
 import '../models/product_model.dart';
 
 abstract class ProductRemoteDataSource {
@@ -35,11 +36,13 @@ class ProductRemoteDataSourceImpl implements ProductRemoteDataSource {
   final FirebaseAuth firebaseAuth;
   final FirebaseFirestore firebaseFirestore;
   final FirebaseStorage firebaseStorage;
+  final ImageCompressInfo imageCompressInfo;
 
   ProductRemoteDataSourceImpl({
     required this.firebaseAuth,
     required this.firebaseFirestore,
     required this.firebaseStorage,
+    required this.imageCompressInfo,
   });
 
   @override
@@ -255,10 +258,13 @@ class ProductRemoteDataSourceImpl implements ProductRemoteDataSource {
     try {
       Logger.info('uploadImage path $path, fileName $fileName, image $image');
 
-      // TODO: compress image
+      // compress image
+      final compressedImage = await imageCompressInfo.compressImage(
+        file: image,
+      );
 
       final ref = firebaseStorage.ref().child(path).child(fileName);
-      final uploadTask = ref.putFile(image);
+      final uploadTask = ref.putFile(compressedImage);
 
       // upload image
       final snapshot = await uploadTask.whenComplete(() => null);

@@ -4,7 +4,6 @@ import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../../../../core/utils/image_compress_info.dart';
 import '../../../../../../core/utils/toast_info.dart';
 import '../../../../../../service_locator.dart';
 import '../../../../../../shared/configs/color_config.dart';
@@ -86,10 +85,6 @@ class _FirstStepWidgetState extends State<FirstStepWidget> {
       if (result == null) {
         return;
       }
-
-      await sl<ImageCompressInfo>().compressImage(
-        file: result,
-      );
 
       switch (direction) {
         case ProductPhotoDirection.front:

@@ -295,6 +295,7 @@ Future<void> _product() async {
       firebaseFirestore: sl(),
       firebaseAuth: sl(),
       firebaseStorage: sl(),
+      imageCompressInfo: sl(),
     );
   });
 

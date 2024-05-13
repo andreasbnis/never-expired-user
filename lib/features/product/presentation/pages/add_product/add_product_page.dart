@@ -140,6 +140,7 @@ class __BodyState extends State<_Body> {
                   Expanded(
                     child: PageView(
                       controller: _pageController,
+                      physics: const NeverScrollableScrollPhysics(),
                       children: AddProductStep.values
                           .map(
                             (step) => step.stepWidget,
@@ -265,7 +266,7 @@ class __BodyState extends State<_Body> {
       );
     } else {
       // show dialog confirmation
-      final isConfirm = await context.showDialog(
+      final isConfirm = await context.showDialog<bool?>(
         child: ConfirmationDialogWidget(
           title: '${context.locale.areYouSureWantBack}?',
           description: "${context.locale.allYourFilledDataWillBeLose}.",
@@ -278,7 +279,7 @@ class __BodyState extends State<_Body> {
         ),
       );
 
-      if (!isConfirm) {
+      if (isConfirm != true) {
         return;
       }
 
