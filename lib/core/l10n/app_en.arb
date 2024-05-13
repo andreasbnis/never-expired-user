@@ -79,7 +79,13 @@
     "submit": "Submit",
     "areYouSureWantBack": "Are you sure want close this page",
     "allYourFilledDataWillBeLose": "All your filled data will be lose",
-    "successSubmitNewProduct": "Berhasil mengirimkan produk baru",
-    "weWillReviewYourProduct": "Produk yang kamu tambahkan akan segera kami review",
-    "failedSubmitProduct": "Gagal menambahkan produk"
+    "successSubmitNewProduct": "Successfully submit new product",
+    "weWillReviewYourProduct": "We will review the products you submit soon",
+    "failedSubmitProduct": "Failed submit product",
+    "frontPhoto": "Front Photo",
+    "backPhoto": "Back Photo",
+    "addNewPhoto": "Add new photo",
+    "selectPhotoFrom": "Select image source",
+    "camera": "Camera",
+    "gallery": "Gallery"
 }

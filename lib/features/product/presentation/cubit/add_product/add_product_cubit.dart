@@ -108,6 +108,22 @@ class AddProductCubit extends Cubit<AddProductState> {
     }
   }
 
+  void setFrontPhoto({
+    required File? photo,
+  }) {
+    emit(state.copyWith(
+      frontImage: photo,
+    ));
+  }
+
+  void setBackPhoto({
+    required File? photo,
+  }) {
+    emit(state.copyWith(
+      backImage: photo,
+    ));
+  }
+
   Future<void> submitProduct() async {
     try {
       final product = ProductModel(

@@ -5,6 +5,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:image_picker/image_picker.dart';
 
 import 'core/networks/network_info.dart';
 import 'core/observers/firebase_analytics_observer_info.dart';
@@ -12,6 +13,7 @@ import 'core/observers/firebase_crashlytics_core.dart';
 import 'core/utils/bottom_sheet_info.dart';
 import 'core/utils/date_picker_info.dart';
 import 'core/utils/dialog_info.dart';
+import 'core/utils/local_picker_info.dart';
 import 'core/utils/toast_info.dart';
 import 'features/auth/data/datasources/auth_remote_data_source.dart';
 import 'features/auth/data/datasources/config_local_datasource.dart';
@@ -95,6 +97,11 @@ Future<void> _extnernal() async {
   sl.registerLazySingleton<FirebaseStorage>(() {
     return FirebaseStorage.instance;
   });
+
+  // Image Picker
+  sl.registerLazySingleton<ImagePicker>(() {
+    return ImagePicker();
+  });
 }
 
 Future<void> _core() async {
@@ -134,6 +141,13 @@ Future<void> _core() async {
 
   sl.registerLazySingleton<FirebaseCrashlyticsCore>(() {
     return FirebaseCrashlyticsCoreImpl();
+  });
+
+  // image picker info
+  sl.registerLazySingleton<LocalPickerInfo>(() {
+    return LocalPickerInfoImpl(
+      imagePicker: sl(),
+    );
   });
 }
 

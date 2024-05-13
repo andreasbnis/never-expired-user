@@ -92,107 +92,125 @@ class __BodyState extends State<_Body> {
             );
           },
           child: Scaffold(
-              appBar: AppBar(
-                title: Text(
-                  widget.params.addProductType.appbarTitle(context),
-                ),
+            appBar: AppBar(
+              title: Text(
+                widget.params.addProductType.appbarTitle(context),
               ),
-              body: Padding(
-                padding: EdgeInsets.symmetric(
-                  horizontal: SizeConfig.horizontalPadding,
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const SizedBox(
-                      height: 10,
-                    ),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                state.currentStep.title(context),
-                                style: TextStyleConfig.title4.copyWith(
-                                  color: ColorConfig.black3,
-                                ),
+            ),
+            body: Padding(
+              padding: EdgeInsets.symmetric(
+                horizontal: SizeConfig.horizontalPadding,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const SizedBox(
+                    height: 10,
+                  ),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              state.currentStep.title(context),
+                              style: TextStyleConfig.title4.copyWith(
+                                color: ColorConfig.black3,
                               ),
-                              const SizedBox(
-                                height: 3,
-                              ),
-                              Text(
-                                "${context.locale.next} - ${state.currentStep.nextStep()?.title(context) ?? context.locale.saveData}",
-                                style: TextStyleConfig.description5.copyWith(
-                                  color: ColorConfig.textGrey3,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        CircularPageIndicatorWidget(
-                          currentPage: state.currentStep.index + 1,
-                          totalPage: AddProductStep.values.length,
-                        ),
-                      ],
-                    ),
-                    Expanded(
-                      child: PageView(
-                        controller: _pageController,
-                        children: AddProductStep.values
-                            .map(
-                              (step) => step.stepWidget,
-                            )
-                            .toList(),
-                      ),
-                    ),
-                    const SizedBox(
-                      height: 10,
-                    ),
-                    Row(
-                      children: [
-                        if (state.currentStep != AddProductStep.first) ...[
-                          // if not first step, show back button
-                          Expanded(
-                            child: NormalTextButtonWidget(
-                              text: context.locale.back,
-                              borderColor: ColorConfig.main,
-                              backgroundColor: Colors.white,
-                              textColor: ColorConfig.main,
-                              onTap: () {
-                                _onBack(
-                                  currentStep: state.currentStep,
-                                );
-                              },
                             ),
-                          ),
-                          const SizedBox(
-                            width: 10,
-                          ),
-                        ],
+                            const SizedBox(
+                              height: 3,
+                            ),
+                            Text(
+                              "${context.locale.next} - ${state.currentStep.nextStep()?.title(context) ?? context.locale.saveData}",
+                              style: TextStyleConfig.description5.copyWith(
+                                color: ColorConfig.textGrey3,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      CircularPageIndicatorWidget(
+                        currentPage: state.currentStep.index + 1,
+                        totalPage: AddProductStep.values.length,
+                      ),
+                    ],
+                  ),
+                  Expanded(
+                    child: PageView(
+                      controller: _pageController,
+                      children: AddProductStep.values
+                          .map(
+                            (step) => step.stepWidget,
+                          )
+                          .toList(),
+                    ),
+                  ),
+                  const SizedBox(
+                    height: 10,
+                  ),
+                  Row(
+                    children: [
+                      if (state.currentStep != AddProductStep.first) ...[
+                        // if not first step, show back button
                         Expanded(
                           child: NormalTextButtonWidget(
-                            text: state.currentStep.confirmButtonText(context),
-                            width: context.width,
+                            text: context.locale.back,
+                            borderColor: ColorConfig.main,
+                            backgroundColor: Colors.white,
+                            textColor: ColorConfig.main,
                             onTap: () {
-                              _onNext(
+                              _onBack(
                                 currentStep: state.currentStep,
                               );
                             },
                           ),
                         ),
+                        const SizedBox(
+                          width: 10,
+                        ),
                       ],
-                    ),
-                    SizedBox(
-                      height: SizeConfig.bottomPadding,
-                    ),
-                  ],
-                ),
-              )),
+                      Expanded(
+                        child: NormalTextButtonWidget(
+                          text: state.currentStep.confirmButtonText(context),
+                          width: context.width,
+                          isDisabled: isDisableNextButton(state),
+                          onTap: () {
+                            _onNext(
+                              currentStep: state.currentStep,
+                            );
+                          },
+                        ),
+                      ),
+                    ],
+                  ),
+                  SizedBox(
+                    height: SizeConfig.bottomPadding,
+                  ),
+                ],
+              ),
+            ),
+          ),
         );
       },
     );
+  }
+
+  bool isDisableNextButton(AddProductState state) {
+    final currentStep = state.currentStep;
+    // TODO: Refactor this
+
+    switch (currentStep) {
+      case AddProductStep.first:
+        return state.frontImage == null || state.backImage == null;
+      case AddProductStep.second:
+        return state.barcodeController.text.isEmpty;
+      case AddProductStep.third:
+        return state.expiryDateController.text.isEmpty;
+      case AddProductStep.last:
+        return false;
+    }
   }
 
   Future<void> _onNext({
