@@ -39,15 +39,20 @@ import 'features/locale/domain/usecases/get_locale_usecase.dart';
 import 'features/locale/domain/usecases/set_locale_usecase.dart';
 import 'features/locale/presentation/cubit/locale/locale_cubit.dart';
 import 'features/main/presentation/cubit/bottom_navigation/bottom_navigation_cubit.dart';
+import 'features/product/data/datasources/category_remote_datasource.dart';
 import 'features/product/data/datasources/product_remote_datasource.dart';
+import 'features/product/data/repositories/category_repository_impl.dart';
 import 'features/product/data/repositories/product_repository_impl.dart';
+import 'features/product/domain/repositories/category_repository.dart';
 import 'features/product/domain/repositories/product_repository.dart';
 import 'features/product/domain/usecases/add_product_usecase.dart';
+import 'features/product/domain/usecases/get_categories_usecase.dart';
 import 'features/product/domain/usecases/get_global_products_usecase.dart';
 import 'features/product/domain/usecases/get_my_products_usecase.dart';
 import 'features/product/domain/usecases/submit_new_product_usecase.dart';
 import 'features/product/presentation/cubit/add_product/add_product_cubit.dart';
 import 'features/product/presentation/cubit/checking_product/checking_product_cubit.dart';
+import 'features/product/presentation/cubit/product_category/product_category_cubit.dart';
 import 'shared/widgets/loadings/cubit/full_screen_loading/full_screen_loading_cubit.dart';
 
 final sl = GetIt.instance;
@@ -298,12 +303,23 @@ Future<void> _product() async {
       imageCompressInfo: sl(),
     );
   });
+  sl.registerLazySingleton<CategoryRemoteDataSource>(() {
+    return CategoryRemoteDataSourceImpl(
+      firebaseFirestore: sl(),
+    );
+  });
 
   // repositories
   sl.registerLazySingleton<ProductRepository>(() {
     return ProductRepositoryImpl(
       networkInfo: sl(),
       productRemoteDataSource: sl(),
+    );
+  });
+  sl.registerLazySingleton<CategoryRepository>(() {
+    return CategoryRepositoryImpl(
+      networkInfo: sl(),
+      categoryRemoteDataSource: sl(),
     );
   });
 
@@ -328,6 +344,11 @@ Future<void> _product() async {
       productRepository: sl(),
     );
   });
+  sl.registerLazySingleton<GetCategoriesUseCase>(() {
+    return GetCategoriesUseCase(
+      categoryRepository: sl(),
+    );
+  });
 
   // cubit
   sl.registerFactory<CheckingProductCubit>(() {
@@ -340,6 +361,11 @@ Future<void> _product() async {
     return AddProductCubit(
       addProductUseCase: sl(),
       submitNewProductUseCase: sl(),
+    );
+  });
+  sl.registerFactory<ProductCategoryCubit>(() {
+    return ProductCategoryCubit(
+      getCategoriesUseCase: sl(),
     );
   });
 }

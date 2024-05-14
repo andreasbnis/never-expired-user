@@ -25,7 +25,6 @@ class TextFormFieldWidget extends StatefulWidget {
   final EdgeInsetsGeometry? contentPadding;
   final Function()? onTap;
   final Function()? onEditingComplete;
-  final bool? isDisabled;
   final Function()? onClear;
 
   const TextFormFieldWidget({
@@ -49,7 +48,6 @@ class TextFormFieldWidget extends StatefulWidget {
     this.contentPadding,
     this.onTap,
     this.onEditingComplete,
-    this.isDisabled,
     this.onClear,
   });
 
@@ -104,6 +102,11 @@ class _TextFormFieldWidgetState extends State<TextFormFieldWidget> {
             hintStyle: TextStyleConfig.description4.copyWith(
               color: ColorConfig.textGrey1,
             ),
+            contentPadding: widget.contentPadding ??
+                const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 16,
+                ),
             border: _buildOutlineInputBorder(
               borderColor: ColorConfig.textGrey1,
             ),
@@ -113,11 +116,6 @@ class _TextFormFieldWidgetState extends State<TextFormFieldWidget> {
             focusedBorder: _buildOutlineInputBorder(
               borderColor: Colors.black,
             ),
-            contentPadding: widget.contentPadding ??
-                const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 16,
-                ),
             errorBorder: _buildOutlineInputBorder(
               borderColor: Colors.red,
             ),
@@ -136,7 +134,7 @@ class _TextFormFieldWidgetState extends State<TextFormFieldWidget> {
       return widget.backgroundColor;
     }
 
-    if (widget.isDisabled == true) {
+    if (widget.readOnly == true) {
       return ColorConfig.disable;
     }
 
@@ -148,7 +146,7 @@ class _TextFormFieldWidgetState extends State<TextFormFieldWidget> {
       color: Colors.black,
     );
 
-    if (widget.isDisabled == true) {
+    if (widget.readOnly == true) {
       defaultTextStyle = defaultTextStyle.copyWith(
         color: ColorConfig.textGrey1,
       );

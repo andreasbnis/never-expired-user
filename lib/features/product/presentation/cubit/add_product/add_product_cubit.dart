@@ -25,6 +25,7 @@ class AddProductCubit extends Cubit<AddProductState> {
           currentStep: AddProductStep.first,
           type: AddProductType.add,
           barcodeController: TextEditingController(),
+          categoryController: TextEditingController(),
           productNameController: TextEditingController(),
           productDescriptionController: TextEditingController(),
           weightPerItemController: TextEditingController(),
@@ -124,6 +125,16 @@ class AddProductCubit extends Cubit<AddProductState> {
     ));
   }
 
+  void setCategory({
+    required CategoryModel category,
+  }) {
+    state.categoryController.text = category.category ?? '';
+
+    emit(state.copyWith(
+      category: category,
+    ));
+  }
+
   Future<void> submitProduct() async {
     try {
       final product = ProductModel(
@@ -153,6 +164,7 @@ class AddProductCubit extends Cubit<AddProductState> {
   Future<void> close() {
     // clear all text editing controller
     state.barcodeController.dispose();
+    state.categoryController.dispose();
     state.productNameController.dispose();
     state.productDescriptionController.dispose();
     state.weightPerItemController.dispose();

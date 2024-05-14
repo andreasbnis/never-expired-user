@@ -25,6 +25,6 @@ class ColorConfig {
     end: Alignment.bottomCenter,
   );
 
-  static const Color disable = Color(0xFFD6D4D7);
+  static Color disable = Colors.grey.withOpacity(0.2);
   static const Color blue = Color(0xFF516EC9);
 }

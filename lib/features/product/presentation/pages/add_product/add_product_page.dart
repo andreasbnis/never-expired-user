@@ -78,123 +78,126 @@ class __BodyState extends State<_Body> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<AddProductCubit, AddProductState>(
-      builder: (context, state) {
-        return PopScope(
-          canPop: false,
-          onPopInvoked: (didPop) {
-            if (didPop) {
-              return;
-            }
-
-            _onBack(
-              currentStep: state.currentStep,
-            );
-          },
-          child: Scaffold(
-            appBar: AppBar(
-              title: Text(
-                widget.params.addProductType.appbarTitle(context),
+    return GestureDetector(
+      onTap: () => context.closeKeyboard,
+      child: BlocBuilder<AddProductCubit, AddProductState>(
+        builder: (context, state) {
+          return PopScope(
+            canPop: false,
+            onPopInvoked: (didPop) {
+              if (didPop) {
+                return;
+              }
+      
+              _onBack(
+                currentStep: state.currentStep,
+              );
+            },
+            child: Scaffold(
+              appBar: AppBar(
+                title: Text(
+                  widget.params.addProductType.appbarTitle(context),
+                ),
               ),
-            ),
-            body: Padding(
-              padding: EdgeInsets.symmetric(
-                horizontal: SizeConfig.horizontalPadding,
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const SizedBox(
-                    height: 10,
-                  ),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              state.currentStep.title(context),
-                              style: TextStyleConfig.title4.copyWith(
-                                color: ColorConfig.black3,
-                              ),
-                            ),
-                            const SizedBox(
-                              height: 3,
-                            ),
-                            Text(
-                              "${context.locale.next} - ${state.currentStep.nextStep()?.title(context) ?? context.locale.saveData}",
-                              style: TextStyleConfig.description5.copyWith(
-                                color: ColorConfig.textGrey3,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      CircularPageIndicatorWidget(
-                        currentPage: state.currentStep.index + 1,
-                        totalPage: AddProductStep.values.length,
-                      ),
-                    ],
-                  ),
-                  Expanded(
-                    child: PageView(
-                      controller: _pageController,
-                      physics: const NeverScrollableScrollPhysics(),
-                      children: AddProductStep.values
-                          .map(
-                            (step) => step.stepWidget,
-                          )
-                          .toList(),
+              body: Padding(
+                padding: EdgeInsets.symmetric(
+                  horizontal: SizeConfig.horizontalPadding,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const SizedBox(
+                      height: 10,
                     ),
-                  ),
-                  const SizedBox(
-                    height: 10,
-                  ),
-                  Row(
-                    children: [
-                      if (state.currentStep != AddProductStep.first) ...[
-                        // if not first step, show back button
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                state.currentStep.title(context),
+                                style: TextStyleConfig.title4.copyWith(
+                                  color: ColorConfig.black3,
+                                ),
+                              ),
+                              const SizedBox(
+                                height: 3,
+                              ),
+                              Text(
+                                "${context.locale.next} - ${state.currentStep.nextStep()?.title(context) ?? context.locale.saveData}",
+                                style: TextStyleConfig.description5.copyWith(
+                                  color: ColorConfig.textGrey3,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        CircularPageIndicatorWidget(
+                          currentPage: state.currentStep.index + 1,
+                          totalPage: AddProductStep.values.length,
+                        ),
+                      ],
+                    ),
+                    Expanded(
+                      child: PageView(
+                        controller: _pageController,
+                        physics: const NeverScrollableScrollPhysics(),
+                        children: AddProductStep.values
+                            .map(
+                              (step) => step.stepWidget,
+                            )
+                            .toList(),
+                      ),
+                    ),
+                    const SizedBox(
+                      height: 10,
+                    ),
+                    Row(
+                      children: [
+                        if (state.currentStep != AddProductStep.first) ...[
+                          // if not first step, show back button
+                          Expanded(
+                            child: NormalTextButtonWidget(
+                              text: context.locale.back,
+                              borderColor: ColorConfig.main,
+                              backgroundColor: Colors.white,
+                              textColor: ColorConfig.main,
+                              onTap: () {
+                                _onBack(
+                                  currentStep: state.currentStep,
+                                );
+                              },
+                            ),
+                          ),
+                          const SizedBox(
+                            width: 10,
+                          ),
+                        ],
                         Expanded(
                           child: NormalTextButtonWidget(
-                            text: context.locale.back,
-                            borderColor: ColorConfig.main,
-                            backgroundColor: Colors.white,
-                            textColor: ColorConfig.main,
+                            text: state.currentStep.confirmButtonText(context),
+                            width: context.width,
+                            isDisabled: isDisableNextButton(state),
                             onTap: () {
-                              _onBack(
+                              _onNext(
                                 currentStep: state.currentStep,
                               );
                             },
                           ),
                         ),
-                        const SizedBox(
-                          width: 10,
-                        ),
                       ],
-                      Expanded(
-                        child: NormalTextButtonWidget(
-                          text: state.currentStep.confirmButtonText(context),
-                          width: context.width,
-                          isDisabled: isDisableNextButton(state),
-                          onTap: () {
-                            _onNext(
-                              currentStep: state.currentStep,
-                            );
-                          },
-                        ),
-                      ),
-                    ],
-                  ),
-                  SizedBox(
-                    height: SizeConfig.bottomPadding,
-                  ),
-                ],
+                    ),
+                    SizedBox(
+                      height: SizeConfig.bottomPadding,
+                    ),
+                  ],
+                ),
               ),
             ),
-          ),
-        );
-      },
+          );
+        },
+      ),
     );
   }
 

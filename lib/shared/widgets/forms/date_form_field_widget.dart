@@ -17,7 +17,6 @@ class DateFormFieldWidget extends TextFormFieldWidget {
     super.borderRadius,
     super.contentPadding,
     super.onTap,
-    super.isDisabled,
   }) : super(
           readOnly: true,
           prefixIcon: const Icon(

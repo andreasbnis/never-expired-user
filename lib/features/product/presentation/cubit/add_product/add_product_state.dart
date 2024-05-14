@@ -7,6 +7,7 @@ class AddProductState extends Equatable {
   final File? backImage;
   final TextEditingController barcodeController;
   final CategoryModel? category;
+  final TextEditingController categoryController;
   final TextEditingController productNameController;
   final TextEditingController productDescriptionController;
   final TextEditingController weightPerItemController;
@@ -21,6 +22,7 @@ class AddProductState extends Equatable {
     this.backImage,
     this.category,
     required this.barcodeController,
+    required this.categoryController,
     required this.productNameController,
     required this.productDescriptionController,
     required this.weightPerItemController,
@@ -43,6 +45,7 @@ class AddProductState extends Equatable {
       backImage: backImage ?? this.backImage,
       category: category ?? this.category,
       barcodeController: barcodeController,
+      categoryController: categoryController,
       productNameController: productNameController,
       productDescriptionController: productDescriptionController,
       weightPerItemController: weightPerItemController,
