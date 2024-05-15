@@ -6,6 +6,7 @@ import '../../../../../../core/utils/date_picker_info.dart';
 import '../../../../../../service_locator.dart';
 import '../../../../../../shared/configs/color_config.dart';
 import '../../../../../../shared/extensions/context_parsing.dart';
+import '../../../../../../shared/extensions/date_time_parsing.dart';
 import '../../../../../../shared/extensions/validator_parsing.dart';
 import '../../../../../../shared/widgets/dropdowns/string_dropdown_widget.dart';
 import '../../../../../../shared/widgets/forms/date_form_field_widget.dart';
@@ -24,6 +25,9 @@ class ThirdStepWidget extends StatefulWidget {
 }
 
 class _ThirdStepWidgetState extends State<ThirdStepWidget> {
+  final quantityController = TextEditingController();
+  final expiryDateController = TextEditingController();
+
   @override
   void initState() {
     super.initState();
@@ -38,10 +42,25 @@ class _ThirdStepWidgetState extends State<ThirdStepWidget> {
       // if not loaded, get locations
       _onGetLocations();
     }
+
+    // text controller
+    final addProductState = BlocProvider.of<AddProductCubit>(context).state;
+    quantityController.text = addProductState.quantity;
+    if (addProductState.expiryDate != null) {
+      expiryDateController.text = addProductState.expiryDate!.toDateApi;
+    }
   }
 
   Future<void> _onGetLocations() async {
     BlocProvider.of<ProductLocationsCubit>(context).getLocations();
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+
+    quantityController.dispose();
+    expiryDateController.dispose();
   }
 
   @override
@@ -63,14 +82,19 @@ class _ThirdStepWidgetState extends State<ThirdStepWidget> {
               child: Column(
                 children: [
                   TextFormFieldWidget(
-                    controller: state.quantityController,
+                    controller: quantityController,
                     title: context.locale.quantity,
                     hintText: context.locale.inputQuantity,
                     keyboardType: TextInputType.number,
                     validator: (val) {
-                      return state.quantityController.onlyNumber(
+                      return quantityController.onlyNumber(
                         context: context,
                         isRequired: true,
+                      );
+                    },
+                    onChanged: (val) {
+                      BlocProvider.of<AddProductCubit>(context).setQuantity(
+                        quantity: val,
                       );
                     },
                   ),
@@ -82,10 +106,15 @@ class _ThirdStepWidgetState extends State<ThirdStepWidget> {
                     children: [
                       Expanded(
                         child: DateFormFieldWidget(
-                          controller: state.expiryDateController,
+                          controller: expiryDateController,
                           title: context.locale.expirationDate,
                           hintText: context.locale.inputWeightUnit,
                           onTap: () => _onSelectExpiryDate(state),
+                          validator: (val) {
+                            return expiryDateController.cannotEmpty(
+                              context: context,
+                            );
+                          },
                         ),
                       ),
                       // TODO: Add increment & decrement date
@@ -108,9 +137,7 @@ class _ThirdStepWidgetState extends State<ThirdStepWidget> {
                         options: locations.map((location) {
                           return location.location ?? "";
                         }).toList(),
-                        selectedValue: (state.locationController.text.isEmpty)
-                            ? null
-                            : state.locationController.text,
+                        selectedValue: state.location?.location,
                         onChanged: (option) {
                           if (option == null) {
                             return;
@@ -128,9 +155,11 @@ class _ThirdStepWidgetState extends State<ThirdStepWidget> {
                           }
                         },
                         validator: (val) {
-                          return state.categoryController.cannotEmpty(
-                            context: context,
-                          );
+                          if (state.category == null) {
+                            return context.locale.cannotBeEmpty;
+                          }
+
+                          return null;
                         },
                       );
                     },
@@ -162,5 +191,8 @@ class _ThirdStepWidgetState extends State<ThirdStepWidget> {
     BlocProvider.of<AddProductCubit>(context).setExpiryDate(
       date: result,
     );
+    setState(() {
+      expiryDateController.text = result.toDateApi;
+    });
   }
 }

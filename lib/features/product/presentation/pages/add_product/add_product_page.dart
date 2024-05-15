@@ -215,10 +215,10 @@ class __BodyState extends State<_Body> {
       case AddProductStep.first:
         return state.frontImage == null || state.backImage == null;
       case AddProductStep.second:
-        return state.barcodeController.text.isEmpty ||
+        return state.category == null ||
             state.secondStepFormKey.currentState?.validate() != true;
       case AddProductStep.third:
-        return state.expiryDateController.text.isEmpty ||
+        return state.location == null ||
             state.thirdStepFormKey.currentState?.validate() != true;
       case AddProductStep.last:
         return false;
@@ -302,18 +302,21 @@ class __BodyState extends State<_Body> {
   Future<void> _onSubmitNewProduct() async {
     try {
       // show loading
-      context.showFullScreenLoading;
+      context.showFullScreenLoading();
 
       // submit product
       await BlocProvider.of<AddProductCubit>(context).submitProduct();
 
       // show success dialog
-      context.showDialog(
+      await context.showDialog(
         child: ErrorDialogWidget(
           title: context.locale.successSubmitNewProduct,
           description: context.locale.weWillReviewYourProduct,
         ),
       );
+
+      // back to previous page
+      Navigator.of(context).pop();
     } catch (error) {
       context.showDialog(
         child: ErrorDialogWidget(

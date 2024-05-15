@@ -21,6 +21,12 @@ class SecondStepWidget extends StatefulWidget {
 }
 
 class _SecondStepWidgetState extends State<SecondStepWidget> {
+  final barcodeController = TextEditingController();
+  final productNameController = TextEditingController();
+  final productDescriptionController = TextEditingController();
+  final weightPerUnitController = TextEditingController();
+  final weightUnitController = TextEditingController();
+
   @override
   void initState() {
     super.initState();
@@ -35,10 +41,29 @@ class _SecondStepWidgetState extends State<SecondStepWidget> {
       // if not loaded, get categories
       _onGetCategories();
     }
+
+    // text controller
+    final addProductState = BlocProvider.of<AddProductCubit>(context).state;
+    barcodeController.text = addProductState.barcode;
+    productNameController.text = addProductState.productName;
+    productDescriptionController.text = addProductState.productDescription;
+    weightPerUnitController.text = addProductState.weightPerUnit;
+    weightUnitController.text = addProductState.weightUnit;
   }
 
   Future<void> _onGetCategories() async {
     BlocProvider.of<ProductCategoryCubit>(context).getCategories();
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+
+    barcodeController.dispose();
+    productNameController.dispose();
+    productDescriptionController.dispose();
+    weightPerUnitController.dispose();
+    weightUnitController.dispose();
   }
 
   @override
@@ -60,12 +85,12 @@ class _SecondStepWidgetState extends State<SecondStepWidget> {
               child: Column(
                 children: [
                   TextFormFieldWidget(
-                    controller: state.barcodeController,
+                    controller: barcodeController,
                     title: context.locale.barcodeNumber,
                     hintText: context.locale.inputBarcodeNumber,
                     readOnly: true,
                     validator: (val) {
-                      return state.barcodeController.cannotEmpty(
+                      return barcodeController.cannotEmpty(
                         context: context,
                       );
                     },
@@ -87,9 +112,7 @@ class _SecondStepWidgetState extends State<SecondStepWidget> {
                         options: categories.map((category) {
                           return category.category ?? "";
                         }).toList(),
-                        selectedValue: (state.categoryController.text.isEmpty)
-                            ? null
-                            : state.categoryController.text,
+                        selectedValue: state.category?.category,
                         onChanged: (option) {
                           if (option == null) {
                             return;
@@ -107,9 +130,11 @@ class _SecondStepWidgetState extends State<SecondStepWidget> {
                           }
                         },
                         validator: (val) {
-                          return state.categoryController.cannotEmpty(
-                            context: context,
-                          );
+                          if (state.category == null) {
+                            return context.locale.cannotBeEmpty;
+                          }
+
+                          return null;
                         },
                       );
                     },
@@ -118,12 +143,17 @@ class _SecondStepWidgetState extends State<SecondStepWidget> {
                     height: 10,
                   ),
                   TextFormFieldWidget(
-                    controller: state.productNameController,
+                    controller: productNameController,
                     title: context.locale.title,
                     hintText: context.locale.inputTitle,
                     validator: (val) {
-                      return state.productNameController.cannotEmpty(
+                      return productNameController.cannotEmpty(
                         context: context,
+                      );
+                    },
+                    onChanged: (val) {
+                      BlocProvider.of<AddProductCubit>(context).setProductName(
+                        name: val,
                       );
                     },
                   ),
@@ -131,7 +161,7 @@ class _SecondStepWidgetState extends State<SecondStepWidget> {
                     height: 10,
                   ),
                   TextFormFieldWidget(
-                    controller: state.productDescriptionController,
+                    controller: productDescriptionController,
                     title:
                         "${context.locale.description} (${context.locale.optional.toLowerCase()})",
                     hintText: context.locale.inputDescription,
@@ -145,7 +175,7 @@ class _SecondStepWidgetState extends State<SecondStepWidget> {
                     children: [
                       Expanded(
                         child: TextFormFieldWidget(
-                          controller: state.weightPerItemController,
+                          controller: weightPerUnitController,
                           title:
                               "${context.locale.weightPerItem} (${context.locale.optional.toLowerCase()})",
                           hintText: context.locale.inputWeight,
@@ -157,7 +187,7 @@ class _SecondStepWidgetState extends State<SecondStepWidget> {
                       ),
                       Expanded(
                         child: TextFormFieldWidget(
-                          controller: state.weightUnitController,
+                          controller: weightUnitController,
                           title:
                               "${context.locale.weightUnit} (${context.locale.optional.toLowerCase()})",
                           hintText: context.locale.inputWeightUnit,

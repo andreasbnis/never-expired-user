@@ -6,39 +6,33 @@ class AddProductState extends Equatable {
   final File? frontImage;
   final File? backImage;
   final GlobalKey<FormState> secondStepFormKey;
-  final TextEditingController barcodeController;
+  final String barcode;
   final CategoryModel? category;
-  final TextEditingController categoryController;
-  final TextEditingController productNameController;
-  final TextEditingController productDescriptionController;
-  final TextEditingController weightPerItemController;
-  final TextEditingController weightUnitController;
+  final String productName;
+  final String productDescription;
+  final String weightPerUnit;
+  final String weightUnit;
   final GlobalKey<FormState> thirdStepFormKey;
-  final TextEditingController quantityController;
+  final String quantity;
   final LocationModel? location;
-  final TextEditingController locationController;
   final DateTime? expiryDate;
-  final TextEditingController expiryDateController;
 
   const AddProductState({
     required this.currentStep,
     required this.type,
     this.frontImage,
     this.backImage,
-    this.category,
     required this.secondStepFormKey,
-    required this.barcodeController,
-    required this.categoryController,
-    required this.productNameController,
-    required this.productDescriptionController,
-    required this.weightPerItemController,
-    required this.weightUnitController,
+    required this.barcode,
+    this.category,
+    required this.productName,
+    required this.productDescription,
+    required this.weightPerUnit,
+    required this.weightUnit,
     required this.thirdStepFormKey,
     this.location,
-    required this.locationController,
-    required this.quantityController,
+    required this.quantity,
     this.expiryDate,
-    required this.expiryDateController,
   });
 
   AddProductState copyWith({
@@ -46,8 +40,14 @@ class AddProductState extends Equatable {
     AddProductType? type,
     File? frontImage,
     File? backImage,
+    String? barcode,
     CategoryModel? category,
+    String? productName,
+    String? productDescription,
+    String? weightPerUnit,
+    String? weightUnit,
     LocationModel? location,
+    String? quantity,
     DateTime? expiryDate,
   }) {
     return AddProductState(
@@ -56,19 +56,16 @@ class AddProductState extends Equatable {
       frontImage: frontImage ?? this.frontImage,
       backImage: backImage ?? this.backImage,
       secondStepFormKey: secondStepFormKey,
+      barcode: barcode ?? this.barcode,
       category: category ?? this.category,
-      barcodeController: barcodeController,
-      categoryController: categoryController,
-      productNameController: productNameController,
-      productDescriptionController: productDescriptionController,
-      weightPerItemController: weightPerItemController,
-      weightUnitController: weightUnitController,
+      productName: productName ?? this.productName,
+      productDescription: productDescription ?? this.productDescription,
+      weightPerUnit: weightPerUnit ?? this.weightPerUnit,
+      weightUnit: weightUnit ?? this.weightUnit,
       thirdStepFormKey: thirdStepFormKey,
       location: location ?? this.location,
-      locationController: locationController,
-      quantityController: quantityController,
+      quantity: quantity ?? this.quantity,
       expiryDate: expiryDate ?? this.expiryDate,
-      expiryDateController: expiryDateController,
     );
   }
 
@@ -78,17 +75,16 @@ class AddProductState extends Equatable {
         type,
         frontImage,
         backImage,
-        barcodeController,
+        secondStepFormKey,
+        barcode,
         category,
-        categoryController,
-        productNameController,
-        productDescriptionController,
-        weightPerItemController,
-        weightUnitController,
+        productName,
+        productDescription,
+        weightPerUnit,
+        weightUnit,
+        thirdStepFormKey,
         location,
-        locationController,
-        quantityController,
+        quantity,
         expiryDate,
-        expiryDateController,
       ];
 }

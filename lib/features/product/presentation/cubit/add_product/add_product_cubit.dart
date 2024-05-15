@@ -2,7 +2,6 @@ import 'dart:io';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:equatable/equatable.dart';
-import 'package:expiring_products_user/shared/extensions/date_time_parsing.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -28,16 +27,13 @@ class AddProductCubit extends Cubit<AddProductState> {
             currentStep: AddProductStep.first,
             type: AddProductType.add,
             secondStepFormKey: GlobalKey<FormState>(),
-            barcodeController: TextEditingController(),
-            categoryController: TextEditingController(),
-            productNameController: TextEditingController(),
-            productDescriptionController: TextEditingController(),
-            weightPerItemController: TextEditingController(),
-            weightUnitController: TextEditingController(),
+            barcode: "",
+            productName: "",
+            productDescription: "",
+            weightPerUnit: "",
+            weightUnit: "",
             thirdStepFormKey: GlobalKey<FormState>(),
-            locationController: TextEditingController(),
-            quantityController: TextEditingController(),
-            expiryDateController: TextEditingController(),
+            quantity: "",
           ),
         );
 
@@ -45,23 +41,17 @@ class AddProductCubit extends Cubit<AddProductState> {
     required AddProductType type,
     required ProductModel? product,
   }) {
+    final barcode = product?.barcode;
+
     switch (type) {
       case AddProductType.add:
         if (product != null) {
-          // set initial value text controller
-          state.barcodeController.text = product.barcode ?? '';
-          state.productNameController.text = product.name ?? '';
-          state.productDescriptionController.text = product.description ?? '';
-          state.weightPerItemController.text = product.weightPerUnit.toString();
-          state.weightUnitController.text = product.unit ?? '';
-          state.quantityController.text = product.quantity.toString();
-          state.expiryDateController.text =
-              product.expiryDate?.toDate.toString() ?? '';
-
+          // set initial value
           emit(state.copyWith(
             type: type,
             currentStep:
                 AddProductStep.third, // set to quantity and expiration date
+            barcode: barcode,
             backImage: product.backImageUrl != null
                 ? File.fromUri(Uri.parse(product.backImageUrl!))
                 : null,
@@ -77,19 +67,16 @@ class AddProductCubit extends Cubit<AddProductState> {
           emit(state.copyWith(
             type: type,
             currentStep: AddProductStep.first,
+            barcode: barcode,
           ));
         }
 
         break;
       case AddProductType.submitNew:
-        if (product != null) {
-          // set initial value text controller
-          state.barcodeController.text = product.barcode ?? '';
-        }
-
         emit(state.copyWith(
           type: type,
           currentStep: AddProductStep.first,
+          barcode: barcode,
         ));
 
         break;
@@ -135,28 +122,62 @@ class AddProductCubit extends Cubit<AddProductState> {
   void setCategory({
     required CategoryModel category,
   }) {
-    state.categoryController.text = category.category ?? '';
-
     emit(state.copyWith(
       category: category,
+    ));
+  }
+
+  void setProductName({
+    required String name,
+  }) {
+    emit(state.copyWith(
+      productName: name,
+    ));
+  }
+
+  void setProductDescription({
+    required String description,
+  }) {
+    emit(state.copyWith(
+      productDescription: description,
+    ));
+  }
+
+  void setWeightPerItem({
+    required String weight,
+  }) {
+    emit(state.copyWith(
+      weightPerUnit: weight,
+    ));
+  }
+
+  void setWeightUnit({
+    required String unit,
+  }) {
+    emit(state.copyWith(
+      weightUnit: unit,
     ));
   }
 
   void setLocation({
     required LocationModel location,
   }) {
-    state.locationController.text = location.location ?? '';
-
     emit(state.copyWith(
       location: location,
+    ));
+  }
+
+  void setQuantity({
+    required String quantity,
+  }) {
+    emit(state.copyWith(
+      quantity: quantity,
     ));
   }
 
   void setExpiryDate({
     required DateTime date,
   }) {
-    state.expiryDateController.text = date.toDateApi;
-
     emit(state.copyWith(
       expiryDate: date,
     ));
@@ -165,15 +186,13 @@ class AddProductCubit extends Cubit<AddProductState> {
   Future<void> submitProduct() async {
     try {
       final product = ProductModel(
-        barcode: state.barcodeController.text,
-        name: state.productNameController.text,
-        description: state.productDescriptionController.text,
-        weightPerUnit: double.tryParse(state.weightPerItemController.text),
-        unit: state.weightUnitController.text,
-        quantity: double.tryParse(state.quantityController.text),
-        expiryDate: Timestamp.fromDate(
-          DateTime.parse(state.expiryDateController.text),
-        ),
+        barcode: state.barcode,
+        name: state.productName,
+        description: state.productDescription,
+        weightPerUnit: double.tryParse(state.weightPerUnit),
+        unit: state.weightUnit,
+        quantity: double.tryParse(state.quantity),
+        expiryDate: Timestamp.fromDate(state.expiryDate!),
         category: state.category,
         location: state.location,
         created: Timestamp.now(),
@@ -188,21 +207,5 @@ class AddProductCubit extends Cubit<AddProductState> {
     } catch (_) {
       rethrow;
     }
-  }
-
-  @override
-  Future<void> close() {
-    // clear all text editing controller
-    state.barcodeController.dispose();
-    state.categoryController.dispose();
-    state.productNameController.dispose();
-    state.productDescriptionController.dispose();
-    state.weightPerItemController.dispose();
-    state.weightUnitController.dispose();
-    state.locationController.dispose();
-    state.quantityController.dispose();
-    state.expiryDateController.dispose();
-
-    return super.close();
   }
 }

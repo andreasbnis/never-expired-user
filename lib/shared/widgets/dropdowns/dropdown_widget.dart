@@ -73,11 +73,9 @@ class DropdownWidget<T> extends StatelessWidget {
               ),
               decoration: InputDecoration(
                 contentPadding: contentPadding ??
-                    const EdgeInsets.only(
-                      top: 15,
-                      bottom: 15,
-                      right: 16,
-                      left: 16,
+                    const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 14,
                     ),
                 isDense: true,
                 filled: true,

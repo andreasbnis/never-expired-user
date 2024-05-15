@@ -11,7 +11,7 @@ class StringDropdownWidget extends DropdownWidget<String> {
     required this.options,
     super.hintText,
     super.title,
-    required Function(String? option) onChanged,
+    Function(String? option)? onChanged,
     String? Function(dynamic value)? validator,
     super.selectedValue,
     super.borderRadius,
@@ -21,7 +21,9 @@ class StringDropdownWidget extends DropdownWidget<String> {
     super.backgroundColor,
   }) : super(
           onChanged: (value) {
-            onChanged(value);
+            if (onChanged != null) {
+              onChanged(value);
+            }
           },
           validate: validator,
           items: _generateDropdownMenuItem(

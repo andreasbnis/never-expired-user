@@ -228,6 +228,7 @@ class ProductRemoteDataSourceImpl implements ProductRemoteDataSource {
         );
       }
       Logger.success('submitNewProduct frontImageUrl $frontImageUrl');
+
       if (backImage != null) {
         backImageUrl = await uploadImage(
           path: 'products/${resultSubmitProduct.id}',
