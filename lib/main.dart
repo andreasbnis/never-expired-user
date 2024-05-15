@@ -13,6 +13,7 @@ import 'features/auth/presentation/cubit/yaml/yaml_cubit.dart';
 import 'features/locale/presentation/cubit/locale/locale_cubit.dart';
 import 'features/main/presentation/cubit/bottom_navigation/bottom_navigation_cubit.dart';
 import 'features/product/presentation/cubit/product_category/product_category_cubit.dart';
+import 'features/product/presentation/cubit/product_locations/product_locations_cubit.dart';
 import 'service_locator.dart' as di;
 import 'service_locator.dart';
 import 'shared/configs/theme_config.dart';
@@ -72,6 +73,9 @@ class MainApp extends StatelessWidget {
         ),
         BlocProvider(
           create: (context) => di.sl<ProductCategoryCubit>(),
+        ),
+        BlocProvider(
+          create: (context) => di.sl<ProductLocationsCubit>(),
         ),
       ],
       child: BlocBuilder<LocaleCubit, LocaleState>(

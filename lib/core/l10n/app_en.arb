@@ -102,9 +102,13 @@
     "weightUnit": "Weight unit",
     "inputWeightUnit": "Input unit",
     "location": "Location",
+    "selectLocation": "Select location",
+    "quantity": "Quantity",
+    "inputQuantity": "Input quantity",
     "expirationDate": "Expiration date",
     "selectData": "Select date",
     "weekUnit": "W",
     "monthUnit": "M",
-    "yearUnit": "Y"
+    "yearUnit": "Y",
+    "onlyNumber": "Only number are allowed"
 }

@@ -5,6 +5,7 @@ class AddProductState extends Equatable {
   final AddProductType type;
   final File? frontImage;
   final File? backImage;
+  final GlobalKey<FormState> secondStepFormKey;
   final TextEditingController barcodeController;
   final CategoryModel? category;
   final TextEditingController categoryController;
@@ -12,7 +13,11 @@ class AddProductState extends Equatable {
   final TextEditingController productDescriptionController;
   final TextEditingController weightPerItemController;
   final TextEditingController weightUnitController;
+  final GlobalKey<FormState> thirdStepFormKey;
   final TextEditingController quantityController;
+  final LocationModel? location;
+  final TextEditingController locationController;
+  final DateTime? expiryDate;
   final TextEditingController expiryDateController;
 
   const AddProductState({
@@ -21,13 +26,18 @@ class AddProductState extends Equatable {
     this.frontImage,
     this.backImage,
     this.category,
+    required this.secondStepFormKey,
     required this.barcodeController,
     required this.categoryController,
     required this.productNameController,
     required this.productDescriptionController,
     required this.weightPerItemController,
     required this.weightUnitController,
+    required this.thirdStepFormKey,
+    this.location,
+    required this.locationController,
     required this.quantityController,
+    this.expiryDate,
     required this.expiryDateController,
   });
 
@@ -37,12 +47,15 @@ class AddProductState extends Equatable {
     File? frontImage,
     File? backImage,
     CategoryModel? category,
+    LocationModel? location,
+    DateTime? expiryDate,
   }) {
     return AddProductState(
       currentStep: currentStep ?? this.currentStep,
       type: type ?? this.type,
       frontImage: frontImage ?? this.frontImage,
       backImage: backImage ?? this.backImage,
+      secondStepFormKey: secondStepFormKey,
       category: category ?? this.category,
       barcodeController: barcodeController,
       categoryController: categoryController,
@@ -50,7 +63,11 @@ class AddProductState extends Equatable {
       productDescriptionController: productDescriptionController,
       weightPerItemController: weightPerItemController,
       weightUnitController: weightUnitController,
+      thirdStepFormKey: thirdStepFormKey,
+      location: location ?? this.location,
+      locationController: locationController,
       quantityController: quantityController,
+      expiryDate: expiryDate ?? this.expiryDate,
       expiryDateController: expiryDateController,
     );
   }
@@ -63,11 +80,15 @@ class AddProductState extends Equatable {
         backImage,
         barcodeController,
         category,
+        categoryController,
         productNameController,
         productDescriptionController,
         weightPerItemController,
         weightUnitController,
+        location,
+        locationController,
         quantityController,
+        expiryDate,
         expiryDateController,
       ];
 }

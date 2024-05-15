@@ -64,4 +64,19 @@ extension TextEditingControllerParsing on TextEditingController {
 
     return null;
   }
+
+  String? onlyNumber({
+    required BuildContext context,
+    bool? isRequired,
+  }) {
+    if (text.isEmpty && isRequired == true) {
+      return context.locale.cannotBeEmpty;
+    }
+
+    if (!text.isOnlyNumber) {
+      return context.locale.onlyNumber;
+    }
+
+    return null;
+  }
 }

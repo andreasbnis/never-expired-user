@@ -37,6 +37,10 @@ extension StringParsing on String {
     return RegExp(r'[!@#$%^&*(),.?":{}|<>]').hasMatch(this);
   }
 
+  bool get isOnlyNumber {
+    return RegExp(r'^[0-9]+$').hasMatch(this);
+  }
+
   String toCapitalize() {
     if (length < 2) return toUpperCase();
 

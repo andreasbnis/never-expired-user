@@ -102,9 +102,13 @@
     "weightUnit": "Satuan berat",
     "inputWeightUnit": "Masukkan satuan",
     "location": "Lokasi",
+    "selectLocation": "Pilih lokasi",
+    "quantity": "Kuantitas",
+    "inputQuantity": "Masukkan kuantitas",
     "expirationDate": "Tanggal kadaluwarsa",
     "selectData": "Pilih tanggal",
     "weekUnit": "M",
     "monthUnit": "B",
-    "yearUnit": "T"
+    "yearUnit": "T",
+    "onlyNumber": "hanya angka yang diperbolehkan"
 }

@@ -92,7 +92,9 @@ class _TextFormFieldWidgetState extends State<TextFormFieldWidget> {
           onTap: widget.onTap,
           onEditingComplete: widget.onEditingComplete,
           obscureText: _obscureText,
-          style: textStyle,
+          style: TextStyleConfig.description4.copyWith(
+            color: Colors.black,
+          ),
           decoration: InputDecoration(
             hintText: widget.hintText,
             fillColor: fillColor ?? Colors.white,
@@ -139,20 +141,6 @@ class _TextFormFieldWidgetState extends State<TextFormFieldWidget> {
     }
 
     return null;
-  }
-
-  TextStyle get textStyle {
-    TextStyle defaultTextStyle = TextStyleConfig.description4.copyWith(
-      color: Colors.black,
-    );
-
-    if (widget.readOnly == true) {
-      defaultTextStyle = defaultTextStyle.copyWith(
-        color: ColorConfig.textGrey1,
-      );
-    }
-
-    return defaultTextStyle;
   }
 
   Widget? _buildSuffixIcon() {

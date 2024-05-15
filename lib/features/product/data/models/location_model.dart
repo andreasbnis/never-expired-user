@@ -28,4 +28,12 @@ class LocationModel extends LocationEntity {
       'updated': updated,
     };
   }
+
+  Map<String, dynamic> addLocationJson() {
+    return {
+      'location': location,
+      'created': created,
+      'updated': updated,
+    };
+  }
 }

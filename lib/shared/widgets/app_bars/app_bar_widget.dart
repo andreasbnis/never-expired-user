@@ -91,13 +91,12 @@ class AppBarWidget {
             ),
           ),
           child: Stack(
+            alignment: Alignment.center,
             children: [
-              Center(
-                child: Text(
-                  title,
-                  style: TextStyleConfig.title4.copyWith(
-                    color: titleColor,
-                  ),
+              Text(
+                title,
+                style: TextStyleConfig.title4.copyWith(
+                  color: titleColor,
                 ),
               ),
               Positioned(

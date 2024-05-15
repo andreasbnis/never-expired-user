@@ -80,7 +80,11 @@ class __BodyState extends State<_Body> {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () => context.closeKeyboard,
-      child: BlocBuilder<AddProductCubit, AddProductState>(
+      child: BlocConsumer<AddProductCubit, AddProductState>(
+        listener: (context, state) {
+          // reload
+          setState(() {});
+        },
         builder: (context, state) {
           return PopScope(
             canPop: false,
@@ -88,7 +92,7 @@ class __BodyState extends State<_Body> {
               if (didPop) {
                 return;
               }
-      
+
               _onBack(
                 currentStep: state.currentStep,
               );
@@ -138,6 +142,9 @@ class __BodyState extends State<_Body> {
                           totalPage: AddProductStep.values.length,
                         ),
                       ],
+                    ),
+                    const SizedBox(
+                      height: 20,
                     ),
                     Expanded(
                       child: PageView(
@@ -203,15 +210,16 @@ class __BodyState extends State<_Body> {
 
   bool isDisableNextButton(AddProductState state) {
     final currentStep = state.currentStep;
-    // TODO: Refactor this
 
     switch (currentStep) {
       case AddProductStep.first:
         return state.frontImage == null || state.backImage == null;
       case AddProductStep.second:
-        return state.barcodeController.text.isEmpty;
+        return state.barcodeController.text.isEmpty ||
+            state.secondStepFormKey.currentState?.validate() != true;
       case AddProductStep.third:
-        return state.expiryDateController.text.isEmpty;
+        return state.expiryDateController.text.isEmpty ||
+            state.thirdStepFormKey.currentState?.validate() != true;
       case AddProductStep.last:
         return false;
     }

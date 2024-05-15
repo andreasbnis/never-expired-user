@@ -76,7 +76,7 @@ class FloatingScanItemWidget extends StatelessWidget {
       alignment: Alignment.center,
       children: [
         Positioned(
-          top: -30,
+          bottom: 30,
           child: Container(
             padding: const EdgeInsets.all(20),
             decoration: const BoxDecoration(
@@ -91,7 +91,7 @@ class FloatingScanItemWidget extends StatelessWidget {
           ),
         ),
         Positioned(
-          bottom: 13,
+          bottom: 12,
           child: Text(
             "Scan",
             style: TextStyleConfig.description3.copyWith(

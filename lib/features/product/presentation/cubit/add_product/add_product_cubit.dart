@@ -2,12 +2,14 @@ import 'dart:io';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:equatable/equatable.dart';
+import 'package:expiring_products_user/shared/extensions/date_time_parsing.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../../shared/extensions/add_product_step_parsing.dart';
 import '../../../../../shared/extensions/add_product_type_parsing.dart';
 import '../../../data/models/category_model.dart';
+import '../../../data/models/location_model.dart';
 import '../../../data/models/product_model.dart';
 import '../../../domain/usecases/add_product_usecase.dart';
 import '../../../domain/usecases/submit_new_product_usecase.dart';
@@ -21,18 +23,23 @@ class AddProductCubit extends Cubit<AddProductState> {
   AddProductCubit({
     required this.addProductUseCase,
     required this.submitNewProductUseCase,
-  }) : super(AddProductState(
-          currentStep: AddProductStep.first,
-          type: AddProductType.add,
-          barcodeController: TextEditingController(),
-          categoryController: TextEditingController(),
-          productNameController: TextEditingController(),
-          productDescriptionController: TextEditingController(),
-          weightPerItemController: TextEditingController(),
-          weightUnitController: TextEditingController(),
-          quantityController: TextEditingController(),
-          expiryDateController: TextEditingController(),
-        ));
+  }) : super(
+          AddProductState(
+            currentStep: AddProductStep.first,
+            type: AddProductType.add,
+            secondStepFormKey: GlobalKey<FormState>(),
+            barcodeController: TextEditingController(),
+            categoryController: TextEditingController(),
+            productNameController: TextEditingController(),
+            productDescriptionController: TextEditingController(),
+            weightPerItemController: TextEditingController(),
+            weightUnitController: TextEditingController(),
+            thirdStepFormKey: GlobalKey<FormState>(),
+            locationController: TextEditingController(),
+            quantityController: TextEditingController(),
+            expiryDateController: TextEditingController(),
+          ),
+        );
 
   void init({
     required AddProductType type,
@@ -135,6 +142,26 @@ class AddProductCubit extends Cubit<AddProductState> {
     ));
   }
 
+  void setLocation({
+    required LocationModel location,
+  }) {
+    state.locationController.text = location.location ?? '';
+
+    emit(state.copyWith(
+      location: location,
+    ));
+  }
+
+  void setExpiryDate({
+    required DateTime date,
+  }) {
+    state.expiryDateController.text = date.toDateApi;
+
+    emit(state.copyWith(
+      expiryDate: date,
+    ));
+  }
+
   Future<void> submitProduct() async {
     try {
       final product = ProductModel(
@@ -148,6 +175,9 @@ class AddProductCubit extends Cubit<AddProductState> {
           DateTime.parse(state.expiryDateController.text),
         ),
         category: state.category,
+        location: state.location,
+        created: Timestamp.now(),
+        updated: Timestamp.now(),
       );
 
       await submitNewProductUseCase(SubmitNewProductParams(
@@ -169,6 +199,7 @@ class AddProductCubit extends Cubit<AddProductState> {
     state.productDescriptionController.dispose();
     state.weightPerItemController.dispose();
     state.weightUnitController.dispose();
+    state.locationController.dispose();
     state.quantityController.dispose();
     state.expiryDateController.dispose();
 

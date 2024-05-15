@@ -30,44 +30,37 @@ class _FirstStepWidgetState extends State<FirstStepWidget> {
     return BlocBuilder<AddProductCubit, AddProductState>(
       builder: (context, state) {
         return SingleChildScrollView(
-          child: Column(
-            children: [
-              const SizedBox(
-                height: 20,
+          child: Container(
+            padding: const EdgeInsets.all(20),
+            decoration: BoxDecoration(
+              border: Border.all(
+                color: ColorConfig.textGrey1,
               ),
-              Container(
-                padding: const EdgeInsets.all(20),
-                decoration: BoxDecoration(
-                  border: Border.all(
-                    color: ColorConfig.textGrey1,
-                  ),
-                  borderRadius: BorderRadius.circular(8),
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                SelectImageWidget(
+                  title: ProductPhotoDirection.front.title(context),
+                  selectedImage: state.frontImage,
+                  onTap: () {
+                    _onSelectImage(
+                      direction: ProductPhotoDirection.front,
+                    );
+                  },
                 ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    SelectImageWidget(
-                      title: ProductPhotoDirection.front.title(context),
-                      selectedImage: state.frontImage,
-                      onTap: () {
-                        _onSelectImage(
-                          direction: ProductPhotoDirection.front,
-                        );
-                      },
-                    ),
-                    SelectImageWidget(
-                      title: ProductPhotoDirection.back.title(context),
-                      selectedImage: state.backImage,
-                      onTap: () {
-                        _onSelectImage(
-                          direction: ProductPhotoDirection.back,
-                        );
-                      },
-                    ),
-                  ],
+                SelectImageWidget(
+                  title: ProductPhotoDirection.back.title(context),
+                  selectedImage: state.backImage,
+                  onTap: () {
+                    _onSelectImage(
+                      direction: ProductPhotoDirection.back,
+                    );
+                  },
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         );
       },
