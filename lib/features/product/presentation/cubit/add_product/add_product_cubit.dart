@@ -188,9 +188,10 @@ class AddProductCubit extends Cubit<AddProductState> {
       final product = ProductModel(
         barcode: state.barcode,
         name: state.productName,
-        description: state.productDescription,
+        description:
+            state.productDescription.isEmpty ? null : state.productDescription,
         weightPerUnit: double.tryParse(state.weightPerUnit),
-        unit: state.weightUnit,
+        unit: state.weightUnit.isEmpty ? null : state.weightUnit,
         quantity: double.tryParse(state.quantity),
         expiryDate: Timestamp.fromDate(state.expiryDate!),
         category: state.category,

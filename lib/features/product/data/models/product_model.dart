@@ -125,7 +125,7 @@ class ProductModel extends ProductEntity {
     required String? newSubmitStatus,
   }) {
     return {
-      'user_id': 'user_id',
+      'user_id': userId,
       'barcode': barcode,
       'name': name,
       'description': description,
