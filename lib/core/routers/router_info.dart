@@ -32,7 +32,6 @@ class RouterInfo {
           RouteConfig.productDetails.router(),
           RouteConfig.scanProduct.router(),
           RouteConfig.addProduct.router(),
-          RouteConfig.submitNewProduct.router(),
           RouteConfig.notificationSettings.router(),
           RouteConfig.displaySettings.router(),
           RouteConfig.privacyPolicySetting.router(),

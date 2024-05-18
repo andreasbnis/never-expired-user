@@ -24,4 +24,9 @@ abstract class ProductRepository {
     required File? frontImage,
     required File? backImage,
   });
+  Future<List<ProductModel>> getSubmittedNewProducts({
+    required int limit,
+    String? startFromId,
+    String? status,
+  });
 }

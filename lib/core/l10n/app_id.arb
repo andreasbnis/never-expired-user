@@ -110,5 +110,6 @@
     "weekUnit": "M",
     "monthUnit": "B",
     "yearUnit": "T",
-    "onlyNumber": "hanya angka yang diperbolehkan"
+    "onlyNumber": "hanya angka yang diperbolehkan",
+    "historySubmitNewProduct": "Riwayat submit produk baru"
 }

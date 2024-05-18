@@ -50,14 +50,16 @@ class StateEmptyWidget extends StatelessWidget {
           ),
           textAlign: TextAlign.center,
         ),
-        const SizedBox(
-          height: 20,
-        ),
-        SmallTextButtonWidget(
-          text: buttonText,
-          width: context.width * 0.6,
-          onTap: onTapButton,
-        ),
+        if (buttonText != null && buttonText!.isNotEmpty) ...[
+          const SizedBox(
+            height: 20,
+          ),
+          SmallTextButtonWidget(
+            text: buttonText,
+            width: context.width * 0.6,
+            onTap: onTapButton,
+          ),
+        ],
       ],
     );
   }

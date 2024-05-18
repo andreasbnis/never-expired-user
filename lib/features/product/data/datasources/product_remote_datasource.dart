@@ -30,6 +30,11 @@ abstract class ProductRemoteDataSource {
     required File? frontImage,
     required File? backImage,
   });
+  Future<List<ProductModel>> getSubmittedNewProducts({
+    required int limit,
+    String? startFromId,
+    String? status,
+  });
 }
 
 class ProductRemoteDataSourceImpl implements ProductRemoteDataSource {
@@ -275,6 +280,64 @@ class ProductRemoteDataSourceImpl implements ProductRemoteDataSource {
       return downloadUrl;
     } catch (error) {
       Logger.error('uploadImage error $error');
+
+      rethrow;
+    }
+  }
+
+  @override
+  Future<List<ProductModel>> getSubmittedNewProducts({
+    required int limit,
+    String? startFromId,
+    String? status,
+  }) async {
+    try {
+      Logger.info(
+          'getSubmittedNewProducts params: limit $limit, startFromId $startFromId, status $status');
+
+      final newProductsCollection =
+          firebaseFirestore.collection('new_products');
+
+      final userId = firebaseAuth.currentUser?.uid;
+
+      // QUERY START
+      Query<Map<String, dynamic>> query;
+
+      // filter by user id
+      query = newProductsCollection.where('user_id', isEqualTo: userId);
+
+      // add limit
+      query = newProductsCollection.limit(limit);
+
+      // if startFromId is not null, start after the document
+      if (startFromId != null) {
+        final startFromDocument =
+            await newProductsCollection.doc(startFromId).get();
+        Logger.success(
+            'getSubmittedNewProducts startFromDocument $startFromDocument');
+
+        query = query.startAfterDocument(startFromDocument);
+      }
+
+      // if status is not null, filter by status
+      if (status != null) {
+        query = query.where('status', isEqualTo: status);
+      }
+      Logger.info('getSubmittedNewProducts query $query');
+      // QUERY END
+
+      // get products
+      final products = await query.get();
+      Logger.success('getSubmittedNewProducts products $products');
+
+      return products.docs.map((doc) {
+        return ProductModel.fromJson(
+          doc.data(),
+          id: doc.id,
+        );
+      }).toList();
+    } catch (error) {
+      Logger.error('getSubmittedNewProducts error $error');
 
       rethrow;
     }

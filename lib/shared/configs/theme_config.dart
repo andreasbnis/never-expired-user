@@ -15,7 +15,6 @@ class ThemeConfig {
         color: ColorConfig.primary,
       ),
       appBarTheme: baseTheme.appBarTheme.copyWith(
-        color: const Color(0xFFFFFFFF),
         elevation: 0,
         iconTheme: const IconThemeData(
           color: Colors.black,
@@ -23,6 +22,13 @@ class ThemeConfig {
         titleTextStyle: TextStyleConfig.title4.copyWith(
           color: Colors.black,
         ),
+        centerTitle: false,
+        backgroundColor: Colors.white,
+        surfaceTintColor: Colors.transparent,
+      ),
+      dividerTheme: baseTheme.dividerTheme.copyWith(
+        color: ColorConfig.divider,
+        thickness: 1,
       ),
     );
   }

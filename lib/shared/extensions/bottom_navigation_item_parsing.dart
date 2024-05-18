@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 
 import '../../features/home/presentation/pages/home_page.dart';
 import '../../features/notification/presentation/pages/notification_page.dart';
+import '../../features/product/presentation/pages/history_submit_new_product_page.dart';
 import '../../features/product/presentation/pages/scan_product_page.dart';
-import '../../features/product/presentation/pages/search_product_page.dart';
 import '../../features/setting/presentation/pages/setting_page.dart';
 
 enum BottomNavigationItem {
   home,
-  searchProduct,
+  historyProduct,
   scan,
   notifications,
   settings,
@@ -19,8 +19,8 @@ extension BottomNavigationItemParsing on BottomNavigationItem {
     switch (this) {
       case BottomNavigationItem.home:
         return 'Home';
-      case BottomNavigationItem.searchProduct:
-        return 'Search';
+      case BottomNavigationItem.historyProduct:
+        return 'History';
       case BottomNavigationItem.scan:
         return 'Scan';
       case BottomNavigationItem.notifications:
@@ -34,8 +34,8 @@ extension BottomNavigationItemParsing on BottomNavigationItem {
     switch (this) {
       case BottomNavigationItem.home:
         return Icons.home_outlined;
-      case BottomNavigationItem.searchProduct:
-        return Icons.manage_search_outlined;
+      case BottomNavigationItem.historyProduct:
+        return Icons.history_outlined;
       case BottomNavigationItem.scan:
         return null;
       case BottomNavigationItem.notifications:
@@ -49,8 +49,8 @@ extension BottomNavigationItemParsing on BottomNavigationItem {
     switch (this) {
       case BottomNavigationItem.home:
         return const HomePage();
-      case BottomNavigationItem.searchProduct:
-        return const SearchProductPage();
+      case BottomNavigationItem.historyProduct:
+        return const HistorySubmitNewProductPage();
       case BottomNavigationItem.scan:
         return const ScanProductPage();
       case BottomNavigationItem.notifications:

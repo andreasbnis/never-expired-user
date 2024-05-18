@@ -55,6 +55,7 @@ import 'features/product/domain/usecases/get_categories_usecase.dart';
 import 'features/product/domain/usecases/get_global_products_usecase.dart';
 import 'features/product/domain/usecases/get_locations_usecase.dart';
 import 'features/product/domain/usecases/get_my_products_usecase.dart';
+import 'features/product/domain/usecases/get_submitted_new_product_usecase.dart';
 import 'features/product/domain/usecases/submit_new_product_usecase.dart';
 import 'features/product/presentation/cubit/add_product/add_product_cubit.dart';
 import 'features/product/presentation/cubit/add_product_location/add_product_location_cubit.dart';
@@ -62,6 +63,7 @@ import 'features/product/presentation/cubit/checking_product/checking_product_cu
 import 'features/product/presentation/cubit/edit_product_location/edit_product_location_cubit.dart';
 import 'features/product/presentation/cubit/product_category/product_category_cubit.dart';
 import 'features/product/presentation/cubit/product_locations/product_locations_cubit.dart';
+import 'features/product/presentation/cubit/submitted_new_products/submitted_new_products_cubit.dart';
 import 'shared/widgets/loadings/cubit/full_screen_loading/full_screen_loading_cubit.dart';
 
 final sl = GetIt.instance;
@@ -365,6 +367,11 @@ Future<void> _product() async {
       productRepository: sl(),
     );
   });
+  sl.registerLazySingleton<GetSubmittedNewProductsUseCase>(() {
+    return GetSubmittedNewProductsUseCase(
+      productRepository: sl(),
+    );
+  });
   sl.registerLazySingleton<GetCategoriesUseCase>(() {
     return GetCategoriesUseCase(
       categoryRepository: sl(),
@@ -417,6 +424,11 @@ Future<void> _product() async {
   sl.registerFactory<EditProductLocationCubit>(() {
     return EditProductLocationCubit(
       editLocationUseCase: sl(),
+    );
+  });
+  sl.registerFactory<SubmittedNewProductsCubit>(() {
+    return SubmittedNewProductsCubit(
+      getSubmittedNewProductsUseCase: sl(),
     );
   });
 }

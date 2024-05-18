@@ -6,6 +6,39 @@ import '../../configs/text_style_config.dart';
 import '../../extensions/context_parsing.dart';
 
 class AppBarWidget {
+  static AppBar withBackButton({
+    required String title,
+    required BuildContext context,
+    Color? backgroundColor,
+    Color? titleColor,
+    Color? iconColor,
+    Function()? onBack,
+  }) {
+    return AppBar(
+      backgroundColor: backgroundColor,
+      centerTitle: false,
+      leading: IconButton(
+        icon: Icon(
+          Icons.arrow_back,
+          color: iconColor,
+        ),
+        onPressed: () {
+          if (onBack != null) {
+            onBack();
+          } else {
+            Navigator.of(context).pop();
+          }
+        },
+      ),
+      title: Text(
+        title,
+        style: TextStyleConfig.title4.copyWith(
+          color: titleColor,
+        ),
+      ),
+    );
+  }
+
   static Widget withCloseButton({
     required String title,
     required BuildContext context,

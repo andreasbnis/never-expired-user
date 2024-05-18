@@ -111,4 +111,29 @@ class ProductRepositoryImpl implements ProductRepository {
       throw const NetworkException();
     }
   }
+
+  @override
+  Future<List<ProductModel>> getSubmittedNewProducts({
+    required int limit,
+    String? startFromId,
+    String? status,
+  }) async {
+    if (await networkInfo.isConnected) {
+      try {
+        final result = await productRemoteDataSource.getSubmittedNewProducts(
+          limit: limit,
+          startFromId: startFromId,
+          status: status,
+        );
+
+        return result;
+      } catch (error) {
+        throw ServerException(
+          code: error,
+        );
+      }
+    } else {
+      throw const NetworkException();
+    }
+  }
 }

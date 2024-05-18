@@ -110,5 +110,6 @@
     "weekUnit": "W",
     "monthUnit": "M",
     "yearUnit": "Y",
-    "onlyNumber": "Only number are allowed"
+    "onlyNumber": "Only number are allowed",
+    "historySubmitNewProduct": "History submit new product"
 }

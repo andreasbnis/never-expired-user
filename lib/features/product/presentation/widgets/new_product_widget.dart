@@ -1,0 +1,102 @@
+import 'package:flutter/material.dart';
+
+import '../../../../shared/configs/color_config.dart';
+import '../../../../shared/configs/text_style_config.dart';
+import '../../../../shared/extensions/submit_product_status_parsing.dart';
+import '../../../../shared/widgets/images/network_image_widget.dart';
+import '../../data/models/product_model.dart';
+
+class NewProductWidget extends StatelessWidget {
+  final ProductModel product;
+
+  const NewProductWidget({
+    super.key,
+    required this.product,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final status = SubmitProductStatusParsing.parse(
+      product.submitStatus,
+    );
+
+    return Container(
+      padding: const EdgeInsets.symmetric(
+        vertical: 10,
+      ),
+      child: Row(
+        children: [
+          NetworkImageWidget(
+            size: const Size(70, 80),
+            fit: BoxFit.cover,
+            borderRadius: BorderRadius.circular(8),
+            imageUrl: product.frontImageUrl ?? product.backImageUrl,
+          ),
+          const SizedBox(
+            width: 10,
+          ),
+          Expanded(
+            child: SizedBox(
+              height: 80,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    product.name ?? "",
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyleConfig.title3.copyWith(
+                      color: ColorConfig.black2,
+                    ),
+                  ),
+                  const SizedBox(
+                    height: 3,
+                  ),
+                  Text.rich(
+                    TextSpan(
+                      children: [
+                        TextSpan(
+                          text: product.barcode ?? "",
+                        ),
+                        if (product.weightPerUnit != null) ...[
+                          TextSpan(
+                            text:
+                                "${product.weightPerUnit ?? ""} ${product.unit ?? ""}",
+                          )
+                        ],
+                      ],
+                      style: TextStyleConfig.description4.copyWith(
+                        color: ColorConfig.black3,
+                      ),
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  const Spacer(),
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      vertical: 4,
+                      horizontal: 6,
+                    ),
+                    decoration: BoxDecoration(
+                      color: status.backgroundColor,
+                      borderRadius: BorderRadius.circular(4),
+                    ),
+                    child: Text(
+                      status.status,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyleConfig.title3.copyWith(
+                        color: status.textColor,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          )
+        ],
+      ),
+    );
+  }
+}

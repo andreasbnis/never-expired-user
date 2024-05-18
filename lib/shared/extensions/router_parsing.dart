@@ -10,7 +10,7 @@ import '../../features/main/presentation/pages/main_page.dart';
 import '../../features/product/presentation/pages/add_product/add_product_page.dart';
 import '../../features/product/presentation/pages/product_details_page.dart';
 import '../../features/product/presentation/pages/scan_product_page.dart';
-import '../../features/product/presentation/pages/submit_new_product_page.dart';
+import '../../features/product/presentation/pages/search_product_page.dart';
 import '../../features/setting/presentation/pages/display_settings_page.dart';
 import '../../features/setting/presentation/pages/notification_settings_page.dart';
 import '../../features/webview/presentation/pages/webview_page.dart';
@@ -35,6 +35,8 @@ extension RouterParsing on RouteConfig {
         return 'RESET_PASSWORD';
       case RouteConfig.main:
         return 'MAIN';
+      case RouteConfig.searchProduct:
+        return 'SEARCH_PRODUCT';
       case RouteConfig.searchProductDetails:
         return 'SEARCH_PRODUCT_DETAILS';
       case RouteConfig.productDetails:
@@ -43,8 +45,6 @@ extension RouterParsing on RouteConfig {
         return 'SCAN_PRODUCT';
       case RouteConfig.addProduct:
         return 'ADD_PRODUCT';
-      case RouteConfig.submitNewProduct:
-        return 'ADD_NEW_PRODUCT';
       case RouteConfig.notificationSettings:
         return 'NOTIFICATION_SETTINGS';
       case RouteConfig.displaySettings:
@@ -72,6 +72,8 @@ extension RouterParsing on RouteConfig {
         return 'privacy-policy-sign-in';
       case RouteConfig.main:
         return '/main';
+      case RouteConfig.searchProduct:
+        return 'search-product';
       case RouteConfig.searchProductDetails:
         return 'search-product-details';
       case RouteConfig.productDetails:
@@ -80,8 +82,6 @@ extension RouterParsing on RouteConfig {
         return 'scan-product';
       case RouteConfig.addProduct:
         return 'add-product';
-      case RouteConfig.submitNewProduct:
-        return 'add-new-product';
       case RouteConfig.notificationSettings:
         return 'notification-settings';
       case RouteConfig.displaySettings:
@@ -115,6 +115,8 @@ extension RouterParsing on RouteConfig {
         return WebviewPage(params: params);
       case RouteConfig.main:
         return const MainPage();
+      case RouteConfig.searchProduct:
+        return const SearchProductPage();
       case RouteConfig.searchProductDetails:
         final params = arguments?['params'] as ProductDetailsPageParams?;
 
@@ -133,12 +135,6 @@ extension RouterParsing on RouteConfig {
         final params = arguments?['params'] as AddProductPageParams;
 
         return AddProductPage(
-          params: params,
-        );
-      case RouteConfig.submitNewProduct:
-        final params = arguments?['params'] as SubmitNewProductPageParams?;
-
-        return SubmitNewProductPage(
           params: params,
         );
       case RouteConfig.notificationSettings:
