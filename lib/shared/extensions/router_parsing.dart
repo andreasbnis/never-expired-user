@@ -114,7 +114,11 @@ extension RouterParsing on RouteConfig {
 
         return WebviewPage(params: params);
       case RouteConfig.main:
-        return const MainPage();
+        final params = arguments?['params'] as MainPageParams?;
+
+        return MainPage(
+          params: params,
+        );
       case RouteConfig.searchProduct:
         return const SearchProductPage();
       case RouteConfig.searchProductDetails:

@@ -1,18 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../../service_locator.dart';
 import '../../../../../shared/configs/color_config.dart';
+import '../../../../../shared/configs/route_config.dart';
 import '../../../../../shared/configs/size_config.dart';
 import '../../../../../shared/configs/text_style_config.dart';
 import '../../../../../shared/extensions/add_product_step_parsing.dart';
 import '../../../../../shared/extensions/add_product_type_parsing.dart';
+import '../../../../../shared/extensions/bottom_navigation_item_parsing.dart';
 import '../../../../../shared/extensions/context_parsing.dart';
 import '../../../../../shared/extensions/object_parsing.dart';
+import '../../../../../shared/extensions/router_parsing.dart';
 import '../../../../../shared/widgets/buttons/normal_text_button_widget.dart';
 import '../../../../../shared/widgets/dialogs/confirmation_dialog_widget.dart';
 import '../../../../../shared/widgets/dialogs/error_dialog_widget.dart';
 import '../../../../../shared/widgets/indicators/circular_page_indicator_widget.dart';
+import '../../../../main/presentation/pages/main_page.dart';
 import '../../../data/models/product_model.dart';
 import '../../cubit/add_product/add_product_cubit.dart';
 
@@ -315,8 +320,23 @@ class __BodyState extends State<_Body> {
         ),
       );
 
-      // back to previous page
-      Navigator.of(context).pop();
+      final addProductType = widget.params.addProductType;
+      switch (addProductType) {
+        case AddProductType.submitNew:
+          // go to main page with history product tab
+          context.goNamed(RouteConfig.main.name, extra: {
+            'params': const MainPageParams(
+              bottomNavigation: BottomNavigationItem.historyProduct,
+            ),
+          });
+          break;
+        case AddProductType.add:
+          // go to main page
+          context.goNamed(
+            RouteConfig.productDetails.name,
+          );
+          break;
+      }
     } catch (error) {
       context.showDialog(
         child: ErrorDialogWidget(

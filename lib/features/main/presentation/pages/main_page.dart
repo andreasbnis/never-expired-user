@@ -9,8 +9,42 @@ import '../../../../shared/widgets/box_shadow/box_shadows.dart';
 import '../cubit/bottom_navigation/bottom_navigation_cubit.dart';
 import '../widgets/bottom_navigation_item_widget.dart';
 
-class MainPage extends StatelessWidget {
-  const MainPage({super.key});
+class MainPageParams {
+  final BottomNavigationItem? bottomNavigation;
+
+  const MainPageParams({
+    this.bottomNavigation,
+  });
+}
+
+class MainPage extends StatefulWidget {
+  final MainPageParams? params;
+
+  const MainPage({
+    super.key,
+    this.params,
+  });
+
+  @override
+  State<MainPage> createState() => _MainPageState();
+}
+
+class _MainPageState extends State<MainPage> {
+  @override
+  void initState() {
+    super.initState();
+
+    _init();
+  }
+
+  void _init() {
+    // init bottom navigation
+    if (widget.params?.bottomNavigation != null) {
+      BlocProvider.of<BottomNavigationCubit>(context).init(
+        selectedItem: widget.params?.bottomNavigation,
+      );
+    }
+  }
 
   @override
   Widget build(BuildContext context) {

@@ -13,6 +13,18 @@ class BottomNavigationCubit extends Cubit<BottomNavigationState> {
           ),
         );
 
+  void init({
+    BottomNavigationItem? selectedItem,
+  }) {
+    selectedItem ??= BottomNavigationItem.home;
+
+    emit(
+      BottomNavigationState(
+        currentItem: selectedItem,
+      ),
+    );
+  }
+
   void onChanged(BottomNavigationItem selectedItem) {
     emit(
       BottomNavigationState(
