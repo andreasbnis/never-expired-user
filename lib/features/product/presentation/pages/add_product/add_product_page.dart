@@ -32,11 +32,11 @@ class AddProductPageParams {
 }
 
 class AddProductPage extends StatelessWidget {
-  final AddProductPageParams params;
+  final AddProductPageParams? params;
 
   const AddProductPage({
     super.key,
-    required this.params,
+    this.params,
   });
 
   @override
@@ -51,7 +51,7 @@ class AddProductPage extends StatelessWidget {
 }
 
 class _Body extends StatefulWidget {
-  final AddProductPageParams params;
+  final AddProductPageParams? params;
 
   const _Body({
     required this.params,
@@ -68,10 +68,12 @@ class __BodyState extends State<_Body> {
   void initState() {
     super.initState();
 
-    BlocProvider.of<AddProductCubit>(context).init(
-      type: widget.params.addProductType,
-      product: widget.params.product,
-    );
+    if (widget.params != null) {
+      BlocProvider.of<AddProductCubit>(context).init(
+        type: widget.params!.addProductType,
+        product: widget.params!.product,
+      );
+    }
   }
 
   @override
@@ -83,6 +85,14 @@ class __BodyState extends State<_Body> {
 
   @override
   Widget build(BuildContext context) {
+    if (widget.params == null) {
+      return const Scaffold(
+        body: Center(
+          child: Text('Params is null'),
+        ),
+      );
+    }
+
     return GestureDetector(
       onTap: () => context.closeKeyboard,
       child: BlocConsumer<AddProductCubit, AddProductState>(
@@ -105,7 +115,7 @@ class __BodyState extends State<_Body> {
             child: Scaffold(
               appBar: AppBar(
                 title: Text(
-                  widget.params.addProductType.appbarTitle(context),
+                  widget.params!.addProductType.appbarTitle(context),
                 ),
               ),
               body: Padding(
@@ -320,7 +330,7 @@ class __BodyState extends State<_Body> {
         ),
       );
 
-      final addProductType = widget.params.addProductType;
+      final addProductType = widget.params!.addProductType;
       switch (addProductType) {
         case AddProductType.submitNew:
           // go to main page with history product tab

@@ -36,4 +36,36 @@ class SubmittedNewProductsCubit extends Cubit<SubmittedNewProductsState> {
       emit(SubmittedNewProductsError(error: error));
     }
   }
+
+  Future<void> reloadGetSubmittedNewProductsList({
+    required int limit,
+    String? startFromId,
+    String? status,
+  }) async {
+    try {
+      if (state is SubmittedNewProductsLoading) {
+        // if last state is loading, then return
+        return;
+      }
+
+      if (state is! SubmittedNewProductsLoaded) {
+        // if last state is not loaded, then emit loading
+        emit(SubmittedNewProductsLoading());
+      }
+
+      final result = await getSubmittedNewProductsUseCase(
+        GetSubmittedNewProductsParams(
+          limit: limit,
+          startFromId: startFromId,
+          status: status,
+        ),
+      );
+
+      emit(SubmittedNewProductsLoaded(
+        products: result,
+      ));
+    } catch (error) {
+      emit(SubmittedNewProductsError(error: error));
+    }
+  }
 }

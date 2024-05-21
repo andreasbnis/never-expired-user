@@ -8,6 +8,7 @@ import '../../features/auth/presentation/pages/sign_up_page.dart';
 import '../../features/auth/presentation/pages/splash_page.dart';
 import '../../features/main/presentation/pages/main_page.dart';
 import '../../features/product/presentation/pages/add_product/add_product_page.dart';
+import '../../features/product/presentation/pages/new_product_detail_page.dart';
 import '../../features/product/presentation/pages/product_details_page.dart';
 import '../../features/product/presentation/pages/scan_product_page.dart';
 import '../../features/product/presentation/pages/search_product_page.dart';
@@ -41,6 +42,8 @@ extension RouterParsing on RouteConfig {
         return 'SEARCH_PRODUCT_DETAILS';
       case RouteConfig.productDetails:
         return 'PRODUCT_DETAILS';
+      case RouteConfig.newProductDetails:
+        return 'NEW_PRODUCT_DETAILS';
       case RouteConfig.scanProduct:
         return 'SCAN_PRODUCT';
       case RouteConfig.addProduct:
@@ -78,6 +81,8 @@ extension RouterParsing on RouteConfig {
         return 'search-product-details';
       case RouteConfig.productDetails:
         return 'product-details';
+      case RouteConfig.newProductDetails:
+        return 'new-product-details';
       case RouteConfig.scanProduct:
         return 'scan-product';
       case RouteConfig.addProduct:
@@ -102,7 +107,10 @@ extension RouterParsing on RouteConfig {
       case RouteConfig.signUp:
         return const SignUpPage();
       case RouteConfig.privacyPolicySignUp:
-        final params = arguments?['params'] as WebviewPageParams?;
+        WebviewPageParams? params;
+        if (arguments?['params'] is WebviewPageParams?) {
+          params = arguments?['params'] as WebviewPageParams?;
+        }
 
         return WebviewPage(params: params);
       case RouteConfig.signIn:
@@ -110,11 +118,17 @@ extension RouterParsing on RouteConfig {
       case RouteConfig.resetPassword:
         return const ResetPasswordPage();
       case RouteConfig.privacyPolicySignIn:
-        final params = arguments?['params'] as WebviewPageParams?;
+        WebviewPageParams? params;
+        if (arguments?['params'] is WebviewPageParams?) {
+          params = arguments?['params'] as WebviewPageParams?;
+        }
 
         return WebviewPage(params: params);
       case RouteConfig.main:
-        final params = arguments?['params'] as MainPageParams?;
+        MainPageParams? params;
+        if (arguments?['params'] is MainPageParams?) {
+          params = arguments?['params'] as MainPageParams?;
+        }
 
         return MainPage(
           params: params,
@@ -122,21 +136,39 @@ extension RouterParsing on RouteConfig {
       case RouteConfig.searchProduct:
         return const SearchProductPage();
       case RouteConfig.searchProductDetails:
-        final params = arguments?['params'] as ProductDetailsPageParams?;
+        ProductDetailsPageParams? params;
+        if (arguments?['params'] is ProductDetailsPageParams?) {
+          params = arguments?['params'] as ProductDetailsPageParams?;
+        }
 
         return ProductDetailsPage(
           params: params,
         );
       case RouteConfig.productDetails:
-        final params = arguments?['params'] as ProductDetailsPageParams?;
+        ProductDetailsPageParams? params;
+        if (arguments?['params'] is ProductDetailsPageParams?) {
+          params = arguments?['params'] as ProductDetailsPageParams?;
+        }
 
         return ProductDetailsPage(
+          params: params,
+        );
+      case RouteConfig.newProductDetails:
+        NewProductDetailsPageParams? params;
+        if (arguments?['params'] is NewProductDetailsPageParams?) {
+          params = arguments?['params'] as NewProductDetailsPageParams?;
+        }
+
+        return NewProductDetailsPage(
           params: params,
         );
       case RouteConfig.scanProduct:
         return const ScanProductPage();
       case RouteConfig.addProduct:
-        final params = arguments?['params'] as AddProductPageParams;
+        AddProductPageParams? params;
+        if (arguments?['params'] is AddProductPageParams?) {
+          params = arguments?['params'] as AddProductPageParams?;
+        }
 
         return AddProductPage(
           params: params,
@@ -147,7 +179,10 @@ extension RouterParsing on RouteConfig {
         return const DisplaySettingsPage();
 
       case RouteConfig.privacyPolicySetting:
-        final params = arguments?['params'] as WebviewPageParams?;
+        WebviewPageParams? params;
+        if (arguments?['params'] is WebviewPageParams?) {
+          params = arguments?['params'] as WebviewPageParams?;
+        }
 
         return WebviewPage(params: params);
     }

@@ -10,6 +10,7 @@ enum RouteConfig {
   searchProduct,
   searchProductDetails,
   productDetails,
+  newProductDetails,
   scanProduct,
   addProduct,
   notificationSettings,

@@ -13,6 +13,7 @@ class AppBarWidget {
     Color? titleColor,
     Color? iconColor,
     Function()? onBack,
+    List<Widget>? actions,
   }) {
     return AppBar(
       backgroundColor: backgroundColor,
@@ -36,6 +37,14 @@ class AppBarWidget {
           color: titleColor,
         ),
       ),
+      actions: actions != null && actions.isNotEmpty
+          ? [
+              ...actions,
+              const SizedBox(
+                width: 10,
+              ),
+            ]
+          : null,
     );
   }
 

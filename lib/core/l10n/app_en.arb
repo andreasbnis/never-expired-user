@@ -111,5 +111,31 @@
     "monthUnit": "M",
     "yearUnit": "Y",
     "onlyNumber": "Only number are allowed",
-    "historySubmitNewProduct": "History submit new product"
+    "historySubmitNewProduct": "History submit new product",
+    "productDetails": "Product Details",
+    "areYouSureWantDelete": "Are you sure want delete this {item}",
+    "@areYouSureWantDelete": {
+        "placeholders": {
+            "item": {
+                "type": "String"
+            }
+        }
+    },
+    "successDelete": "Success delete {item}",
+    "@successDelete": {
+        "placeholders": {
+            "item": {
+                "type": "String"
+            }
+        }
+    },
+    "failedDelete": "Failed delete {item}",
+    "@failedDelete": {
+        "placeholders": {
+            "item": {
+                "type": "String"
+            }
+        }
+    },
+    "afterDeletingThis": "After deleting this, all the user’s data will be deleted permanently"
 }

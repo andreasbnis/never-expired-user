@@ -5,13 +5,14 @@ import 'package:intl/intl.dart';
 import '../../core/observers/logger.dart';
 
 extension DateTimeParsing on DateTime {
-  String formatToId({
+  String formatDate({
     bool? isHideDayName,
     bool? isShortMonth,
+    String? locale,
   }) {
     initializeDateFormatting();
 
-    final String dayName = DateFormat('EEEE', 'id').format(this);
+    final String dayName = DateFormat('EEEE', locale).format(this);
     late String monthName;
     if (isShortMonth == true) {
       monthName = DateFormat.MMM('id').format(this);

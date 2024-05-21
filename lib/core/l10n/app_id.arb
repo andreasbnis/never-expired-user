@@ -111,5 +111,31 @@
     "monthUnit": "B",
     "yearUnit": "T",
     "onlyNumber": "hanya angka yang diperbolehkan",
-    "historySubmitNewProduct": "Riwayat submit produk baru"
+    "historySubmitNewProduct": "Riwayat submit produk baru",
+    "productDetails": "Detail Produk",
+    "areYouSureWantDelete": "Apakah Anda yakin ingin menghapus {item} ini",
+    "@areYouSureWantDelete": {
+        "placeholders": {
+            "item": {
+                "type": "String"
+            }
+        }
+    },
+    "successDelete": "Berhasil menghapus {item}",
+    "@successDelete": {
+        "placeholders": {
+            "item": {
+                "type": "String"
+            }
+        }
+    },
+    "failedDelete": "Gagal menghapus {item}",
+    "@failedDelete": {
+        "placeholders": {
+            "item": {
+                "type": "String"
+            }
+        }
+    },
+    "afterDeletingThis": "Setelah menghapus ini, semua data pengguna akan dihapus secara permanen"
 }
