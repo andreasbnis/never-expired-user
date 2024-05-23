@@ -114,7 +114,7 @@
     "quantity": "Kuantitas",
     "inputQuantity": "Masukkan kuantitas",
     "expirationDate": "Tanggal kadaluwarsa",
-    "selectData": "Pilih tanggal",
+    "selectDate": "Pilih tanggal",
     "weekUnit": "M",
     "monthUnit": "B",
     "yearUnit": "T",
@@ -160,5 +160,6 @@
     "reset": "Atur ulang",
     "apply": "Terapkan",
     "filter": "Filter",
-    "sort": "Urutkan"
+    "sort": "Urutkan",
+    "yourProducts": "Produk kamu"
 }

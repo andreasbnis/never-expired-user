@@ -153,14 +153,14 @@ class __BodyState extends State<_Body> {
               padding: EdgeInsets.symmetric(
                 horizontal: SizeConfig.horizontalPadding,
               ),
-              child: Column(
+              child: const Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   MyProductFilterWidget(),
-                  const SizedBox(
+                  SizedBox(
                     height: 10,
                   ),
-                  const MyProductWidget(),
+                  MyProductWidget(),
                 ],
               ),
             ),

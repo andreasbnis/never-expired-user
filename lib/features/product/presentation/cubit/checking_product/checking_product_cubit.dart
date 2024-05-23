@@ -20,21 +20,17 @@ class CheckingProductCubit extends Cubit<CheckingProductState> {
     try {
       emit(CheckingProductLoading());
 
-      // checking on my products
-      ProductModel? myProduct;
+      // checking on my productss
       final myProducts = await getMyProductsUseCase.call(
         GetMyProductsParams(
-          limit: 1,
+          limit: 100, // TODO: Dynamic limit
           barcode: barcode,
         ),
       );
-      if (myProducts.isNotEmpty) {
-        myProduct = myProducts.first; // TODO: Handle multiple my products
-      }
 
       // if my product is null, checking on global products
       ProductModel? globalProduct;
-      if (myProduct == null) {
+      if (myProducts.isEmpty) {
         final globalProducts = await getGlobalProductsUseCase.call(
           GetGlobalProductsParams(
             limit: 1,
@@ -49,7 +45,7 @@ class CheckingProductCubit extends Cubit<CheckingProductState> {
       }
 
       emit(CheckingProductLoaded(
-        myProduct: myProduct,
+        myProducts: myProducts,
         globalProduct: globalProduct,
       ));
     } catch (error) {

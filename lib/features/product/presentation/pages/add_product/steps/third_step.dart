@@ -108,7 +108,7 @@ class _ThirdStepWidgetState extends State<ThirdStepWidget> {
                         child: DateFormFieldWidget(
                           controller: expiryDateController,
                           title: context.locale.expirationDate,
-                          hintText: context.locale.inputWeightUnit,
+                          hintText: context.locale.selectDate,
                           onTap: () => _onSelectExpiryDate(state),
                           validator: (val) {
                             return expiryDateController.cannotEmpty(

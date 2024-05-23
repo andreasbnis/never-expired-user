@@ -52,16 +52,16 @@ class AddProductCubit extends Cubit<AddProductState> {
             currentStep:
                 AddProductStep.third, // set to quantity and expiration date
             barcode: barcode,
-            backImage: product.backImageUrl != null
-                ? File.fromUri(Uri.parse(product.backImageUrl!))
-                : null,
-            frontImage: product.frontImageUrl != null
-                ? File.fromUri(Uri.parse(product.frontImageUrl!))
-                : null,
+            networkFrontImageUrl: product.frontImageUrl,
+            networkBackImageUrl: product.backImageUrl,
             category: CategoryModel(
               id: product.category?.id,
               category: product.category?.category,
             ),
+            productDescription: product.description ?? "",
+            productName: product.name ?? "",
+            weightPerUnit: (product.weightPerUnit ?? 0).toString(),
+            weightUnit: product.unit.toString(),
           ));
         } else {
           emit(state.copyWith(

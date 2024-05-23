@@ -7,11 +7,13 @@ import '../../../../shared/extensions/context_parsing.dart';
 class ProductItemDetailWidget extends StatelessWidget {
   final String title;
   final dynamic value;
+  final Widget? valueWidget;
 
   const ProductItemDetailWidget({
     super.key,
     required this.title,
-    required this.value,
+    this.value,
+    this.valueWidget,
   });
 
   @override
@@ -42,11 +44,12 @@ class ProductItemDetailWidget extends StatelessWidget {
             constraints: BoxConstraints(
               maxWidth: context.width * 0.5,
             ),
-            child: Text(
-              "${value ?? "-"}",
-              style: TextStyleConfig.title7,
-              textAlign: TextAlign.end,
-            ),
+            child: valueWidget ??
+                Text(
+                  "${value ?? "-"}",
+                  style: TextStyleConfig.title7,
+                  textAlign: TextAlign.end,
+                ),
           ),
         ],
       ),

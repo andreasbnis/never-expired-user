@@ -62,18 +62,30 @@ class _Body extends StatefulWidget {
 }
 
 class __BodyState extends State<_Body> {
-  final _pageController = PageController();
+  late PageController _pageController;
 
   @override
   void initState() {
     super.initState();
 
+    int initialPage = 0;
+
     if (widget.params != null) {
+      final type = widget.params!.addProductType;
+      final product = widget.params!.product;
       BlocProvider.of<AddProductCubit>(context).init(
-        type: widget.params!.addProductType,
-        product: widget.params!.product,
+        type: type,
+        product: product,
       );
+
+      if (type == AddProductType.add && product != null) {
+        initialPage = AddProductStep.third.index;
+      }
     }
+
+    _pageController = PageController(
+      initialPage: initialPage,
+    );
   }
 
   @override

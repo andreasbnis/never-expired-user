@@ -5,6 +5,8 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../service_locator.dart';
 import '../../../../shared/configs/route_config.dart';
+import '../../../../shared/configs/size_config.dart';
+import '../../../../shared/configs/text_style_config.dart';
 import '../../../../shared/extensions/add_product_type_parsing.dart';
 import '../../../../shared/extensions/context_parsing.dart';
 import '../../../../shared/extensions/object_parsing.dart';
@@ -13,6 +15,7 @@ import '../../../../shared/extensions/string_parsing.dart';
 import '../../../../shared/widgets/app_bars/app_bar_widget.dart';
 import '../../../../shared/widgets/states/state_empty_widget.dart';
 import '../../../../shared/widgets/states/state_error_widget.dart';
+import '../../../home/widgets/my_product_item_widget.dart';
 import '../../data/models/product_model.dart';
 import '../cubit/checking_product/checking_product_cubit.dart';
 import '../pages/add_product/add_product_page.dart';
@@ -70,16 +73,18 @@ class __BodyState extends State<_Body> {
       child: BlocConsumer<CheckingProductCubit, CheckingProductState>(
         listener: (context, state) {
           if (state is CheckingProductLoaded) {
-            final myProduct = state.myProduct;
+            final myProducts = state.myProducts;
             final globalProduct = state.globalProduct;
 
-            if (myProduct != null) {
-              // go to product detail
+            if (myProducts != null &&
+                myProducts.isNotEmpty &&
+                myProducts.length == 1) {
+              // if only one product found, go to product details page
               SchedulerBinding.instance.addPostFrameCallback((_) {
                 _onGoToPage(
                   route: RouteConfig.productDetails,
                   arguments: ProductDetailsPageParams(
-                    product: myProduct,
+                    product: myProducts.first,
                   ),
                 );
               });
@@ -114,7 +119,51 @@ class __BodyState extends State<_Body> {
                 titleColor: Colors.black,
               ),
               if (state is CheckingProductLoaded) ...[
-                if (state.myProduct == null && state.globalProduct == null) ...[
+                if (state.myProducts != null &&
+                    state.myProducts!.isNotEmpty) ...[
+                  Expanded(
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: SizeConfig.horizontalPadding,
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const SizedBox(
+                            height: 20,
+                          ),
+                          Text(
+                            context.locale.yourProducts,
+                            style: TextStyleConfig.title2,
+                          ),
+                          const SizedBox(
+                            height: 5,
+                          ),
+                          ListView.separated(
+                            itemCount: state.myProducts!.length,
+                            physics: const NeverScrollableScrollPhysics(),
+                            shrinkWrap: true,
+                            separatorBuilder: (context, index) {
+                              return const Divider(
+                                height: 40,
+                                thickness: 0.5,
+                              );
+                            },
+                            padding: EdgeInsets.zero,
+                            itemBuilder: (context, index) {
+                              final product = state.myProducts![index];
+
+                              return MyProductItemWidget(
+                                product: product,
+                              );
+                            },
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ] else if (state.myProducts == null &&
+                    state.globalProduct == null) ...[
                   Expanded(
                     child: Padding(
                       padding: const EdgeInsets.symmetric(

@@ -4,7 +4,9 @@ class AddProductState extends Equatable {
   final AddProductStep currentStep;
   final AddProductType type;
   final File? frontImage;
+  final String? networkFrontImageUrl;
   final File? backImage;
+  final String? networkBackImageUrl;
   final GlobalKey<FormState> secondStepFormKey;
   final String barcode;
   final CategoryModel? category;
@@ -21,7 +23,9 @@ class AddProductState extends Equatable {
     required this.currentStep,
     required this.type,
     this.frontImage,
+    this.networkFrontImageUrl,
     this.backImage,
+    this.networkBackImageUrl,
     required this.secondStepFormKey,
     required this.barcode,
     this.category,
@@ -39,7 +43,9 @@ class AddProductState extends Equatable {
     AddProductStep? currentStep,
     AddProductType? type,
     File? frontImage,
+    String? networkFrontImageUrl,
     File? backImage,
+    String? networkBackImageUrl,
     String? barcode,
     CategoryModel? category,
     String? productName,
@@ -54,7 +60,9 @@ class AddProductState extends Equatable {
       currentStep: currentStep ?? this.currentStep,
       type: type ?? this.type,
       frontImage: frontImage ?? this.frontImage,
+      networkFrontImageUrl: networkFrontImageUrl ?? this.networkFrontImageUrl,
       backImage: backImage ?? this.backImage,
+      networkBackImageUrl: networkBackImageUrl ?? this.networkBackImageUrl,
       secondStepFormKey: secondStepFormKey,
       barcode: barcode ?? this.barcode,
       category: category ?? this.category,

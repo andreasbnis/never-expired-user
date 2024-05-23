@@ -114,7 +114,7 @@
     "quantity": "Quantity",
     "inputQuantity": "Input quantity",
     "expirationDate": "Expiration date",
-    "selectData": "Select date",
+    "selectDate": "Select date",
     "weekUnit": "W",
     "monthUnit": "M",
     "yearUnit": "Y",
@@ -160,5 +160,6 @@
     "reset": "Reset",
     "apply": "Apply",
     "filter": "Filter",
-    "sort": "Sort"
+    "sort": "Sort",
+    "yourProducts": "Your products"
 }

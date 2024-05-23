@@ -22,9 +22,13 @@ class AppBarWidget {
     return AppBar(
       backgroundColor: backgroundColor,
       centerTitle: false,
+      leadingWidth: 40,
       leading: (isFirstRoute == null || isFirstRoute == true)
           ? null
           : IconButton(
+              padding: EdgeInsets.only(
+                left: SizeConfig.horizontalPadding,
+              ),
               icon: Icon(
                 Icons.arrow_back,
                 color: iconColor,

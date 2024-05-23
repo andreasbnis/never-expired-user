@@ -5,6 +5,8 @@ import '../../../../shared/configs/size_config.dart';
 import '../../../../shared/configs/text_style_config.dart';
 import '../../../../shared/extensions/context_parsing.dart';
 import '../../../../shared/extensions/date_time_parsing.dart';
+import '../../../../shared/extensions/product_quantity_parsing.dart';
+import '../../../home/widgets/product_quantity_button_widget.dart';
 import '../../data/models/product_model.dart';
 import 'item_detail.dart';
 
@@ -53,21 +55,49 @@ class ProductDetailWidget extends StatelessWidget {
             value: product?.category?.category,
           ),
           ProductItemDetailWidget(
-            title: context.locale.location,
-            value: product?.location?.location,
-          ),
-          ProductItemDetailWidget(
-            title: context.locale.expirationDate,
-            value: _expirationDate(context),
-          ),
-          ProductItemDetailWidget(
-            title: context.locale.quantity,
-            value: product?.quantity,
-          ),
-          ProductItemDetailWidget(
             title: context.locale.weightPerItem,
-            value: product?.weightPerUnit,
+            value: "${product?.weightPerUnit ?? "-"} ${product?.unit ?? ""}",
           ),
+          if (product?.isGlobalProduct == true) ...[
+            ProductItemDetailWidget(
+              title: context.locale.location,
+              value: product?.location?.location,
+            ),
+            ProductItemDetailWidget(
+              title: context.locale.expirationDate,
+              value: _expirationDate(context),
+            ),
+            ProductItemDetailWidget(
+              title: context.locale.quantity,
+              valueWidget: InkWell(
+                onTap: _onChangeQuantity,
+                child: Material(
+                  color: Colors.white,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      const ProductQuantityButtonWidget(
+                        action: ProductQuantityAction.remove,
+                      ),
+                      const SizedBox(
+                        width: 10,
+                      ),
+                      Text(
+                        "${product?.quantity ?? 0.0}".split('.').first,
+                        style: TextStyleConfig.title3,
+                      ),
+                      const SizedBox(
+                        width: 10,
+                      ),
+                      const ProductQuantityButtonWidget(
+                        action: ProductQuantityAction.add,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ],
         ],
       ),
     );
@@ -84,5 +114,9 @@ class ProductDetailWidget extends StatelessWidget {
     }
 
     return null;
+  }
+
+  void _onChangeQuantity() {
+    // TODO: implement this
   }
 }

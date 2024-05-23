@@ -98,6 +98,7 @@ class _MyProductFilterWidgetState extends State<MyProductFilterWidget> {
           width: 10,
         ),
         InkWell(
+          onTap: _onSort,
           child: Container(
             padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
@@ -136,7 +137,7 @@ class _MyProductFilterWidgetState extends State<MyProductFilterWidget> {
                 padding: EdgeInsets.symmetric(
                   horizontal: SizeConfig.horizontalPadding,
                 ),
-                child: Column(
+                child: const Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [],
                 ),

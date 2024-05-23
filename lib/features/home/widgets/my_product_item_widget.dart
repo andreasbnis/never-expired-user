@@ -5,10 +5,13 @@ import '../../../../shared/configs/color_config.dart';
 import '../../../../shared/configs/route_config.dart';
 import '../../../../shared/configs/text_style_config.dart';
 import '../../../../shared/extensions/router_parsing.dart';
-import '../../../../shared/extensions/submit_product_status_parsing.dart';
 import '../../../../shared/widgets/images/network_image_widget.dart';
+import '../../../shared/extensions/context_parsing.dart';
+import '../../../shared/extensions/product_quantity_parsing.dart';
+import '../../../shared/extensions/timestamp_parsing.dart';
 import '../../product/data/models/product_model.dart';
 import '../../product/presentation/pages/new_product_detail_page.dart';
+import 'product_quantity_button_widget.dart';
 
 class MyProductItemWidget extends StatelessWidget {
   final ProductModel product;
@@ -20,10 +23,6 @@ class MyProductItemWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final status = SubmitProductStatusParsing.parse(
-      product.submitStatus,
-    );
-
     return GestureDetector(
       onTap: () => _onProductDetails(context),
       child: Container(
@@ -33,7 +32,7 @@ class MyProductItemWidget extends StatelessWidget {
         child: Row(
           children: [
             NetworkImageWidget(
-              size: const Size(70, 80),
+              size: const Size(70, 90),
               fit: BoxFit.cover,
               borderRadius: BorderRadius.circular(8),
               imageUrl: product.frontImageUrl ?? product.backImageUrl,
@@ -43,7 +42,7 @@ class MyProductItemWidget extends StatelessWidget {
             ),
             Expanded(
               child: SizedBox(
-                height: 80,
+                height: 90,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -58,44 +57,82 @@ class MyProductItemWidget extends StatelessWidget {
                     const SizedBox(
                       height: 3,
                     ),
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(
+                          child: Text.rich(
+                            TextSpan(
+                              children: [
+                                TextSpan(
+                                  text: product.barcode ?? "",
+                                ),
+                                if (product.weightPerUnit != null) ...[
+                                  TextSpan(
+                                    text:
+                                        "${product.weightPerUnit ?? ""} ${product.unit ?? ""}",
+                                  )
+                                ],
+                              ],
+                              style: TextStyleConfig.description4.copyWith(
+                                color: ColorConfig.black3,
+                              ),
+                            ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                        const SizedBox(
+                          width: 10,
+                        ),
+                        InkWell(
+                          onTap: _onChangeQuantity,
+                          child: Material(
+                            color: Colors.white,
+                            child: Row(
+                              children: [
+                                const ProductQuantityButtonWidget(
+                                  action: ProductQuantityAction.remove,
+                                ),
+                                const SizedBox(
+                                  width: 10,
+                                ),
+                                Text(
+                                  "${product.quantity ?? 0.0}".split('.').first,
+                                  style: TextStyleConfig.title3,
+                                ),
+                                const SizedBox(
+                                  width: 10,
+                                ),
+                                const ProductQuantityButtonWidget(
+                                  action: ProductQuantityAction.add,
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const Spacer(),
                     Text.rich(
                       TextSpan(
                         children: [
                           TextSpan(
-                            text: product.barcode ?? "",
+                            text: "${context.locale.expirationDate}: ",
                           ),
-                          if (product.weightPerUnit != null) ...[
-                            TextSpan(
-                              text:
-                                  "${product.weightPerUnit ?? ""} ${product.unit ?? ""}",
-                            )
-                          ],
+                          TextSpan(
+                            text: "${product.expiryDate?.toDateApi}",
+                            style: const TextStyle(
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
                         ],
                         style: TextStyleConfig.description4.copyWith(
-                          color: ColorConfig.black3,
+                          color: ColorConfig.black2,
                         ),
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                    ),
-                    const Spacer(),
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        vertical: 4,
-                        horizontal: 6,
-                      ),
-                      decoration: BoxDecoration(
-                        color: status.backgroundColor,
-                        borderRadius: BorderRadius.circular(4),
-                      ),
-                      child: Text(
-                        status.status,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyleConfig.title3.copyWith(
-                          color: status.textColor,
-                        ),
-                      ),
                     ),
                   ],
                 ),
@@ -117,5 +154,9 @@ class MyProductItemWidget extends StatelessWidget {
         ),
       },
     );
+  }
+
+  void _onChangeQuantity() {
+    // TODO: implement this
   }
 }

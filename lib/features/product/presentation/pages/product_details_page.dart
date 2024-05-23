@@ -7,7 +7,7 @@ import '../../../../shared/extensions/context_parsing.dart';
 import '../../../../shared/widgets/app_bars/app_bar_widget.dart';
 import '../../../../shared/widgets/images/network_image_widget.dart';
 import '../../data/models/product_model.dart';
-import '../widgets/item_detail.dart';
+import '../widgets/product_detail_widget.dart';
 
 class ProductDetailsPageParams {
   final ProductModel? product;
@@ -124,46 +124,8 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
               const SizedBox(
                 height: 16,
               ),
-              Padding(
-                padding: EdgeInsets.symmetric(
-                  horizontal: SizeConfig.horizontalPadding,
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      widget.params?.product?.name ?? "",
-                      style: TextStyleConfig.title4,
-                    ),
-                    if (widget.params?.product?.description != null &&
-                        widget.params!.product!.description!.isNotEmpty) ...[
-                      const SizedBox(
-                        height: 5,
-                      ),
-                      Text(
-                        widget.params?.product?.description ?? "",
-                        style: TextStyleConfig.description4.copyWith(
-                          color: ColorConfig.black3,
-                        ),
-                      ),
-                    ],
-                    const SizedBox(
-                      height: 15,
-                    ),
-                    ProductItemDetailWidget(
-                      title: context.locale.barcodeNumber,
-                      value: widget.params?.product?.barcode,
-                    ),
-                    ProductItemDetailWidget(
-                      title: context.locale.category,
-                      value: widget.params?.product?.category?.category,
-                    ),
-                    ProductItemDetailWidget(
-                      title: context.locale.weightPerItem,
-                      value: widget.params?.product?.weightPerUnit,
-                    ),
-                  ],
-                ),
+              ProductDetailWidget(
+                product: widget.params?.product,
               ),
             ],
             SizedBox(

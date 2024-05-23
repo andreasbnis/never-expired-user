@@ -34,7 +34,7 @@ class NewProductWidget extends StatelessWidget {
         child: Row(
           children: [
             NetworkImageWidget(
-              size: const Size(70, 80),
+              size: const Size(70, 90),
               fit: BoxFit.cover,
               borderRadius: BorderRadius.circular(8),
               imageUrl: product.frontImageUrl ?? product.backImageUrl,
@@ -44,7 +44,7 @@ class NewProductWidget extends StatelessWidget {
             ),
             Expanded(
               child: SizedBox(
-                height: 80,
+                height: 90,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
