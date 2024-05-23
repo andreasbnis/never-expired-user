@@ -6,6 +6,8 @@ import '../../../../shared/configs/route_config.dart';
 import '../../../../shared/extensions/bottom_navigation_item_parsing.dart';
 import '../../../../shared/extensions/router_parsing.dart';
 import '../../../../shared/widgets/box_shadow/box_shadows.dart';
+import '../../../product/presentation/cubit/product_category/product_category_cubit.dart';
+import '../../../product/presentation/cubit/product_locations/product_locations_cubit.dart';
 import '../cubit/bottom_navigation/bottom_navigation_cubit.dart';
 import '../widgets/bottom_navigation_item_widget.dart';
 
@@ -44,6 +46,32 @@ class _MainPageState extends State<MainPage> {
         selectedItem: widget.params?.bottomNavigation,
       );
     }
+
+    // get categories
+    final productCategoriesState =
+        BlocProvider.of<ProductCategoryCubit>(context).state;
+    if (productCategoriesState is! ProductCategoryLoaded) {
+      // if product categories state is not loaded, get categories
+      _onGetCategories();
+    }
+
+    // get locations
+    final productLocationsState =
+        BlocProvider.of<ProductLocationsCubit>(context).state;
+    if (productLocationsState is! ProductLocationsLoaded) {
+      // if product locations state is not loaded, get locations
+      _onGetLocations();
+    }
+  }
+
+  Future<void> _onGetCategories() async {
+    // get product categories
+    BlocProvider.of<ProductCategoryCubit>(context).getCategories();
+  }
+
+  Future<void> _onGetLocations() async {
+    // get product locations
+    BlocProvider.of<ProductLocationsCubit>(context).getLocations();
   }
 
   @override

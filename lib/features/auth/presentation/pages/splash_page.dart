@@ -15,8 +15,6 @@ import '../../../../shared/extensions/object_parsing.dart';
 import '../../../../shared/extensions/router_parsing.dart';
 import '../../../../shared/widgets/logo/app_logo_widget.dart';
 import '../../../locale/presentation/cubit/locale/locale_cubit.dart';
-import '../../../product/presentation/cubit/product_category/product_category_cubit.dart';
-import '../../../product/presentation/cubit/product_locations/product_locations_cubit.dart';
 import '../../domain/usecases/check_sign_in_status_use_case.dart';
 import '../cubit/yaml/yaml_cubit.dart';
 
@@ -47,12 +45,6 @@ class _SplashPageState extends State<SplashPage> {
         // delay 1 seconds
         Future.delayed(const Duration(seconds: 1)),
       ]);
-
-      // get product categories
-      BlocProvider.of<ProductCategoryCubit>(context).getCategories();
-
-      // get product locations
-      BlocProvider.of<ProductLocationsCubit>(context).getLocations();
 
       // check login status
       final isLogin = await _onCheckLoginStatus();
