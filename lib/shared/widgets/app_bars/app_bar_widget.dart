@@ -4,9 +4,10 @@ import '../../configs/color_config.dart';
 import '../../configs/size_config.dart';
 import '../../configs/text_style_config.dart';
 import '../../extensions/context_parsing.dart';
+import '../../extensions/string_parsing.dart';
 
 class AppBarWidget {
-  static AppBar withBackButton({
+  static AppBar defaultAppBar({
     required String title,
     required BuildContext context,
     Color? backgroundColor,
@@ -15,24 +16,28 @@ class AppBarWidget {
     Function()? onBack,
     List<Widget>? actions,
   }) {
+    final isFirstRoute = ModalRoute.of(context)?.isFirst;
+
     return AppBar(
       backgroundColor: backgroundColor,
       centerTitle: false,
-      leading: IconButton(
-        icon: Icon(
-          Icons.arrow_back,
-          color: iconColor,
-        ),
-        onPressed: () {
-          if (onBack != null) {
-            onBack();
-          } else {
-            Navigator.of(context).pop();
-          }
-        },
-      ),
+      leading: (isFirstRoute == null || isFirstRoute == true)
+          ? null
+          : IconButton(
+              icon: Icon(
+                Icons.arrow_back,
+                color: iconColor,
+              ),
+              onPressed: () {
+                if (onBack != null) {
+                  onBack();
+                } else {
+                  Navigator.of(context).pop();
+                }
+              },
+            ),
       title: Text(
-        title,
+        title.toCapitalizes(),
         style: TextStyleConfig.title4.copyWith(
           color: titleColor,
         ),

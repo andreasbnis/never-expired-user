@@ -70,7 +70,7 @@ class _NewProductDetailsPageState extends State<NewProductDetailsPage> {
     // );
 
     return Scaffold(
-      appBar: AppBarWidget.withBackButton(
+      appBar: AppBarWidget.defaultAppBar(
         context: context,
         title: context.locale.productDetails,
         // actions: [

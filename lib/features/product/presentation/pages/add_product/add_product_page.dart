@@ -350,7 +350,7 @@ class __BodyState extends State<_Body> {
     } catch (error) {
       context.showDialog(
         child: ErrorDialogWidget(
-          title: context.locale.failedSubmitProduct,
+          title: context.locale.failed(context.locale.submitProduct),
           description: error.message,
         ),
       );

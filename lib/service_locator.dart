@@ -64,6 +64,11 @@ import 'features/product/presentation/cubit/edit_product_location/edit_product_l
 import 'features/product/presentation/cubit/product_category/product_category_cubit.dart';
 import 'features/product/presentation/cubit/product_locations/product_locations_cubit.dart';
 import 'features/product/presentation/cubit/submitted_new_products/submitted_new_products_cubit.dart';
+import 'features/setting/data/datasources/user_remote_datasource.dart';
+import 'features/setting/data/repositories/user_repository_impl.dart';
+import 'features/setting/domain/repositories/user_repository.dart';
+import 'features/setting/domain/usecases/get_profile_usecase.dart';
+import 'features/setting/presentation/cubit/profile/profile_cubit.dart';
 import 'shared/widgets/loadings/cubit/full_screen_loading/full_screen_loading_cubit.dart';
 
 final sl = GetIt.instance;
@@ -82,6 +87,8 @@ Future<void> init() async {
   await _main();
 
   await _product();
+
+  await _setting();
 }
 
 Future<void> _extnernal() async {
@@ -429,6 +436,38 @@ Future<void> _product() async {
   sl.registerFactory<SubmittedNewProductsCubit>(() {
     return SubmittedNewProductsCubit(
       getSubmittedNewProductsUseCase: sl(),
+    );
+  });
+}
+
+Future<void> _setting() async {
+  // data sources
+  sl.registerLazySingleton<UserRemoteDataSource>(() {
+    return UserRemoteDataSourceImpl(
+      firebaseAuth: sl(),
+      firebaseFirestore: sl(),
+    );
+  });
+
+  // repositories
+  sl.registerLazySingleton<UserRepository>(() {
+    return UserRepositoryImpl(
+      networkInfo: sl(),
+      userRemoteDataSource: sl(),
+    );
+  });
+
+  // use cases
+  sl.registerLazySingleton<GetProfileUseCase>(() {
+    return GetProfileUseCase(
+      userRepository: sl(),
+    );
+  });
+
+  // cubit
+  sl.registerFactory<ProfileCubit>(() {
+    return ProfileCubit(
+      getProfileUseCase: sl(),
     );
   });
 }

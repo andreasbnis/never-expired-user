@@ -1,3 +1,4 @@
+import 'package:expiring_products_user/shared/widgets/app_bars/app_bar_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -45,10 +46,9 @@ class _HistorySubmitNewProductPageState
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          context.locale.historySubmitNewProduct.toCapitalizes(),
-        ),
+      appBar: AppBarWidget.defaultAppBar(
+        context: context,
+        title: context.locale.historySubmitNewProduct.toCapitalizes(),
       ),
       body: BlocBuilder<SubmittedNewProductsCubit, SubmittedNewProductsState>(
         builder: (context, state) {

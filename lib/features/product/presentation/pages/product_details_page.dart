@@ -66,7 +66,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBarWidget.withBackButton(
+      appBar: AppBarWidget.defaultAppBar(
         context: context,
         title: context.locale.productDetails,
       ),

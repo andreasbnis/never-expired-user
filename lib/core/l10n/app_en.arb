@@ -81,7 +81,15 @@
     "allYourFilledDataWillBeLose": "All your filled data will be lose",
     "successSubmitNewProduct": "Successfully submit new product",
     "weWillReviewYourProduct": "We will review the products you submit soon",
-    "failedSubmitProduct": "Failed submit product",
+    "failed": "Failed {item}",
+    "@failed": {
+        "placeholders": {
+            "item": {
+                "type": "String"
+            }
+        }
+    },
+    "submitProduct": "submit product",
     "frontPhoto": "Front Photo",
     "backPhoto": "Back Photo",
     "addNewPhoto": "Add new photo",
@@ -121,14 +129,15 @@
             }
         }
     },
-    "successDelete": "Success delete {item}",
-    "@successDelete": {
+    "success": "Success delete {item}",
+    "@success": {
         "placeholders": {
             "item": {
                 "type": "String"
             }
         }
     },
+    "delete": "Delete",
     "failedDelete": "Failed delete {item}",
     "@failedDelete": {
         "placeholders": {
@@ -137,5 +146,12 @@
             }
         }
     },
-    "afterDeletingThis": "After deleting this, all the user’s data will be deleted permanently"
+    "afterDeletingThis": "After deleting this, all the user’s data will be deleted permanently",
+    "settings": "Settings",
+    "notifications": "Notifications",
+    "displays": "Displays",
+    "logout": "Logout",
+    "areYouSureWantLogout": "Are you sure want logout",
+    "youWillLogoutFromThisAccount": "You will logout from this account",
+    "productLocations": "Product locations"
 }

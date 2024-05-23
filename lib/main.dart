@@ -15,6 +15,7 @@ import 'features/main/presentation/cubit/bottom_navigation/bottom_navigation_cub
 import 'features/product/presentation/cubit/product_category/product_category_cubit.dart';
 import 'features/product/presentation/cubit/product_locations/product_locations_cubit.dart';
 import 'features/product/presentation/cubit/submitted_new_products/submitted_new_products_cubit.dart';
+import 'features/setting/presentation/cubit/profile/profile_cubit.dart';
 import 'service_locator.dart' as di;
 import 'service_locator.dart';
 import 'shared/configs/theme_config.dart';
@@ -80,6 +81,9 @@ class MainApp extends StatelessWidget {
         ),
         BlocProvider(
           create: (context) => di.sl<SubmittedNewProductsCubit>(),
+        ),
+        BlocProvider(
+          create: (context) => di.sl<ProfileCubit>(),
         ),
       ],
       child: BlocBuilder<LocaleCubit, LocaleState>(

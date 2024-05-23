@@ -81,7 +81,15 @@
     "allYourFilledDataWillBeLose": "Semua data yang Anda isi akan hilang",
     "successSubmitNewProduct": "Berhasil mengirimkan produk baru",
     "weWillReviewYourProduct": "Produk yang kamu tambahkan akan segera kami review",
-    "failedSubmitProduct": "Gagal menambahkan produk",
+    "failed": "Gagal {item}",
+    "@failed": {
+        "placeholders": {
+            "item": {
+                "type": "String"
+            }
+        }
+    },
+    "submitProduct": "menambahkan produk",
     "frontPhoto": "Foto Depan",
     "backPhoto": "Foto Belakang",
     "addNewPhoto": "Tambah foto baru",
@@ -121,14 +129,15 @@
             }
         }
     },
-    "successDelete": "Berhasil menghapus {item}",
-    "@successDelete": {
+    "success": "Berhasil {item}",
+    "@success": {
         "placeholders": {
             "item": {
                 "type": "String"
             }
         }
     },
+    "delete": "mengahpus",
     "failedDelete": "Gagal menghapus {item}",
     "@failedDelete": {
         "placeholders": {
@@ -137,5 +146,12 @@
             }
         }
     },
-    "afterDeletingThis": "Setelah menghapus ini, semua data pengguna akan dihapus secara permanen"
+    "afterDeletingThis": "Setelah menghapus ini, semua data pengguna akan dihapus secara permanen",
+    "settings": "Pengaturan",
+    "notifications": "Notifikasi",
+    "displays": "Tampilan",
+    "logout": "Keluar",
+    "areYouSureWantLogout": "Apakah Anda yakin ingin keluar",
+    "youWillLogoutFromThisAccount": "Anda akan keluar dari akun ini",
+    "productLocations": "Lokasi produk"
 }
