@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
+import '../../../../shared/extensions/dynamic_parsing.dart';
 import '../../domain/entities/product_entity.dart';
 import 'category_model.dart';
 import 'location_model.dart';
@@ -46,7 +47,7 @@ class ProductModel extends ProductEntity {
       unit: json['unit'],
       created: json['created'],
       updated: json['updated'],
-      quantity: json['quantity'],
+      quantity: DynamicParsing(json['quantity']).dynamicToDouble,
       location: json['location'] == null
           ? null
           : LocationModel.fromJson(

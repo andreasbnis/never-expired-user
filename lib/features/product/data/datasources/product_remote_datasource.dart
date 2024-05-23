@@ -6,6 +6,7 @@ import 'package:firebase_storage/firebase_storage.dart';
 
 import '../../../../core/observers/logger.dart';
 import '../../../../core/utils/image_compress_info.dart';
+import '../../../../shared/extensions/product_sort_parsing.dart';
 import '../models/product_model.dart';
 
 abstract class ProductRemoteDataSource {
@@ -16,6 +17,7 @@ abstract class ProductRemoteDataSource {
     String? name,
     String? categoryId,
     String? locationId,
+    ProductSort? sort,
   });
   Future<List<ProductModel>> getGlobalProducts({
     required int limit,
@@ -58,10 +60,11 @@ class ProductRemoteDataSourceImpl implements ProductRemoteDataSource {
     String? name,
     String? categoryId,
     String? locationId,
+    ProductSort? sort,
   }) async {
     try {
       Logger.info(
-          'getMyProducts params: limit $limit, startFromId $startFromId, barcode $barcode, name $name, categoryId $categoryId, locationId $locationId');
+          'getMyProducts params: limit $limit, startFromId $startFromId, barcode $barcode, name $name, categoryId $categoryId, locationId $locationId, sort $sort');
 
       final user = firebaseAuth.currentUser;
       final userDocument = firebaseFirestore.collection('users').doc(user?.uid);
@@ -101,6 +104,34 @@ class ProductRemoteDataSourceImpl implements ProductRemoteDataSource {
       if (locationId != null) {
         query = query.where('location.id', isEqualTo: locationId);
       }
+
+      // sort
+      if (sort != null) {
+        switch (sort) {
+          case ProductSort.nameAsc:
+            query = query.orderBy('name');
+            break;
+          case ProductSort.nameDesc:
+            query = query.orderBy('name', descending: true);
+            break;
+          case ProductSort.quantityAsc:
+            query = query.orderBy('quantity');
+            break;
+          case ProductSort.quantityDesc:
+            query = query.orderBy('quantity', descending: true);
+            break;
+          case ProductSort.latestUpdated:
+            query = query.orderBy('updated_at', descending: true);
+            break;
+          case ProductSort.expiryDateAsc:
+            query = query.orderBy('expiry_date');
+            break;
+          case ProductSort.expiryDateDesc:
+            query = query.orderBy('expiry_date', descending: true);
+            break;
+        }
+      }
+
       Logger.info('getMyProducts query $query');
       // QUERY END
 

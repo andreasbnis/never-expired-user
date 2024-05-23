@@ -12,6 +12,7 @@ import 'core/routers/router_info.dart';
 import 'features/auth/presentation/cubit/yaml/yaml_cubit.dart';
 import 'features/locale/presentation/cubit/locale/locale_cubit.dart';
 import 'features/main/presentation/cubit/bottom_navigation/bottom_navigation_cubit.dart';
+import 'features/product/presentation/cubit/my_products/my_products_cubit.dart';
 import 'features/product/presentation/cubit/product_category/product_category_cubit.dart';
 import 'features/product/presentation/cubit/product_locations/product_locations_cubit.dart';
 import 'features/product/presentation/cubit/submitted_new_products/submitted_new_products_cubit.dart';
@@ -78,6 +79,9 @@ class MainApp extends StatelessWidget {
         ),
         BlocProvider(
           create: (context) => di.sl<ProductLocationsCubit>(),
+        ),
+        BlocProvider(
+          create: (context) => di.sl<MyProductsCubit>(),
         ),
         BlocProvider(
           create: (context) => di.sl<SubmittedNewProductsCubit>(),

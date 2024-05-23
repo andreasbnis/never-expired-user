@@ -1,4 +1,5 @@
 import '../../../../core/usecases/usecase.dart';
+import '../../../../shared/extensions/product_sort_parsing.dart';
 import '../../data/models/product_model.dart';
 import '../repositories/product_repository.dart';
 
@@ -19,6 +20,7 @@ class GetMyProductsUseCase
       name: params.name,
       categoryId: params.categoryId,
       locationId: params.locationId,
+      sort: params.sort,
     );
   }
 }
@@ -30,6 +32,7 @@ class GetMyProductsParams {
   final String? name;
   final String? categoryId;
   final String? locationId;
+  final ProductSort? sort;
 
   GetMyProductsParams({
     required this.limit,
@@ -38,5 +41,6 @@ class GetMyProductsParams {
     this.name,
     this.categoryId,
     this.locationId,
+    this.sort,
   });
 }

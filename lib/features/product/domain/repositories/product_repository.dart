@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import '../../../../shared/extensions/product_sort_parsing.dart';
 import '../../data/models/product_model.dart';
 
 abstract class ProductRepository {
@@ -10,6 +11,7 @@ abstract class ProductRepository {
     String? name,
     String? categoryId,
     String? locationId,
+    ProductSort? sort,
   });
   Future<List<ProductModel>> getGlobalProducts({
     required int limit,

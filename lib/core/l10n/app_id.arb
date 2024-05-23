@@ -153,5 +153,12 @@
     "logout": "Keluar",
     "areYouSureWantLogout": "Apakah Anda yakin ingin keluar",
     "youWillLogoutFromThisAccount": "Anda akan keluar dari akun ini",
-    "productLocations": "Lokasi produk"
+    "productLocations": "Lokasi produk",
+    "getProducts": "mendapatkan produk",
+    "welcomeBack": "Selamat datang kembali",
+    "searchProducts": "Cari produk",
+    "reset": "Atur ulang",
+    "apply": "Terapkan",
+    "filter": "Filter",
+    "sort": "Urutkan"
 }

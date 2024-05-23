@@ -8,7 +8,8 @@ import '../../extensions/string_parsing.dart';
 
 class AppBarWidget {
   static AppBar defaultAppBar({
-    required String title,
+    String? title,
+    Widget? titleWidget,
     required BuildContext context,
     Color? backgroundColor,
     Color? titleColor,
@@ -36,12 +37,13 @@ class AppBarWidget {
                 }
               },
             ),
-      title: Text(
-        title.toCapitalizes(),
-        style: TextStyleConfig.title4.copyWith(
-          color: titleColor,
-        ),
-      ),
+      title: titleWidget ??
+          Text(
+            title?.toCapitalizes() ?? '',
+            style: TextStyleConfig.title4.copyWith(
+              color: titleColor,
+            ),
+          ),
       actions: actions != null && actions.isNotEmpty
           ? [
               ...actions,

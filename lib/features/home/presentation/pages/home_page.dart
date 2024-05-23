@@ -1,10 +1,268 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart';
+
+import '../../../../service_locator.dart';
+import '../../../../shared/configs/size_config.dart';
+import '../../../../shared/configs/text_style_config.dart';
+import '../../../../shared/extensions/context_parsing.dart';
+import '../../../../shared/widgets/app_bars/app_bar_widget.dart';
+import '../../../../shared/widgets/loadings/shimmer_loading.dart';
+import '../../../product/data/models/product_model.dart';
+import '../../../product/presentation/cubit/my_products/my_products_cubit.dart';
+import '../../../setting/presentation/cubit/profile/profile_cubit.dart';
+import '../../widgets/my_product_filter_widget.dart';
+import '../../widgets/my_product_widget.dart';
+import '../cubit/my_products_filter/my_products_filter_cubit.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const Placeholder();
+    return BlocProvider(
+      create: (context) => sl<MyProductsFilterCubit>(),
+      child: const _Body(),
+    );
+  }
+}
+
+class _Body extends StatefulWidget {
+  const _Body();
+
+  @override
+  State<_Body> createState() => __BodyState();
+}
+
+class __BodyState extends State<_Body> {
+  final _refreshController = RefreshController(
+    initialRefresh: false,
+  );
+
+  @override
+  void initState() {
+    super.initState();
+
+    _init();
+  }
+
+  void _init() {
+    final myProductsState = BlocProvider.of<MyProductsCubit>(context).state;
+    if (myProductsState is! MyProductsLoaded) {
+      // if my products state is not loaded, get my products
+      _onGetMyProducts();
+    }
+  }
+
+  Future<void> _onGetMyProducts() async {
+    await BlocProvider.of<MyProductsCubit>(context).init();
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+
+    _refreshController.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocBuilder<ProfileCubit, ProfileState>(
+      builder: (context, state) {
+        String title = "Hi, ";
+        Widget? titleWidget;
+
+        if (state is ProfileLoading) {
+          titleWidget = Row(
+            children: [
+              Text(
+                title,
+                style: TextStyleConfig.title4,
+              ),
+              Expanded(
+                child: ShimmerLoading.circular(
+                  height: 20,
+                  width: context.width,
+                  shapeBorder: const RoundedRectangleBorder(
+                    borderRadius: BorderRadius.all(
+                      Radius.circular(10),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          );
+        } else if (state is ProfileLoaded) {
+          title += "${state.user.name}";
+        } else {
+          title += context.locale.welcomeBack;
+        }
+
+        return Scaffold(
+          appBar: AppBarWidget.defaultAppBar(
+            titleWidget: titleWidget,
+            title: title,
+            context: context,
+          ),
+          body: SmartRefresher(
+            controller: _refreshController,
+            enablePullUp: true,
+            enablePullDown: true,
+            onRefresh: _onRefresh,
+            header: const ClassicHeader(
+              height: 30,
+              refreshingText: 'Loading',
+              refreshingIcon: SizedBox(
+                width: 20,
+                height: 20,
+                child: CircularProgressIndicator(
+                  strokeWidth: 2,
+                  valueColor: AlwaysStoppedAnimation(Colors.grey),
+                ),
+              ),
+              completeIcon: Icon(
+                Icons.done,
+                color: Colors.grey,
+              ),
+              completeText: 'Refresh Completed',
+            ),
+            onLoading: _onLoadMoreMyProducts,
+            footer: ClassicFooter(
+              loadStyle: LoadStyle.ShowWhenLoading,
+              onClick: () {
+                _refreshController.requestLoading();
+              },
+              height: 30,
+              failedText: 'Load Failed!',
+              canLoadingText: 'release to load more',
+              // noDataText: AppLocalizations.of(context)!.allDataHaveBeenLoaded,
+              idleText: 'pull up load',
+              loadingText: 'Loading...',
+              loadingIcon: const SizedBox(
+                width: 20,
+                height: 20,
+                child: CircularProgressIndicator(
+                  strokeWidth: 2,
+                  valueColor: AlwaysStoppedAnimation(
+                    Colors.grey,
+                  ),
+                ),
+              ),
+            ),
+            child: SingleChildScrollView(
+              padding: EdgeInsets.symmetric(
+                horizontal: SizeConfig.horizontalPadding,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  MyProductFilterWidget(),
+                  const SizedBox(
+                    height: 10,
+                  ),
+                  const MyProductWidget(),
+                ],
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  Future<void> _onRefresh() async {
+    try {
+      await _onRefreshGetMyProducts();
+
+      _refreshController.refreshCompleted();
+    } catch (error) {
+      _refreshController.refreshFailed();
+    }
+  }
+
+  Future<void> _onRefreshGetMyProducts() async {
+    try {
+      final state = BlocProvider.of<MyProductsCubit>(context).state;
+
+      if (state is MyProductsLoaded) {
+        // if state is loaded, get my products and set loaded state
+        final result = await BlocProvider.of<MyProductsCubit>(context).loadMore(
+          categoryId: state.categoryId,
+          locationId: state.locationId,
+          sort: state.sort,
+          lastProductId: null,
+        );
+
+        // set state
+        BlocProvider.of<MyProductsCubit>(context).setState(
+          MyProductsLoaded(
+            products: result,
+            categoryId: state.categoryId,
+            limit: BlocProvider.of<MyProductsCubit>(context).limit,
+            locationId: state.locationId,
+            sort: state.sort,
+            lastProductId: result.isEmpty ? null : result.last.id,
+          ),
+        );
+      } else {
+        // init get my products
+        await _onGetMyProducts();
+      }
+    } catch (_) {
+      rethrow;
+    }
+  }
+
+  Future<void> _onLoadMoreMyProducts() async {
+    try {
+      final products = await _onLoadMoreGetMyProducts();
+
+      if (products == null) {
+        // if null, stop process
+        return;
+      }
+
+      if (products.isEmpty) {
+        _refreshController.loadNoData();
+      } else {
+        _refreshController.loadComplete();
+      }
+    } catch (_) {
+      _refreshController.loadFailed();
+    }
+  }
+
+  Future<List<ProductModel>?> _onLoadMoreGetMyProducts() async {
+    try {
+      final state = BlocProvider.of<MyProductsCubit>(context).state;
+
+      List<ProductModel>? products;
+      if (state is MyProductsLoaded) {
+        products = await BlocProvider.of<MyProductsCubit>(context).loadMore(
+          categoryId: state.categoryId,
+          locationId: state.locationId,
+          sort: state.sort,
+          lastProductId: state.lastProductId,
+        );
+
+        if (products.isNotEmpty) {
+          // set state
+          BlocProvider.of<MyProductsCubit>(context).setState(
+            MyProductsLoaded(
+              products: state.products + products,
+              limit: BlocProvider.of<MyProductsCubit>(context).limit,
+              lastProductId: products.isEmpty ? null : products.last.id,
+              categoryId: state.categoryId,
+              locationId: state.locationId,
+              sort: state.sort,
+            ),
+          );
+        }
+      }
+
+      return products;
+    } catch (_) {
+      rethrow;
+    }
   }
 }

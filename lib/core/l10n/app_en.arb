@@ -153,5 +153,12 @@
     "logout": "Logout",
     "areYouSureWantLogout": "Are you sure want logout",
     "youWillLogoutFromThisAccount": "You will logout from this account",
-    "productLocations": "Product locations"
+    "productLocations": "Product locations",
+    "getProducts": "get products",
+    "welcomeBack": "Welcome back",
+    "searchProducts": "Search products",
+    "reset": "Reset",
+    "apply": "Apply",
+    "filter": "Filter",
+    "sort": "Sort"
 }

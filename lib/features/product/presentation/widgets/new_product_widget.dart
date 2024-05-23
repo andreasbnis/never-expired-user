@@ -24,12 +24,13 @@ class NewProductWidget extends StatelessWidget {
       product.submitStatus,
     );
 
-    return GestureDetector(
+    return InkWell(
       onTap: () => _onProductDetails(context),
       child: Container(
         padding: const EdgeInsets.symmetric(
           vertical: 10,
         ),
+        color: Colors.white,
         child: Row(
           children: [
             NetworkImageWidget(

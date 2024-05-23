@@ -1,10 +1,10 @@
-import 'package:expiring_products_user/shared/widgets/app_bars/app_bar_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../shared/configs/size_config.dart';
 import '../../../../shared/extensions/context_parsing.dart';
 import '../../../../shared/extensions/string_parsing.dart';
+import '../../../../shared/widgets/app_bars/app_bar_widget.dart';
 import '../../../../shared/widgets/loadings/products_loading_widget.dart';
 import '../../../../shared/widgets/states/state_empty_widget.dart';
 import '../cubit/submitted_new_products/submitted_new_products_cubit.dart';
@@ -86,8 +86,11 @@ class _HistorySubmitNewProductPageState
             );
           }
 
-          return const SingleChildScrollView(
-            child: ProductsLoadingWidget(),
+          return SingleChildScrollView(
+            padding: EdgeInsets.symmetric(
+              horizontal: SizeConfig.horizontalPadding,
+            ),
+            child: const ProductsLoadingWidget(),
           );
         },
       ),

@@ -2,6 +2,7 @@ import 'dart:io';
 
 import '../../../../core/errors/exception.dart';
 import '../../../../core/networks/network_info.dart';
+import '../../../../shared/extensions/product_sort_parsing.dart';
 import '../../domain/repositories/product_repository.dart';
 import '../datasources/product_remote_datasource.dart';
 import '../models/product_model.dart';
@@ -67,6 +68,7 @@ class ProductRepositoryImpl implements ProductRepository {
     String? name,
     String? categoryId,
     String? locationId,
+    ProductSort? sort,
   }) async {
     if (await networkInfo.isConnected) {
       try {
@@ -76,6 +78,8 @@ class ProductRepositoryImpl implements ProductRepository {
           barcode: barcode,
           name: name,
           categoryId: categoryId,
+          locationId: locationId,
+          sort: sort,
         );
 
         return result;

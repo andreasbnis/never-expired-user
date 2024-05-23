@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../configs/size_config.dart';
 import '../../extensions/context_parsing.dart';
 import 'shimmer_loading.dart';
 
@@ -24,9 +23,6 @@ class ProductsLoadingWidget extends StatelessWidget {
           height: 20,
         );
       },
-      padding: EdgeInsets.symmetric(
-        horizontal: SizeConfig.horizontalPadding,
-      ),
       itemBuilder: (context, index) {
         return SizedBox(
           height: 80,

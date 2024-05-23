@@ -1,0 +1,23 @@
+part of 'my_products_filter_cubit.dart';
+
+class MyProductsFilterState extends Equatable {
+  final CategoryModel? selectedCategory;
+  final LocationModel? selectedLocation;
+  final String? searchText;
+  final ProductSort? productSort;
+
+  const MyProductsFilterState({
+    this.selectedCategory,
+    this.selectedLocation,
+    this.searchText,
+    this.productSort,
+  });
+
+  @override
+  List<Object?> get props => [
+        selectedCategory,
+        selectedLocation,
+        searchText,
+        productSort,
+      ];
+}

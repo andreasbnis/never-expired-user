@@ -8,6 +8,7 @@ import '../../../../shared/extensions/router_parsing.dart';
 import '../../../../shared/widgets/box_shadow/box_shadows.dart';
 import '../../../product/presentation/cubit/product_category/product_category_cubit.dart';
 import '../../../product/presentation/cubit/product_locations/product_locations_cubit.dart';
+import '../../../setting/presentation/cubit/profile/profile_cubit.dart';
 import '../cubit/bottom_navigation/bottom_navigation_cubit.dart';
 import '../widgets/bottom_navigation_item_widget.dart';
 
@@ -47,7 +48,12 @@ class _MainPageState extends State<MainPage> {
       );
     }
 
-    // get categories
+    final profileState = BlocProvider.of<ProfileCubit>(context).state;
+    if (profileState is! ProfileLoaded) {
+      // if profile state is not loaded, get profile
+      _onGetProfile();
+    }
+
     final productCategoriesState =
         BlocProvider.of<ProductCategoryCubit>(context).state;
     if (productCategoriesState is! ProductCategoryLoaded) {
@@ -55,7 +61,6 @@ class _MainPageState extends State<MainPage> {
       _onGetCategories();
     }
 
-    // get locations
     final productLocationsState =
         BlocProvider.of<ProductLocationsCubit>(context).state;
     if (productLocationsState is! ProductLocationsLoaded) {
@@ -72,6 +77,10 @@ class _MainPageState extends State<MainPage> {
   Future<void> _onGetLocations() async {
     // get product locations
     BlocProvider.of<ProductLocationsCubit>(context).getLocations();
+  }
+
+  Future<void> _onGetProfile() async {
+    await BlocProvider.of<ProfileCubit>(context).getProfile();
   }
 
   @override

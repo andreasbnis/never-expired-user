@@ -13,6 +13,7 @@ class ProductWidget extends StatelessWidget {
       padding: const EdgeInsets.symmetric(
         vertical: 10,
       ),
+      color: Colors.white,
       child: Row(
         children: [
           NetworkImageWidget(

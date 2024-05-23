@@ -32,6 +32,7 @@ import 'features/auth/domain/usecases/sign_out_use_case.dart';
 import 'features/auth/domain/usecases/sign_up_usecase.dart';
 import 'features/auth/presentation/cubit/onboarding/onboarding_cubit.dart';
 import 'features/auth/presentation/cubit/yaml/yaml_cubit.dart';
+import 'features/home/presentation/cubit/my_products_filter/my_products_filter_cubit.dart';
 import 'features/locale/data/datasources/locale_local_datasource.dart';
 import 'features/locale/data/repositories/locale_repository_impl.dart';
 import 'features/locale/domain/repositories/locale_repository.dart';
@@ -61,6 +62,7 @@ import 'features/product/presentation/cubit/add_product/add_product_cubit.dart';
 import 'features/product/presentation/cubit/add_product_location/add_product_location_cubit.dart';
 import 'features/product/presentation/cubit/checking_product/checking_product_cubit.dart';
 import 'features/product/presentation/cubit/edit_product_location/edit_product_location_cubit.dart';
+import 'features/product/presentation/cubit/my_products/my_products_cubit.dart';
 import 'features/product/presentation/cubit/product_category/product_category_cubit.dart';
 import 'features/product/presentation/cubit/product_locations/product_locations_cubit.dart';
 import 'features/product/presentation/cubit/submitted_new_products/submitted_new_products_cubit.dart';
@@ -437,6 +439,14 @@ Future<void> _product() async {
     return SubmittedNewProductsCubit(
       getSubmittedNewProductsUseCase: sl(),
     );
+  });
+  sl.registerFactory<MyProductsCubit>(() {
+    return MyProductsCubit(
+      getMyProductsUseCase: sl(),
+    );
+  });
+  sl.registerFactory<MyProductsFilterCubit>(() {
+    return MyProductsFilterCubit();
   });
 }
 
