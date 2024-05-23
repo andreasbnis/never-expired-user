@@ -145,7 +145,7 @@ class __BodyState extends State<_Body> {
                             shrinkWrap: true,
                             separatorBuilder: (context, index) {
                               return const Divider(
-                                height: 40,
+                                height: 5,
                                 thickness: 0.5,
                               );
                             },

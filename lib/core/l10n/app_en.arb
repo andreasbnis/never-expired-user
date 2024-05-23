@@ -161,5 +161,6 @@
     "apply": "Apply",
     "filter": "Filter",
     "sort": "Sort",
-    "yourProducts": "Your products"
+    "yourProducts": "Your products",
+    "status": "Status"
 }

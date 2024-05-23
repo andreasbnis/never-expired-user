@@ -55,7 +55,7 @@ class ProductModel extends ProductEntity {
           : CategoryModel.fromJson(
               json['category'],
             ),
-      weightPerUnit: json['weight_per_unit'],
+      weightPerUnit: DynamicParsing(json['weight_per_unit']).dynamicToDouble,
       unit: json['unit'],
       created: json['created'],
       updated: json['updated'],

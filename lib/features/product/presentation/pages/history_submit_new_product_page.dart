@@ -69,7 +69,8 @@ class _HistorySubmitNewProductPageState
               ),
               separatorBuilder: (context, index) {
                 return const Divider(
-                  height: 10,
+                  height: 5,
+                  thickness: 0.5,
                 );
               },
               itemBuilder: (context, index) {

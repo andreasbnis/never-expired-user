@@ -4,9 +4,11 @@ import '../../../../shared/configs/color_config.dart';
 import '../../../../shared/configs/size_config.dart';
 import '../../../../shared/configs/text_style_config.dart';
 import '../../../../shared/extensions/context_parsing.dart';
+import '../../../../shared/extensions/submit_product_status_parsing.dart';
 import '../../../../shared/widgets/app_bars/app_bar_widget.dart';
 import '../../../../shared/widgets/images/network_image_widget.dart';
 import '../../data/models/product_model.dart';
+import '../widgets/item_detail.dart';
 import '../widgets/product_detail_widget.dart';
 
 class NewProductDetailsPageParams {
@@ -65,9 +67,9 @@ class _NewProductDetailsPageState extends State<NewProductDetailsPage> {
 
   @override
   Widget build(BuildContext context) {
-    // final status = SubmitProductStatusParsing.parse(
-    //   widget.params?.product?.submitStatus,
-    // );
+    final status = SubmitProductStatusParsing.parse(
+      widget.params?.product?.submitStatus,
+    );
 
     return Scaffold(
       appBar: AppBarWidget.defaultAppBar(
@@ -142,6 +144,32 @@ class _NewProductDetailsPageState extends State<NewProductDetailsPage> {
               ),
               ProductDetailWidget(
                 product: widget.params?.product,
+              ),
+              Padding(
+                padding: EdgeInsets.symmetric(
+                  horizontal: SizeConfig.horizontalPadding,
+                ),
+                child: ProductItemDetailWidget(
+                  title: context.locale.status,
+                  valueWidget: Container(
+                    padding: const EdgeInsets.symmetric(
+                      vertical: 4,
+                      horizontal: 6,
+                    ),
+                    decoration: BoxDecoration(
+                      color: status.backgroundColor,
+                      borderRadius: BorderRadius.circular(4),
+                    ),
+                    child: Text(
+                      status.status,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyleConfig.title3.copyWith(
+                        color: status.textColor,
+                      ),
+                    ),
+                  ),
+                ),
               ),
             ],
             SizedBox(

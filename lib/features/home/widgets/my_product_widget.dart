@@ -53,7 +53,7 @@ class MyProductWidget extends StatelessWidget {
               shrinkWrap: true,
               separatorBuilder: (context, index) {
                 return const Divider(
-                  height: 40,
+                  height: 5,
                   thickness: 0.5,
                 );
               },

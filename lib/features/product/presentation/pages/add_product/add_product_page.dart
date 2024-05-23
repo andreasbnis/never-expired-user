@@ -334,6 +334,9 @@ class __BodyState extends State<_Body> {
       // submit product
       await BlocProvider.of<AddProductCubit>(context).submitProduct();
 
+      // hide loading
+      context.hideFullScreenLoading;
+
       // show success dialog
       await context.showDialog(
         child: ErrorDialogWidget(
@@ -353,10 +356,12 @@ class __BodyState extends State<_Body> {
           });
           break;
         case AddProductType.add:
-          // go to main page
-          context.goNamed(
-            RouteConfig.productDetails.name,
-          );
+          // go to main page with home tab
+          context.goNamed(RouteConfig.main.name, extra: {
+            'params': const MainPageParams(
+              bottomNavigation: BottomNavigationItem.home,
+            ),
+          });
           break;
       }
     } catch (error) {

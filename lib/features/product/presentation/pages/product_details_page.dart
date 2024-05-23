@@ -1,13 +1,18 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../shared/configs/color_config.dart';
+import '../../../../shared/configs/route_config.dart';
 import '../../../../shared/configs/size_config.dart';
 import '../../../../shared/configs/text_style_config.dart';
+import '../../../../shared/extensions/add_product_type_parsing.dart';
 import '../../../../shared/extensions/context_parsing.dart';
+import '../../../../shared/extensions/router_parsing.dart';
 import '../../../../shared/widgets/app_bars/app_bar_widget.dart';
 import '../../../../shared/widgets/images/network_image_widget.dart';
 import '../../data/models/product_model.dart';
 import '../widgets/product_detail_widget.dart';
+import 'add_product/add_product_page.dart';
 
 class ProductDetailsPageParams {
   final ProductModel? product;
@@ -69,6 +74,15 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
       appBar: AppBarWidget.defaultAppBar(
         context: context,
         title: context.locale.productDetails,
+        actions: [
+          if (widget.params?.product?.isGlobalProduct == true) ...[
+            // show add button
+            IconButton(
+              onPressed: _onAdd,
+              icon: const Icon(Icons.add),
+            ),
+          ]
+        ],
       ),
       body: SingleChildScrollView(
         child: Column(
@@ -135,5 +149,14 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
         ),
       ),
     );
+  }
+
+  void _onAdd() {
+    context.goNamed(RouteConfig.addProduct.name, extra: {
+      'params': AddProductPageParams(
+        product: widget.params?.product,
+        addProductType: AddProductType.add,
+      ),
+    });
   }
 }

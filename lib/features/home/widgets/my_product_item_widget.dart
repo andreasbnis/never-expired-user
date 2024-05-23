@@ -10,7 +10,7 @@ import '../../../shared/extensions/context_parsing.dart';
 import '../../../shared/extensions/product_quantity_parsing.dart';
 import '../../../shared/extensions/timestamp_parsing.dart';
 import '../../product/data/models/product_model.dart';
-import '../../product/presentation/pages/new_product_detail_page.dart';
+import '../../product/presentation/pages/product_details_page.dart';
 import 'product_quantity_button_widget.dart';
 
 class MyProductItemWidget extends StatelessWidget {
@@ -23,12 +23,13 @@ class MyProductItemWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
+    return InkWell(
       onTap: () => _onProductDetails(context),
       child: Container(
         padding: const EdgeInsets.symmetric(
           vertical: 10,
         ),
+        color: Colors.white,
         child: Row(
           children: [
             NetworkImageWidget(
@@ -147,9 +148,9 @@ class MyProductItemWidget extends StatelessWidget {
   void _onProductDetails(BuildContext context) {
     // go to new product details
     context.goNamed(
-      RouteConfig.newProductDetails.name,
+      RouteConfig.productDetails.name,
       extra: {
-        'params': NewProductDetailsPageParams(
+        'params': ProductDetailsPageParams(
           product: product,
         ),
       },

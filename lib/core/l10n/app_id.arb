@@ -161,5 +161,6 @@
     "apply": "Terapkan",
     "filter": "Filter",
     "sort": "Urutkan",
-    "yourProducts": "Produk kamu"
+    "yourProducts": "Produk kamu",
+    "status": "Status"
 }

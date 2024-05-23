@@ -6,16 +6,19 @@ import 'package:flutter/material.dart';
 import '../../../../shared/configs/color_config.dart';
 import '../../../../shared/configs/text_style_config.dart';
 import '../../../../shared/extensions/context_parsing.dart';
+import '../../../../shared/widgets/images/network_image_widget.dart';
 
 class SelectImageWidget extends StatelessWidget {
   final String title;
   final File? selectedImage;
+  final String? selectedImageNetworkUrl;
   final Function()? onTap;
 
   const SelectImageWidget({
     super.key,
     required this.title,
     required this.selectedImage,
+    this.selectedImageNetworkUrl,
     this.onTap,
   });
 
@@ -42,6 +45,14 @@ class SelectImageWidget extends StatelessWidget {
                 width: context.width * 0.355,
                 fit: BoxFit.contain,
               ),
+            ),
+          ] else if (selectedImageNetworkUrl != null &&
+              selectedImageNetworkUrl!.isNotEmpty) ...[
+            NetworkImageWidget(
+              imageUrl: selectedImageNetworkUrl,
+              size: Size(context.width * 0.355, context.width * 0.355),
+              fit: BoxFit.cover,
+              borderRadius: BorderRadius.circular(5),
             ),
           ] else ...[
             DottedBorder(

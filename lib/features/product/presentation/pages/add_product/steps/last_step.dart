@@ -46,10 +46,12 @@ class _LastStepWidgetState extends State<LastStepWidget> {
                     SelectImageWidget(
                       title: ProductPhotoDirection.front.title(context),
                       selectedImage: state.frontImage,
+                      selectedImageNetworkUrl: state.networkFrontImageUrl,
                     ),
                     SelectImageWidget(
                       title: ProductPhotoDirection.back.title(context),
                       selectedImage: state.backImage,
+                      selectedImageNetworkUrl: state.networkBackImageUrl,
                     ),
                   ],
                 ),

@@ -185,26 +185,56 @@ class AddProductCubit extends Cubit<AddProductState> {
 
   Future<void> submitProduct() async {
     try {
-      final product = ProductModel(
-        barcode: state.barcode,
-        name: state.productName,
-        description:
-            state.productDescription.isEmpty ? null : state.productDescription,
-        weightPerUnit: double.tryParse(state.weightPerUnit),
-        unit: state.weightUnit.isEmpty ? null : state.weightUnit,
-        quantity: double.tryParse(state.quantity),
-        expiryDate: Timestamp.fromDate(state.expiryDate!),
-        category: state.category,
-        location: state.location,
-        created: Timestamp.now(),
-        updated: Timestamp.now(),
-      );
+      switch (state.type) {
+        case AddProductType.add:
+          final product = ProductModel(
+            barcode: state.barcode,
+            name: state.productName,
+            description: state.productDescription.isEmpty
+                ? null
+                : state.productDescription,
+            frontImageUrl: state.networkFrontImageUrl,
+            backImageUrl: state.networkBackImageUrl,
+            weightPerUnit: double.tryParse(state.weightPerUnit),
+            unit: state.weightUnit.isEmpty ? null : state.weightUnit,
+            quantity: double.tryParse(state.quantity),
+            expiryDate: Timestamp.fromDate(state.expiryDate!),
+            category: state.category,
+            location: state.location,
+            created: Timestamp.now(),
+            updated: Timestamp.now(),
+          );
 
-      await submitNewProductUseCase(SubmitNewProductParams(
-        product: product,
-        frontImage: state.frontImage,
-        backImage: state.backImage,
-      ));
+          await addProductUseCase(AddProductParams(
+            product: product,
+          ));
+
+          break;
+        case AddProductType.submitNew:
+          final product = ProductModel(
+            barcode: state.barcode,
+            name: state.productName,
+            description: state.productDescription.isEmpty
+                ? null
+                : state.productDescription,
+            weightPerUnit: double.tryParse(state.weightPerUnit),
+            unit: state.weightUnit.isEmpty ? null : state.weightUnit,
+            quantity: double.tryParse(state.quantity),
+            expiryDate: Timestamp.fromDate(state.expiryDate!),
+            category: state.category,
+            location: state.location,
+            created: Timestamp.now(),
+            updated: Timestamp.now(),
+          );
+
+          await submitNewProductUseCase(SubmitNewProductParams(
+            product: product,
+            frontImage: state.frontImage,
+            backImage: state.backImage,
+          ));
+
+          break;
+      }
     } catch (_) {
       rethrow;
     }
