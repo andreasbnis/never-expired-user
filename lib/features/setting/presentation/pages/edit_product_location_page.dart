@@ -58,7 +58,7 @@ class _Body extends StatefulWidget {
 class __BodyState extends State<_Body> {
   final _formKey = GlobalKey<FormState>();
 
-  final _nameTextController = TextEditingController();
+  final _locationNameTextController = TextEditingController();
 
   String? _defaultLocation;
 
@@ -72,9 +72,16 @@ class __BodyState extends State<_Body> {
   void _init() {
     if (widget.params?.location?.location != null) {
       final location = widget.params!.location!.location!;
-      _nameTextController.text = location;
+      _locationNameTextController.text = location;
       _defaultLocation = location;
     }
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+
+    _locationNameTextController.dispose();
   }
 
   @override
@@ -102,10 +109,10 @@ class __BodyState extends State<_Body> {
                         child: Column(
                           children: [
                             TextFormFieldWidget(
-                              controller: _nameTextController,
+                              controller: _locationNameTextController,
                               hintText: context.locale.inputLocation,
                               validator: (val) {
-                                return _nameTextController.cannotEmpty(
+                                return _locationNameTextController.cannotEmpty(
                                   context: context,
                                 );
                               },
@@ -139,8 +146,9 @@ class __BodyState extends State<_Body> {
                       Expanded(
                         child: NormalTextButtonWidget(
                           text: context.locale.save,
-                          isDisabled: _nameTextController.text.toLowerCase() ==
-                              _defaultLocation?.toLowerCase(),
+                          isDisabled:
+                              _locationNameTextController.text.toLowerCase() ==
+                                  _defaultLocation?.toLowerCase(),
                           isLoading: state is EditProductLocationLoading,
                           onTap: _onSave,
                         ),
@@ -176,12 +184,12 @@ class __BodyState extends State<_Body> {
       // submit
       await BlocProvider.of<EditProductLocationCubit>(context).editLocation(
         id: widget.params?.location?.id,
-        name: _nameTextController.text,
+        name: _locationNameTextController.text,
       );
 
       // set default location
       setState(() {
-        _defaultLocation = _nameTextController.text;
+        _defaultLocation = _locationNameTextController.text;
       });
 
       // show success toast

@@ -16,6 +16,10 @@ class ProductLocationsCubit extends Cubit<ProductLocationsState> {
 
   Future<void> getLocations() async {
     try {
+      if (state is ProductLocationsLoading) {
+        return;
+      }
+
       emit(ProductLocationsLoading());
 
       final locations = await getLocationsUseCase.call(NoParams());
