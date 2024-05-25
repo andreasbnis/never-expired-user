@@ -162,5 +162,6 @@
     "filter": "Filter",
     "sort": "Sort",
     "yourProducts": "Your products",
-    "status": "Status"
+    "status": "Status",
+    "addProductLocation": "Add product location"
 }

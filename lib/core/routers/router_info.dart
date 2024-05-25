@@ -39,6 +39,12 @@ class RouterInfo {
           RouteConfig.notificationSettings.router(),
           RouteConfig.displaySettings.router(),
           RouteConfig.privacyPolicySetting.router(),
+          RouteConfig.productLocationSetting.router(
+            routes: [
+              RouteConfig.editProductLocation.router(),
+              RouteConfig.addProductLocation.router(),
+            ],
+          ),
         ],
       ),
     ],

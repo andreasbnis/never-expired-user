@@ -12,8 +12,11 @@ import '../../features/product/presentation/pages/new_product_detail_page.dart';
 import '../../features/product/presentation/pages/product_details_page.dart';
 import '../../features/product/presentation/pages/scan_product_page.dart';
 import '../../features/product/presentation/pages/search_product_page.dart';
+import '../../features/setting/presentation/pages/add_product_location_page.dart';
 import '../../features/setting/presentation/pages/display_settings_page.dart';
+import '../../features/setting/presentation/pages/edit_product_location_page.dart';
 import '../../features/setting/presentation/pages/notification_settings_page.dart';
+import '../../features/setting/presentation/pages/product_location_settings_page.dart';
 import '../../features/webview/presentation/pages/webview_page.dart';
 import '../configs/route_config.dart';
 
@@ -54,6 +57,12 @@ extension RouterParsing on RouteConfig {
         return 'DISPLAY_SETTINGS';
       case RouteConfig.privacyPolicySetting:
         return 'PRIVACY_POLICY_SETTING';
+      case RouteConfig.productLocationSetting:
+        return 'PRODUCT_LOCATION_SETTING';
+      case RouteConfig.editProductLocation:
+        return 'EDIT_PRODUCT_LOCATION';
+      case RouteConfig.addProductLocation:
+        return 'ADD_PRODUCT_LOCATION';
     }
   }
 
@@ -93,6 +102,12 @@ extension RouterParsing on RouteConfig {
         return 'display-settings';
       case RouteConfig.privacyPolicySetting:
         return 'privacy-policy-setting';
+      case RouteConfig.productLocationSetting:
+        return 'product-location-setting';
+      case RouteConfig.editProductLocation:
+        return 'edit-product-location';
+      case RouteConfig.addProductLocation:
+        return 'add-product-location';
     }
   }
 
@@ -185,6 +200,18 @@ extension RouterParsing on RouteConfig {
         }
 
         return WebviewPage(params: params);
+      case RouteConfig.productLocationSetting:
+        return const ProductLocationSettingsPage();
+      case RouteConfig.editProductLocation:
+        EditProductLocationPageParams? params;
+        if (arguments?['params'] is EditProductLocationPageParams?) {
+          params = arguments?['params'] as EditProductLocationPageParams?;
+        }
+        return EditProductLocationPage(
+          params: params,
+        );
+      case RouteConfig.addProductLocation:
+        return const AddProductLocationPage();
     }
   }
 

@@ -189,7 +189,9 @@ class _SettingsPageState extends State<SettingsPage> {
     }
   }
 
-  void _onProductLocations() {}
+  void _onProductLocations() {
+    context.goNamed(RouteConfig.productLocationSetting.name);
+  }
 
   void _onNotifications() {}
 

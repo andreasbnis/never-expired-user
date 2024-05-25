@@ -162,5 +162,6 @@
     "filter": "Filter",
     "sort": "Urutkan",
     "yourProducts": "Produk kamu",
-    "status": "Status"
+    "status": "Status",
+    "addProductLocation": "Tambah lokasi produk"
 }

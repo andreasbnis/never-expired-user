@@ -16,4 +16,7 @@ enum RouteConfig {
   notificationSettings,
   displaySettings,
   privacyPolicySetting,
+  productLocationSetting,
+  editProductLocation,
+  addProductLocation,
 }
