@@ -16,6 +16,7 @@ import '../../../../shared/widgets/states/state_empty_widget.dart';
 import '../../../../shared/widgets/states/state_error_widget.dart';
 import '../../../product/data/models/location_model.dart';
 import '../../../product/presentation/cubit/product_locations/product_locations_cubit.dart';
+import 'edit_product_location_page.dart';
 
 class ProductLocationSettingsPage extends StatefulWidget {
   const ProductLocationSettingsPage({super.key});
@@ -139,7 +140,9 @@ class _ProductLocationSettingsPageState
     context.goNamed(
       RouteConfig.editProductLocation.name,
       extra: {
-        'params': location,
+        'params': EditProductLocationPageParams(
+          location: location,
+        ),
       },
     );
   }

@@ -163,5 +163,8 @@
     "sort": "Urutkan",
     "yourProducts": "Produk kamu",
     "status": "Status",
-    "addProductLocation": "Tambah lokasi produk"
+    "addProductLocation": "Tambah lokasi produk",
+    "editProductLocation": "Ganti lokasi produk",
+    "save": "Simpan",
+    "inputLocation": "Masukkan lokasi"
 }

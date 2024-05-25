@@ -17,6 +17,11 @@ class EditProductLocationCubit extends Cubit<EditProductLocationState> {
     required String name,
   }) async {
     try {
+      // validate current state
+      if (state is EditProductLocationLoading) {
+        return;
+      }
+
       emit(EditProductLocationLoading());
 
       await editLocationUseCase.call(EditLocationParams(

@@ -204,8 +204,8 @@ extension RouterParsing on RouteConfig {
         return const ProductLocationSettingsPage();
       case RouteConfig.editProductLocation:
         EditProductLocationPageParams? params;
-        if (arguments?['params'] is EditProductLocationPageParams?) {
-          params = arguments?['params'] as EditProductLocationPageParams?;
+        if (arguments?['params'] is EditProductLocationPageParams) {
+          params = arguments?['params'] as EditProductLocationPageParams;
         }
         return EditProductLocationPage(
           params: params,

@@ -129,7 +129,7 @@
             }
         }
     },
-    "success": "Success delete {item}",
+    "success": "Success {item}",
     "@success": {
         "placeholders": {
             "item": {
@@ -163,5 +163,8 @@
     "sort": "Sort",
     "yourProducts": "Your products",
     "status": "Status",
-    "addProductLocation": "Add product location"
+    "addProductLocation": "Add product location",
+    "editProductLocation": "Edit product location",
+    "save": "Save",
+    "inputLocation": "Input location"
 }

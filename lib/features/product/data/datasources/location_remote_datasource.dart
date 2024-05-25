@@ -95,7 +95,7 @@ class LocationRemoteDataSourceImpl implements LocationRemoteDataSource {
       final location = locationsCollection.doc(id);
 
       await location.update({
-        'name': name,
+        'location': name,
         'updated': Timestamp.now(),
       });
       Logger.success('editLocation');
