@@ -195,7 +195,9 @@ class _SettingsPageState extends State<SettingsPage> {
 
   void _onNotifications() {}
 
-  void _onDisplays() {}
+  void _onDisplays() {
+    context.goNamed(RouteConfig.displaySettings.name);
+  }
 
   void _onPrivacyPolicy() {}
 }

@@ -44,7 +44,7 @@ class FullScreenLoadingWidget extends StatelessWidget {
                     height: 12,
                   ),
                   Text(
-                    message ?? "Loading...",
+                    message ?? "${context.locale.loading}...",
                     style: TextStyleConfig.title3,
                     maxLines: 2,
                     textAlign: TextAlign.center,

@@ -166,5 +166,12 @@
     "addProductLocation": "Tambah lokasi produk",
     "editProductLocation": "Ganti lokasi produk",
     "save": "Simpan",
-    "inputLocation": "Masukkan lokasi"
+    "inputLocation": "Masukkan lokasi",
+    "displaySettings": "Pengaturan Tampilan",
+    "language": "Bahasa",
+    "localLanguage": "Bahasa lokal",
+    "showLocalLanguageBasedOn": "Tampilkan bahasa berdasarkan bahasa lokal Anda",
+    "selectLanguage": "Pilih Bahasa",
+    "changeLanguage": "Ganti bahasa",
+    "loading": "Memuat"
 }

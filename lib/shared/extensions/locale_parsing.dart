@@ -14,4 +14,13 @@ extension SupportLocaleExtension on SupportLocale {
         return const Locale('id');
     }
   }
+
+  String get language {
+    switch (this) {
+      case SupportLocale.en:
+        return 'English';
+      case SupportLocale.id:
+        return 'Indonesia';
+    }
+  }
 }
