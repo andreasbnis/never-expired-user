@@ -10,6 +10,7 @@ import 'core/observers/bloc_observer_info.dart';
 import 'core/observers/firebase_crashlytics_core.dart';
 import 'core/routers/router_info.dart';
 import 'features/auth/presentation/cubit/yaml/yaml_cubit.dart';
+import 'features/home/presentation/cubit/my_products_filter/my_products_filter_cubit.dart';
 import 'features/locale/presentation/cubit/locale/locale_cubit.dart';
 import 'features/main/presentation/cubit/bottom_navigation/bottom_navigation_cubit.dart';
 import 'features/product/presentation/cubit/my_products/my_products_cubit.dart';
@@ -79,6 +80,9 @@ class MainApp extends StatelessWidget {
         ),
         BlocProvider(
           create: (context) => di.sl<ProductLocationsCubit>(),
+        ),
+        BlocProvider(
+          create: (context) => sl<MyProductsFilterCubit>(),
         ),
         BlocProvider(
           create: (context) => di.sl<MyProductsCubit>(),

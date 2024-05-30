@@ -9,4 +9,44 @@ part 'my_products_filter_state.dart';
 
 class MyProductsFilterCubit extends Cubit<MyProductsFilterState> {
   MyProductsFilterCubit() : super(const MyProductsFilterState());
+
+  void setCategory(CategoryModel? category) {
+    emit(MyProductsFilterState(
+      selectedCategory: category,
+      selectedLocation: state.selectedLocation,
+      searchText: state.searchText,
+      productSort: state.productSort,
+    ));
+  }
+
+  void setLocation(LocationModel? location) {
+    emit(MyProductsFilterState(
+      selectedCategory: state.selectedCategory,
+      selectedLocation: location,
+      searchText: state.searchText,
+      productSort: state.productSort,
+    ));
+  }
+
+  void setSearchText(String? searchText) {
+    emit(MyProductsFilterState(
+      selectedCategory: state.selectedCategory,
+      selectedLocation: state.selectedLocation,
+      searchText: searchText,
+      productSort: state.productSort,
+    ));
+  }
+
+  void setProductSort(ProductSort? productSort) {
+    emit(MyProductsFilterState(
+      selectedCategory: state.selectedCategory,
+      selectedLocation: state.selectedLocation,
+      searchText: state.searchText,
+      productSort: productSort,
+    ));
+  }
+
+  void reset() {
+    emit(const MyProductsFilterState());
+  }
 }

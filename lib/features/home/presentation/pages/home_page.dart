@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
-import '../../../../service_locator.dart';
 import '../../../../shared/configs/size_config.dart';
 import '../../../../shared/configs/text_style_config.dart';
 import '../../../../shared/extensions/context_parsing.dart';
+import '../../../../shared/extensions/product_sort_parsing.dart';
 import '../../../../shared/widgets/app_bars/app_bar_widget.dart';
 import '../../../../shared/widgets/loadings/shimmer_loading.dart';
 import '../../../product/data/models/product_model.dart';
@@ -15,26 +15,16 @@ import '../../widgets/my_product_filter_widget.dart';
 import '../../widgets/my_product_widget.dart';
 import '../cubit/my_products_filter/my_products_filter_cubit.dart';
 
-class HomePage extends StatelessWidget {
-  const HomePage({super.key});
+class HomePage extends StatefulWidget {
+  const HomePage({
+    super.key,
+  });
 
   @override
-  Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => sl<MyProductsFilterCubit>(),
-      child: const _Body(),
-    );
-  }
+  State<HomePage> createState() => _HomePageState();
 }
 
-class _Body extends StatefulWidget {
-  const _Body();
-
-  @override
-  State<_Body> createState() => __BodyState();
-}
-
-class __BodyState extends State<_Body> {
+class _HomePageState extends State<HomePage> {
   final _refreshController = RefreshController(
     initialRefresh: false,
   );
@@ -54,8 +44,16 @@ class __BodyState extends State<_Body> {
     }
   }
 
-  Future<void> _onGetMyProducts() async {
-    await BlocProvider.of<MyProductsCubit>(context).init();
+  Future<void> _onGetMyProducts({
+    String? categoryId,
+    String? locationId,
+    ProductSort? sort,
+  }) async {
+    await BlocProvider.of<MyProductsCubit>(context).init(
+      categoryId: categoryId,
+      locationId: locationId,
+      sort: sort,
+    );
   }
 
   @override
@@ -67,106 +65,116 @@ class __BodyState extends State<_Body> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<ProfileCubit, ProfileState>(
-      builder: (context, state) {
-        String title = "Hi, ";
-        Widget? titleWidget;
+    return BlocListener<MyProductsFilterCubit, MyProductsFilterState>(
+      listener: (context, state) {
+        // if filter changed, get my products
+        _onGetMyProducts(
+          categoryId: state.selectedCategory?.id,
+          locationId: state.selectedLocation?.id,
+          sort: state.productSort,
+        );
+      },
+      child: BlocBuilder<ProfileCubit, ProfileState>(
+        builder: (context, state) {
+          String title = "Hi, ";
+          Widget? titleWidget;
 
-        if (state is ProfileLoading) {
-          titleWidget = Row(
-            children: [
-              Text(
-                title,
-                style: TextStyleConfig.title4,
-              ),
-              Expanded(
-                child: ShimmerLoading.circular(
+          if (state is ProfileLoading) {
+            titleWidget = Row(
+              children: [
+                Text(
+                  title,
+                  style: TextStyleConfig.title4,
+                ),
+                Expanded(
+                  child: ShimmerLoading.circular(
+                    height: 20,
+                    width: context.width,
+                    shapeBorder: const RoundedRectangleBorder(
+                      borderRadius: BorderRadius.all(
+                        Radius.circular(10),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            );
+          } else if (state is ProfileLoaded) {
+            title += "${state.user.name}";
+          } else {
+            title += context.locale.welcomeBack;
+          }
+
+          return Scaffold(
+            appBar: AppBarWidget.defaultAppBar(
+              titleWidget: titleWidget,
+              title: title,
+              context: context,
+            ),
+            body: SmartRefresher(
+              controller: _refreshController,
+              enablePullUp: true,
+              enablePullDown: true,
+              onRefresh: _onRefresh,
+              header: const ClassicHeader(
+                height: 30,
+                refreshingText: 'Loading',
+                refreshingIcon: SizedBox(
+                  width: 20,
                   height: 20,
-                  width: context.width,
-                  shapeBorder: const RoundedRectangleBorder(
-                    borderRadius: BorderRadius.all(
-                      Radius.circular(10),
+                  child: CircularProgressIndicator(
+                    strokeWidth: 2,
+                    valueColor: AlwaysStoppedAnimation(Colors.grey),
+                  ),
+                ),
+                completeIcon: Icon(
+                  Icons.done,
+                  color: Colors.grey,
+                ),
+                completeText: 'Refresh Completed',
+              ),
+              onLoading: _onLoadMoreMyProducts,
+              footer: ClassicFooter(
+                loadStyle: LoadStyle.ShowWhenLoading,
+                onClick: () {
+                  _refreshController.requestLoading();
+                },
+                height: 30,
+                failedText: 'Load Failed!',
+                canLoadingText: 'release to load more',
+                // noDataText: AppLocalizations.of(context)!.allDataHaveBeenLoaded,
+                idleText: 'pull up load',
+                loadingText: 'Loading...',
+                loadingIcon: const SizedBox(
+                  width: 20,
+                  height: 20,
+                  child: CircularProgressIndicator(
+                    strokeWidth: 2,
+                    valueColor: AlwaysStoppedAnimation(
+                      Colors.grey,
                     ),
                   ),
                 ),
               ),
-            ],
+              child: SingleChildScrollView(
+                padding: EdgeInsets.symmetric(
+                  horizontal: SizeConfig.horizontalPadding,
+                ),
+                child: const Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    MyProductFilterWidget(),
+                    SizedBox(
+                      height: 10,
+                    ),
+                    MyProductWidget(),
+                  ],
+                ),
+              ),
+            ),
           );
-        } else if (state is ProfileLoaded) {
-          title += "${state.user.name}";
-        } else {
-          title += context.locale.welcomeBack;
-        }
-
-        return Scaffold(
-          appBar: AppBarWidget.defaultAppBar(
-            titleWidget: titleWidget,
-            title: title,
-            context: context,
-          ),
-          body: SmartRefresher(
-            controller: _refreshController,
-            enablePullUp: true,
-            enablePullDown: true,
-            onRefresh: _onRefresh,
-            header: const ClassicHeader(
-              height: 30,
-              refreshingText: 'Loading',
-              refreshingIcon: SizedBox(
-                width: 20,
-                height: 20,
-                child: CircularProgressIndicator(
-                  strokeWidth: 2,
-                  valueColor: AlwaysStoppedAnimation(Colors.grey),
-                ),
-              ),
-              completeIcon: Icon(
-                Icons.done,
-                color: Colors.grey,
-              ),
-              completeText: 'Refresh Completed',
-            ),
-            onLoading: _onLoadMoreMyProducts,
-            footer: ClassicFooter(
-              loadStyle: LoadStyle.ShowWhenLoading,
-              onClick: () {
-                _refreshController.requestLoading();
-              },
-              height: 30,
-              failedText: 'Load Failed!',
-              canLoadingText: 'release to load more',
-              // noDataText: AppLocalizations.of(context)!.allDataHaveBeenLoaded,
-              idleText: 'pull up load',
-              loadingText: 'Loading...',
-              loadingIcon: const SizedBox(
-                width: 20,
-                height: 20,
-                child: CircularProgressIndicator(
-                  strokeWidth: 2,
-                  valueColor: AlwaysStoppedAnimation(
-                    Colors.grey,
-                  ),
-                ),
-              ),
-            ),
-            child: SingleChildScrollView(
-              padding: EdgeInsets.symmetric(
-                horizontal: SizeConfig.horizontalPadding,
-              ),
-              child: const Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  MyProductFilterWidget(),
-                  SizedBox(
-                    height: 10,
-                  ),
-                  MyProductWidget(),
-                ],
-              ),
-            ),
-          ),
-        );
-      },
+        },
+      ),
     );
   }
 

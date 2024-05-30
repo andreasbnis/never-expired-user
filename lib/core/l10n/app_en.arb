@@ -173,5 +173,6 @@
     "showLocalLanguageBasedOn": "Show language based on your local language",
     "selectLanguage": "Select language",
     "changeLanguage": "change language",
-    "loading": "Loading"
+    "loading": "Loading",
+    "all": "All"
 }

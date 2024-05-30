@@ -173,5 +173,6 @@
     "showLocalLanguageBasedOn": "Tampilkan bahasa berdasarkan bahasa lokal Anda",
     "selectLanguage": "Pilih Bahasa",
     "changeLanguage": "Ganti bahasa",
-    "loading": "Memuat"
+    "loading": "Memuat",
+    "all": "Semua"
 }
