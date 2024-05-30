@@ -10,6 +10,7 @@ import '../../../shared/extensions/router_parsing.dart';
 import '../../../shared/extensions/string_parsing.dart';
 import '../presentation/cubit/my_products_filter/my_products_filter_cubit.dart';
 import 'filter_widget.dart';
+import 'sorting_widget.dart';
 
 class MyProductFilterWidget extends StatefulWidget {
   const MyProductFilterWidget({super.key});
@@ -132,8 +133,8 @@ class _MyProductFilterWidgetState extends State<MyProductFilterWidget> {
         child: BlocBuilder<MyProductsFilterCubit, MyProductsFilterState>(
           builder: (context, state) {
             return FilterWidget(
-              activeSelectedCategory: state.selectedCategory,
-              activeSelectedLocation: state.selectedLocation,
+              activeCategory: state.selectedCategory,
+              activeLocation: state.selectedLocation,
             );
           },
         ),
@@ -145,5 +146,19 @@ class _MyProductFilterWidgetState extends State<MyProductFilterWidget> {
     context.goNamed(RouteConfig.searchProduct.name);
   }
 
-  void _onSort() {}
+  void _onSort() async {
+    // show bottom sheet
+    await context.showDialog(
+      child: SizedBox(
+        height: context.height * 0.7,
+        child: BlocBuilder<MyProductsFilterCubit, MyProductsFilterState>(
+          builder: (context, state) {
+            return SortingWidget(
+              activeSort: state.productSort,
+            );
+          },
+        ),
+      ),
+    );
+  }
 }

@@ -121,7 +121,7 @@ class ProductRemoteDataSourceImpl implements ProductRemoteDataSource {
             query = query.orderBy('quantity', descending: true);
             break;
           case ProductSort.latestUpdated:
-            query = query.orderBy('updated_at', descending: true);
+            query = query.orderBy('updated', descending: true);
             break;
           case ProductSort.expiryDateAsc:
             query = query.orderBy('expiry_date');

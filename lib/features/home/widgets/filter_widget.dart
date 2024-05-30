@@ -15,13 +15,13 @@ import '../presentation/cubit/my_products_filter/my_products_filter_cubit.dart';
 import 'filter_item_widget.dart';
 
 class FilterWidget extends StatefulWidget {
-  final CategoryModel? activeSelectedCategory;
-  final LocationModel? activeSelectedLocation;
+  final CategoryModel? activeCategory;
+  final LocationModel? activeLocation;
 
   const FilterWidget({
     super.key,
-    this.activeSelectedCategory,
-    this.activeSelectedLocation,
+    this.activeCategory,
+    this.activeLocation,
   });
 
   @override
@@ -40,8 +40,8 @@ class _FilterWidgetState extends State<FilterWidget> {
   }
 
   void _init() {
-    _selectedCategory = widget.activeSelectedCategory;
-    _selectedLocation = widget.activeSelectedLocation;
+    _selectedCategory = widget.activeCategory;
+    _selectedLocation = widget.activeLocation;
   }
 
   @override

@@ -174,5 +174,8 @@
     "selectLanguage": "Select language",
     "changeLanguage": "change language",
     "loading": "Loading",
-    "all": "All"
+    "all": "All",
+    "latestUpdated": "Latest updated",
+    "soonest": "Soonest",
+    "oldest": "Oldest"
 }

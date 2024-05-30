@@ -174,5 +174,8 @@
     "selectLanguage": "Pilih Bahasa",
     "changeLanguage": "Ganti bahasa",
     "loading": "Memuat",
-    "all": "Semua"
+    "all": "Semua",
+    "latestUpdated": "Terbaru diperbarui",
+    "soonest": "Paling cepat",
+    "oldest": "Terlama"
 }
