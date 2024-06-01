@@ -28,6 +28,24 @@ final class MyProductsLoaded extends MyProductsState {
     this.sort,
   });
 
+  MyProductsLoaded copyWith({
+    List<ProductModel>? products,
+    int? limit,
+    String? lastProductId,
+    String? categoryId,
+    String? locationId,
+    ProductSort? sort,
+  }) {
+    return MyProductsLoaded(
+      products: products ?? this.products,
+      limit: limit ?? this.limit,
+      lastProductId: lastProductId ?? this.lastProductId,
+      categoryId: categoryId ?? this.categoryId,
+      locationId: locationId ?? this.locationId,
+      sort: sort ?? this.sort,
+    );
+  }
+
   @override
   List<Object?> get props => [
         products,

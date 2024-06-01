@@ -11,9 +11,10 @@ import '../../../shared/extensions/product_quantity_parsing.dart';
 import '../../../shared/extensions/timestamp_parsing.dart';
 import '../../product/data/models/product_model.dart';
 import '../../product/presentation/pages/product_details_page.dart';
+import 'edit_product_quantity_widget.dart';
 import 'product_quantity_button_widget.dart';
 
-class MyProductItemWidget extends StatelessWidget {
+class MyProductItemWidget extends StatefulWidget {
   final ProductModel product;
 
   const MyProductItemWidget({
@@ -21,6 +22,11 @@ class MyProductItemWidget extends StatelessWidget {
     required this.product,
   });
 
+  @override
+  State<MyProductItemWidget> createState() => _MyProductItemWidgetState();
+}
+
+class _MyProductItemWidgetState extends State<MyProductItemWidget> {
   @override
   Widget build(BuildContext context) {
     return InkWell(
@@ -36,7 +42,8 @@ class MyProductItemWidget extends StatelessWidget {
               size: const Size(70, 90),
               fit: BoxFit.cover,
               borderRadius: BorderRadius.circular(8),
-              imageUrl: product.frontImageUrl ?? product.backImageUrl,
+              imageUrl:
+                  widget.product.frontImageUrl ?? widget.product.backImageUrl,
             ),
             const SizedBox(
               width: 10,
@@ -48,7 +55,7 @@ class MyProductItemWidget extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      product.name ?? "",
+                      widget.product.name ?? "",
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyleConfig.title3.copyWith(
@@ -66,12 +73,12 @@ class MyProductItemWidget extends StatelessWidget {
                             TextSpan(
                               children: [
                                 TextSpan(
-                                  text: product.barcode ?? "",
+                                  text: widget.product.barcode ?? "",
                                 ),
-                                if (product.weightPerUnit != null) ...[
+                                if (widget.product.weightPerUnit != null) ...[
                                   TextSpan(
                                     text:
-                                        "${product.weightPerUnit ?? ""} ${product.unit ?? ""}",
+                                        "${widget.product.weightPerUnit ?? ""} ${widget.product.unit ?? ""}",
                                   )
                                 ],
                               ],
@@ -99,7 +106,9 @@ class MyProductItemWidget extends StatelessWidget {
                                   width: 10,
                                 ),
                                 Text(
-                                  "${product.quantity ?? 0.0}".split('.').first,
+                                  "${widget.product.quantity ?? 0.0}"
+                                      .split('.')
+                                      .first,
                                   style: TextStyleConfig.title3,
                                 ),
                                 const SizedBox(
@@ -122,7 +131,7 @@ class MyProductItemWidget extends StatelessWidget {
                             text: "${context.locale.expirationDate}: ",
                           ),
                           TextSpan(
-                            text: "${product.expiryDate?.toDateApi}",
+                            text: "${widget.product.expiryDate?.toDateApi}",
                             style: const TextStyle(
                               fontWeight: FontWeight.bold,
                             ),
@@ -151,13 +160,21 @@ class MyProductItemWidget extends StatelessWidget {
       RouteConfig.productDetails.name,
       extra: {
         'params': ProductDetailsPageParams(
-          product: product,
+          product: widget.product,
         ),
       },
     );
   }
 
-  void _onChangeQuantity() {
-    // TODO: implement this
+  void _onChangeQuantity() async {
+    // show bottom sheet
+    await context.showDialog(
+      child: SizedBox(
+        height: context.height * 0.4,
+        child: EditProductQuantityWidget(
+          product: widget.product,
+        ),
+      ),
+    );
   }
 }

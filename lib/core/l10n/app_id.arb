@@ -177,5 +177,8 @@
     "all": "Semua",
     "latestUpdated": "Terbaru diperbarui",
     "soonest": "Paling cepat",
-    "oldest": "Terlama"
+    "oldest": "Terlama",
+    "editQuantity": "Edit quantity",
+    "confirmChangeQuantity": "Confirm Edit Quantity",
+    "deleteProductBecauseQuantityLessThanOne": "The quantity you enter is less than 1, then the product will be permanently deleted"
 }

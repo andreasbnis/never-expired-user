@@ -64,4 +64,8 @@ extension StringParsing on String {
 
     return result;
   }
+
+  int? get toInt {
+    return int.tryParse(this);
+  }
 }

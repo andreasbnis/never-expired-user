@@ -65,7 +65,7 @@ extension TextEditingControllerParsing on TextEditingController {
     return null;
   }
 
-  String? onlyNumber({
+  String? validateOnlyNumber({
     required BuildContext context,
     bool? isRequired,
   }) {

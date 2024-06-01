@@ -177,5 +177,8 @@
     "all": "All",
     "latestUpdated": "Latest updated",
     "soonest": "Soonest",
-    "oldest": "Oldest"
+    "oldest": "Oldest",
+    "editQuantity": "Ganti Kuantitas",
+    "confirmChangeQuantity": "Konfirmasi ganti kuantitas",
+    "deleteProductBecauseQuantityLessThanOne": "Kuantitas yang anda inputkan kurang dari 1, maka produk akan dihapus permanen"
 }

@@ -17,12 +17,66 @@ class ProductRepositoryImpl implements ProductRepository {
   });
 
   @override
-  Future<void> addProduct({
+  Future<List<ProductModel>> getMyProducts({
+    required int limit,
+    String? startFromId,
+    String? barcode,
+    String? name,
+    String? categoryId,
+    String? locationId,
+    ProductSort? sort,
+  }) async {
+    if (await networkInfo.isConnected) {
+      try {
+        final result = await productRemoteDataSource.getMyProducts(
+          limit: limit,
+          startFromId: startFromId,
+          barcode: barcode,
+          name: name,
+          categoryId: categoryId,
+          locationId: locationId,
+          sort: sort,
+        );
+
+        return result;
+      } catch (error) {
+        throw ServerException(
+          code: error,
+        );
+      }
+    } else {
+      throw const NetworkException();
+    }
+  }
+
+  @override
+  Future<void> updateMyProductQuantity({
+    required ProductModel product,
+    required int newQuantity,
+  }) async {
+    if (await networkInfo.isConnected) {
+      try {
+        await productRemoteDataSource.updateMyProductQuantity(
+          product: product,
+          newQuantity: newQuantity,
+        );
+      } catch (error) {
+        throw ServerException(
+          code: error,
+        );
+      }
+    } else {
+      throw const NetworkException();
+    }
+  }
+
+  @override
+  Future<void> deleteMyProduct({
     required ProductModel product,
   }) async {
     if (await networkInfo.isConnected) {
       try {
-        await productRemoteDataSource.addProduct(
+        await productRemoteDataSource.deleteMyProduct(
           product: product,
         );
       } catch (error) {
@@ -61,28 +115,14 @@ class ProductRepositoryImpl implements ProductRepository {
   }
 
   @override
-  Future<List<ProductModel>> getMyProducts({
-    required int limit,
-    String? startFromId,
-    String? barcode,
-    String? name,
-    String? categoryId,
-    String? locationId,
-    ProductSort? sort,
+  Future<void> addProduct({
+    required ProductModel product,
   }) async {
     if (await networkInfo.isConnected) {
       try {
-        final result = await productRemoteDataSource.getMyProducts(
-          limit: limit,
-          startFromId: startFromId,
-          barcode: barcode,
-          name: name,
-          categoryId: categoryId,
-          locationId: locationId,
-          sort: sort,
+        await productRemoteDataSource.addProduct(
+          product: product,
         );
-
-        return result;
       } catch (error) {
         throw ServerException(
           code: error,

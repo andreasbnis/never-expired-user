@@ -19,6 +19,13 @@ abstract class ProductRemoteDataSource {
     String? locationId,
     ProductSort? sort,
   });
+  Future<void> updateMyProductQuantity({
+    required ProductModel product,
+    required int newQuantity,
+  });
+  Future<void> deleteMyProduct({
+    required ProductModel product,
+  });
   Future<List<ProductModel>> getGlobalProducts({
     required int limit,
     String? startFromId,
@@ -147,6 +154,57 @@ class ProductRemoteDataSourceImpl implements ProductRemoteDataSource {
       }).toList();
     } catch (error) {
       Logger.error('getMyProducts error $error');
+
+      rethrow;
+    }
+  }
+
+  @override
+  Future<void> updateMyProductQuantity({
+    required ProductModel product,
+    required int newQuantity,
+  }) async {
+    try {
+      Logger.info(
+          'updateMyProductQuantity params: product $product, newQuantity $newQuantity');
+
+      final user = firebaseAuth.currentUser;
+      final userDocument = firebaseFirestore.collection('users').doc(user?.uid);
+      final userProductsCollection = userDocument.collection('products');
+      final productDocument = userProductsCollection.doc(product.id);
+
+      // update product
+      await productDocument.update({
+        'quantity': newQuantity.toDouble(),
+        'updated': FieldValue.serverTimestamp(),
+      });
+
+      Logger.success('updateMyProductQuantity');
+    } catch (error) {
+      Logger.error('updateMyProductQuantity error $error');
+
+      rethrow;
+    }
+  }
+
+  @override
+  Future<void> deleteMyProduct({
+    required ProductModel product,
+  }) async {
+    try {
+      Logger.info('deleteMyProduct params: product $product');
+
+      final user = firebaseAuth.currentUser;
+      final userDocument = firebaseFirestore.collection('users').doc(user?.uid);
+      final userProductsCollection = userDocument.collection('products');
+      final productDocument = userProductsCollection.doc(product.id);
+
+      // delete product
+      await productDocument.delete();
+
+      Logger.success('deleteMyProduct');
+    } catch (error) {
+      Logger.error('deleteMyProduct error $error');
 
       rethrow;
     }

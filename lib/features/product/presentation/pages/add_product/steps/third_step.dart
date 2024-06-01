@@ -87,7 +87,7 @@ class _ThirdStepWidgetState extends State<ThirdStepWidget> {
                     hintText: context.locale.inputQuantity,
                     keyboardType: TextInputType.number,
                     validator: (val) {
-                      return quantityController.onlyNumber(
+                      return quantityController.validateOnlyNumber(
                         context: context,
                         isRequired: true,
                       );

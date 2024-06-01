@@ -30,6 +30,9 @@ class ThemeConfig {
         color: ColorConfig.divider,
         thickness: 1,
       ),
+      bottomSheetTheme: const BottomSheetThemeData(
+        surfaceTintColor: Colors.white,
+      ),
     );
   }
 }

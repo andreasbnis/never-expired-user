@@ -13,6 +13,13 @@ abstract class ProductRepository {
     String? locationId,
     ProductSort? sort,
   });
+  Future<void> updateMyProductQuantity({
+    required ProductModel product,
+    required int newQuantity,
+  });
+  Future<void> deleteMyProduct({
+    required ProductModel product,
+  });
   Future<List<ProductModel>> getGlobalProducts({
     required int limit,
     String? startFromId,

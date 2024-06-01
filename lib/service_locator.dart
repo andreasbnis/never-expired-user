@@ -51,6 +51,7 @@ import 'features/product/domain/repositories/location_repository.dart';
 import 'features/product/domain/repositories/product_repository.dart';
 import 'features/product/domain/usecases/add_location_usecase.dart';
 import 'features/product/domain/usecases/add_product_usecase.dart';
+import 'features/product/domain/usecases/delete_my_product_usecase.dart';
 import 'features/product/domain/usecases/edit_location_usecase.dart';
 import 'features/product/domain/usecases/get_categories_usecase.dart';
 import 'features/product/domain/usecases/get_global_products_usecase.dart';
@@ -58,6 +59,7 @@ import 'features/product/domain/usecases/get_locations_usecase.dart';
 import 'features/product/domain/usecases/get_my_products_usecase.dart';
 import 'features/product/domain/usecases/get_submitted_new_product_usecase.dart';
 import 'features/product/domain/usecases/submit_new_product_usecase.dart';
+import 'features/product/domain/usecases/update_my_product_quantity_usecase.dart';
 import 'features/product/presentation/cubit/add_product/add_product_cubit.dart';
 import 'features/product/presentation/cubit/add_product_location/add_product_location_cubit.dart';
 import 'features/product/presentation/cubit/checking_product/checking_product_cubit.dart';
@@ -361,6 +363,16 @@ Future<void> _product() async {
       productRepository: sl(),
     );
   });
+  sl.registerLazySingleton<UpdateMyProductQuantityUseCase>(() {
+    return UpdateMyProductQuantityUseCase(
+      productRepository: sl(),
+    );
+  });
+  sl.registerLazySingleton<DeleteMyProductUseCase>(() {
+    return DeleteMyProductUseCase(
+      productRepository: sl(),
+    );
+  });
   sl.registerLazySingleton<GetGlobalProductsUseCase>(() {
     return GetGlobalProductsUseCase(
       productRepository: sl(),
@@ -443,6 +455,8 @@ Future<void> _product() async {
   sl.registerFactory<MyProductsCubit>(() {
     return MyProductsCubit(
       getMyProductsUseCase: sl(),
+      updateMyProductQuantityUseCase: sl(),
+      deleteMyProductUseCase: sl(),
     );
   });
   sl.registerFactory<MyProductsFilterCubit>(() {

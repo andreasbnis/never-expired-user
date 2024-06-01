@@ -147,7 +147,7 @@ class AppBarWidget {
             alignment: Alignment.center,
             children: [
               Text(
-                title,
+                title.toCapitalizes(),
                 style: TextStyleConfig.title4.copyWith(
                   color: titleColor,
                 ),

@@ -139,12 +139,14 @@ class _NewProductDetailsPageState extends State<NewProductDetailsPage> {
                   ],
                 ),
               ),
-              const SizedBox(
-                height: 16,
-              ),
-              ProductDetailWidget(
-                product: widget.params?.product,
-              ),
+              if (widget.params?.product != null) ...[
+                const SizedBox(
+                  height: 16,
+                ),
+                ProductDetailWidget(
+                  product: widget.params!.product!,
+                ),
+              ],
               Padding(
                 padding: EdgeInsets.symmetric(
                   horizontal: SizeConfig.horizontalPadding,

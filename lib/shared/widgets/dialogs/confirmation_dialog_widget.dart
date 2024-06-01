@@ -36,7 +36,15 @@ class ConfirmationDialogWidget extends StatelessWidget {
           SmallTextButtonWidget(
             text: context.locale.confirm,
             width: context.width,
-            onTap: onConfirm,
+            onTap: () {
+              if (onConfirm != null) {
+                onConfirm!();
+
+                return;
+              }
+
+              Navigator.of(context).pop();
+            },
           ),
           const SizedBox(
             height: 10,
@@ -47,7 +55,15 @@ class ConfirmationDialogWidget extends StatelessWidget {
             backgroundColor: Colors.transparent,
             textColor: Colors.black,
             borderColor: Colors.black,
-            onTap: onClose,
+            onTap: () {
+              if (onClose != null) {
+                onClose!();
+
+                return;
+              }
+
+              Navigator.of(context).pop();
+            },
           ),
         ],
       ),

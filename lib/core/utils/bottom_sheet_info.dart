@@ -48,21 +48,27 @@ class BottomSheetInfoImpl implements BottomSheetInfo {
     bool? enableDrag,
     double? maxHeight,
   }) async {
-    return await showMaterialModalBottomSheet(
+    return await showModalBottomSheet(
       context: context,
       backgroundColor: backgroundColor ?? Colors.white,
       isDismissible: isDismissible ?? true,
       enableDrag: enableDrag ?? true,
       useRootNavigator: true,
       barrierColor: Colors.black.withOpacity(0.5),
-      duration: const Duration(milliseconds: 250),
+      // duration: const Duration(milliseconds: 250),
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(
           top: Radius.circular(10),
         ),
       ),
+      isScrollControlled: true,
       builder: (context) {
-        return child;
+        return Padding(
+          padding: EdgeInsets.only(
+            bottom: MediaQuery.of(context).viewInsets.bottom,
+          ),
+          child: child,
+        );
       },
     );
   }
