@@ -136,9 +136,10 @@ class _ProductDetailWidgetState extends State<ProductDetailWidget> {
   }
 
   void _onChangeQuantity() async {
-    // TODO: Implement this, use different widget because different flow
     // show bottom sheet
     final newQuantity = await context.showDialog<int?>(
+      isDismissible: false,
+      enableDrag: false,
       child: SizedBox(
         height: context.height * 0.4,
         child: EditProductQuantityWidget(

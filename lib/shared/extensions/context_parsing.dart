@@ -31,9 +31,13 @@ extension ContextParsing on BuildContext {
 
   Future<T?> showDialog<T>({
     required Widget child,
+    bool? isDismissible,
+    bool? enableDrag,
   }) async {
     return await sl<BottomSheetInfo>().showMaterialModal(
       context: this,
+      isDismissible: isDismissible,
+      enableDrag: enableDrag,
       child: child,
     );
   }

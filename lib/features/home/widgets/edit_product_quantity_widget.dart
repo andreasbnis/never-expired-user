@@ -48,8 +48,6 @@ class _EditProductQuantityWidgetState extends State<EditProductQuantityWidget> {
   }
 
   void _init() {
-    // _quantityTextController.text =
-    //     "${widget.product.quantity ?? 0.0}".split('.').first;
     _quantityTextController.text = "${widget.product.quantity?.toInt() ?? 0}";
 
     _activeQuantity = _quantityTextController.text;
@@ -71,6 +69,9 @@ class _EditProductQuantityWidgetState extends State<EditProductQuantityWidget> {
           context: context,
           iconColor: Colors.black,
           titleColor: Colors.black,
+          onClose: () {
+            Navigator.pop(context, _activeQuantity.toInt);
+          },
         ),
         SizedBox(
           height: SizeConfig.topPadding,
@@ -230,7 +231,7 @@ class _EditProductQuantityWidgetState extends State<EditProductQuantityWidget> {
 
       if (newQuantity < 1) {
         // close edit product quantity
-        Navigator.of(context).pop();
+        Navigator.of(context).pop(newQuantity);
       } else {
         // update active quantity
         setState(() {
