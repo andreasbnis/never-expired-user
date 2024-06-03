@@ -90,6 +90,7 @@ class _ThirdStepWidgetState extends State<ThirdStepWidget> {
                       return quantityController.validateOnlyNumber(
                         context: context,
                         isRequired: true,
+                        isCannotStartWithZero: true,
                       );
                     },
                     onChanged: (val) {
@@ -155,7 +156,7 @@ class _ThirdStepWidgetState extends State<ThirdStepWidget> {
                           }
                         },
                         validator: (val) {
-                          if (state.category == null) {
+                          if (state.location == null) {
                             return context.locale.cannotBeEmpty;
                           }
 
@@ -176,8 +177,13 @@ class _ThirdStepWidgetState extends State<ThirdStepWidget> {
   Future<void> _onSelectExpiryDate(AddProductState state) async {
     final result = await sl<DatePickerInfo>().selectDate(
       context: context,
-      initialDate: state.expiryDate ?? DateTime.now(),
-      firstDate: DateTime.now(),
+      initialDate: state.expiryDate ??
+          DateTime.now().add(
+            const Duration(days: 1),
+          ),
+      firstDate: DateTime.now().add(
+        const Duration(days: 1),
+      ),
       lastDate: DateTime.now().add(
         const Duration(days: 10000),
       ),

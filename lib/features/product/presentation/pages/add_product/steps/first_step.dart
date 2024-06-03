@@ -7,6 +7,7 @@ import '../../../../../../core/utils/toast_info.dart';
 import '../../../../../../service_locator.dart';
 import '../../../../../../shared/configs/color_config.dart';
 import '../../../../../../shared/configs/toast_type_parsing.dart';
+import '../../../../../../shared/extensions/add_product_type_parsing.dart';
 import '../../../../../../shared/extensions/context_parsing.dart';
 import '../../../../../../shared/extensions/object_parsing.dart';
 import '../../../../../../shared/extensions/product_photo_direction_parsing.dart';
@@ -45,6 +46,10 @@ class _FirstStepWidgetState extends State<FirstStepWidget> {
                   selectedImage: state.frontImage,
                   selectedImageNetworkUrl: state.networkFrontImageUrl,
                   onTap: () {
+                    if (state.type != AddProductType.submitNew) {
+                      return;
+                    }
+
                     _onSelectImage(
                       direction: ProductPhotoDirection.front,
                     );
@@ -55,6 +60,10 @@ class _FirstStepWidgetState extends State<FirstStepWidget> {
                   selectedImage: state.backImage,
                   selectedImageNetworkUrl: state.networkBackImageUrl,
                   onTap: () {
+                    if (state.type != AddProductType.submitNew) {
+                      return;
+                    }
+
                     _onSelectImage(
                       direction: ProductPhotoDirection.back,
                     );

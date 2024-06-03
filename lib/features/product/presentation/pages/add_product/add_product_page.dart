@@ -212,10 +212,9 @@ class __BodyState extends State<_Body> {
                           child: NormalTextButtonWidget(
                             text: state.currentStep.confirmButtonText(context),
                             width: context.width,
-                            isDisabled: isDisableNextButton(state),
                             onTap: () {
                               _onNext(
-                                currentStep: state.currentStep,
+                                state: state,
                               );
                             },
                           ),
@@ -235,26 +234,46 @@ class __BodyState extends State<_Body> {
     );
   }
 
-  bool isDisableNextButton(AddProductState state) {
+  Future<void> _onNext({
+    required AddProductState state,
+  }) async {
     final currentStep = state.currentStep;
+    final addType = state.type;
 
+    // validate
     switch (currentStep) {
       case AddProductStep.first:
-        return state.frontImage == null || state.backImage == null;
-      case AddProductStep.second:
-        return state.category == null ||
-            state.secondStepFormKey.currentState?.validate() != true;
-      case AddProductStep.third:
-        return state.location == null ||
-            state.thirdStepFormKey.currentState?.validate() != true;
-      case AddProductStep.last:
-        return false;
-    }
-  }
+        switch (addType) {
+          case AddProductType.submitNew:
+            if (state.frontImage == null || state.backImage == null) {
+              return;
+            }
+            break;
+          case AddProductType.add:
+            if (state.networkFrontImageUrl == null ||
+                state.networkBackImageUrl == null) {
+              return;
+            }
+            break;
+        }
 
-  Future<void> _onNext({
-    required AddProductStep currentStep,
-  }) async {
+        break;
+      case AddProductStep.second:
+        if (state.secondStepFormKey.currentState?.validate() != true) {
+          return;
+        }
+        break;
+      case AddProductStep.third:
+        if (state.location == null ||
+            state.thirdStepFormKey.currentState?.validate() != true) {
+          return;
+        }
+
+        break;
+      case AddProductStep.last:
+        break;
+    }
+
     if (_pageController.page != AddProductStep.values.length - 1) {
       _pageController.nextPage(
         duration: const Duration(milliseconds: 300),
@@ -285,7 +304,9 @@ class __BodyState extends State<_Body> {
       }
 
       // submit data
-      _onSubmitNewProduct();
+      _onSubmitNewProduct(
+        state: state,
+      );
     }
   }
 
@@ -326,7 +347,9 @@ class __BodyState extends State<_Body> {
     }
   }
 
-  Future<void> _onSubmitNewProduct() async {
+  Future<void> _onSubmitNewProduct({
+    required AddProductState state,
+  }) async {
     try {
       // show loading
       context.showFullScreenLoading();
@@ -337,11 +360,24 @@ class __BodyState extends State<_Body> {
       // hide loading
       context.hideFullScreenLoading;
 
+      String title = '';
+      String description = '';
+      switch (state.type) {
+        case AddProductType.add:
+          title = context.locale.success(context.locale.addProduct);
+          description = context.locale.refreshTheProducts;
+          break;
+        case AddProductType.submitNew:
+          title = context.locale.success(context.locale.submitProduct);
+          description = context.locale.weWillReviewYourProduct;
+          break;
+      }
+
       // show success dialog
       await context.showDialog(
         child: ErrorDialogWidget(
-          title: context.locale.successSubmitNewProduct,
-          description: context.locale.weWillReviewYourProduct,
+          title: title,
+          description: description,
         ),
       );
 
@@ -365,9 +401,20 @@ class __BodyState extends State<_Body> {
           break;
       }
     } catch (error) {
+      String title = '';
+      switch (state.type) {
+        case AddProductType.add:
+          title = context.locale.failed(context.locale.addProduct);
+
+          break;
+        case AddProductType.submitNew:
+          title = context.locale.failed(context.locale.submitProduct);
+
+          break;
+      }
       context.showDialog(
         child: ErrorDialogWidget(
-          title: context.locale.failed(context.locale.submitProduct),
+          title: title,
           description: error.message,
         ),
       );

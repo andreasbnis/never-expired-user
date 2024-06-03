@@ -61,7 +61,9 @@ class DropdownWidget<T> extends StatelessWidget {
                         color: ColorConfig.textGrey1,
                       ),
                     ),
-              style: textStyle,
+              style: TextStyleConfig.description4.copyWith(
+                color: Colors.black,
+              ),
               items: items,
               onChanged: onChanged,
               validator: validate,
@@ -137,20 +139,6 @@ class DropdownWidget<T> extends StatelessWidget {
     }
 
     return null;
-  }
-
-  TextStyle get textStyle {
-    TextStyle defaultTextStyle = TextStyleConfig.description4.copyWith(
-      color: Colors.black,
-    );
-
-    if (isDisabled == true || isLoading == true) {
-      defaultTextStyle = defaultTextStyle.copyWith(
-        color: ColorConfig.textGrey1,
-      );
-    }
-
-    return defaultTextStyle;
   }
 
   OutlineInputBorder _buildOutlineInputBorder({

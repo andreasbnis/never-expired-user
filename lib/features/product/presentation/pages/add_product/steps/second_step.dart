@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../../../shared/configs/color_config.dart';
+import '../../../../../../shared/extensions/add_product_type_parsing.dart';
 import '../../../../../../shared/extensions/context_parsing.dart';
 import '../../../../../../shared/extensions/validator_parsing.dart';
 import '../../../../../../shared/widgets/dropdowns/string_dropdown_widget.dart';
@@ -109,6 +110,7 @@ class _SecondStepWidgetState extends State<SecondStepWidget> {
                         title: context.locale.category,
                         hintText: context.locale.selectCategory,
                         isLoading: categoryState is ProductCategoryLoading,
+                        isDisabled: state.type != AddProductType.submitNew,
                         options: categories.map((category) {
                           return category.category ?? "";
                         }).toList(),
@@ -146,6 +148,7 @@ class _SecondStepWidgetState extends State<SecondStepWidget> {
                     controller: productNameController,
                     title: context.locale.title,
                     hintText: context.locale.inputTitle,
+                    readOnly: state.type != AddProductType.submitNew,
                     validator: (val) {
                       return productNameController.cannotEmpty(
                         context: context,
@@ -166,6 +169,7 @@ class _SecondStepWidgetState extends State<SecondStepWidget> {
                         "${context.locale.description} (${context.locale.optional.toLowerCase()})",
                     hintText: context.locale.inputDescription,
                     maxLines: 3,
+                    readOnly: state.type != AddProductType.submitNew,
                   ),
                   const SizedBox(
                     height: 10,
@@ -180,6 +184,7 @@ class _SecondStepWidgetState extends State<SecondStepWidget> {
                               "${context.locale.weightPerItem} (${context.locale.optional.toLowerCase()})",
                           hintText: context.locale.inputWeight,
                           keyboardType: TextInputType.number,
+                          readOnly: state.type != AddProductType.submitNew,
                         ),
                       ),
                       const SizedBox(
@@ -191,6 +196,7 @@ class _SecondStepWidgetState extends State<SecondStepWidget> {
                           title:
                               "${context.locale.weightUnit} (${context.locale.optional.toLowerCase()})",
                           hintText: context.locale.inputWeightUnit,
+                          readOnly: state.type != AddProductType.submitNew,
                         ),
                       ),
                     ],

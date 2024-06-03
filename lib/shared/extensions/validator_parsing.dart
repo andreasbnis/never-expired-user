@@ -68,6 +68,7 @@ extension TextEditingControllerParsing on TextEditingController {
   String? validateOnlyNumber({
     required BuildContext context,
     bool? isRequired,
+    bool? isCannotStartWithZero,
   }) {
     if (text.isEmpty && isRequired == true) {
       return context.locale.cannotBeEmpty;
@@ -75,6 +76,12 @@ extension TextEditingControllerParsing on TextEditingController {
 
     if (!text.isOnlyNumber) {
       return context.locale.onlyNumber;
+    }
+
+    if (isCannotStartWithZero == true) {
+      if (text.startsWith('0')) {
+        return context.locale.cannotStartWithZero;
+      }
     }
 
     return null;

@@ -178,7 +178,9 @@
     "latestUpdated": "Terbaru diperbarui",
     "soonest": "Paling cepat",
     "oldest": "Terlama",
-    "editQuantity": "Edit quantity",
-    "confirmChangeQuantity": "Confirm Edit Quantity",
-    "deleteProductBecauseQuantityLessThanOne": "The quantity you enter is less than 1, then the product will be permanently deleted"
+     "editQuantity": "Ganti Kuantitas",
+    "confirmChangeQuantity": "Konfirmasi ganti kuantitas",
+    "deleteProductBecauseQuantityLessThanOne": "Kuantitas yang anda inputkan kurang dari 1, maka produk akan dihapus permanen",
+    "cannotStartWithZero": "Tidak bisa dimulai dengan 0",
+    "refreshTheProducts": "Refresh produk untuk melihat produk terbaru"
 }
