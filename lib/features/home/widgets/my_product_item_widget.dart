@@ -65,29 +65,51 @@ class _MyProductItemWidgetState extends State<MyProductItemWidget> {
                     const SizedBox(
                       height: 3,
                     ),
+                    Text.rich(
+                      TextSpan(
+                        children: [
+                          TextSpan(
+                            text: widget.product.barcode ?? "",
+                            style: const TextStyle(
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          if (widget.product.weightPerUnit != null) ...[
+                            TextSpan(
+                              text:
+                                  " - ${widget.product.weightPerUnit ?? ""} ${widget.product.unit ?? ""}",
+                            )
+                          ],
+                        ],
+                        style: TextStyleConfig.description4.copyWith(
+                          color: ColorConfig.black3,
+                        ),
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    const Spacer(),
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Expanded(
-                          child: Text.rich(
-                            TextSpan(
-                              children: [
-                                TextSpan(
-                                  text: widget.product.barcode ?? "",
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                "${context.locale.expirationDate}:",
+                                style: TextStyleConfig.description4.copyWith(
+                                  color: ColorConfig.black2,
                                 ),
-                                if (widget.product.weightPerUnit != null) ...[
-                                  TextSpan(
-                                    text:
-                                        "${widget.product.weightPerUnit ?? ""} ${widget.product.unit ?? ""}",
-                                  )
-                                ],
-                              ],
-                              style: TextStyleConfig.description4.copyWith(
-                                color: ColorConfig.black3,
                               ),
-                            ),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
+                              Text(
+                                "${widget.product.expiryDate?.toDateApi}",
+                                style: TextStyleConfig.description4.copyWith(
+                                  color: ColorConfig.black2,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ],
                           ),
                         ),
                         const SizedBox(
@@ -122,27 +144,6 @@ class _MyProductItemWidgetState extends State<MyProductItemWidget> {
                           ),
                         ),
                       ],
-                    ),
-                    const Spacer(),
-                    Text.rich(
-                      TextSpan(
-                        children: [
-                          TextSpan(
-                            text: "${context.locale.expirationDate}: ",
-                          ),
-                          TextSpan(
-                            text: "${widget.product.expiryDate?.toDateApi}",
-                            style: const TextStyle(
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                        ],
-                        style: TextStyleConfig.description4.copyWith(
-                          color: ColorConfig.black2,
-                        ),
-                      ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
                     ),
                   ],
                 ),
