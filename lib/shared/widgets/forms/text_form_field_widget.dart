@@ -14,7 +14,7 @@ class TextFormFieldWidget extends StatefulWidget {
   final String? Function(String?)? validator;
   final Widget? prefixIcon;
   final Widget? suffixIcon;
-  final bool? readOnly;
+  final bool? readOnly, autoFocus;
   final String? initialValue;
   final Color? backgroundColor;
   final FocusNode? focusNode;
@@ -38,6 +38,7 @@ class TextFormFieldWidget extends StatefulWidget {
     this.prefixIcon,
     this.suffixIcon,
     this.readOnly,
+    this.autoFocus,
     this.initialValue,
     this.backgroundColor,
     this.focusNode,
@@ -92,6 +93,7 @@ class _TextFormFieldWidgetState extends State<TextFormFieldWidget> {
           onTap: widget.onTap,
           onEditingComplete: widget.onEditingComplete,
           obscureText: _obscureText,
+          autofocus: widget.autoFocus ?? false,
           style: TextStyleConfig.description4.copyWith(
             color: Colors.black,
           ),

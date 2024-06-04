@@ -111,65 +111,66 @@ class _HomePageState extends State<HomePage> {
               title: title,
               context: context,
             ),
-            body: SmartRefresher(
-              controller: _refreshController,
-              enablePullUp: true,
-              enablePullDown: true,
-              onRefresh: _onRefresh,
-              header: const ClassicHeader(
-                height: 30,
-                refreshingText: 'Loading',
-                refreshingIcon: SizedBox(
-                  width: 20,
-                  height: 20,
-                  child: CircularProgressIndicator(
-                    strokeWidth: 2,
-                    valueColor: AlwaysStoppedAnimation(Colors.grey),
-                  ),
-                ),
-                completeIcon: Icon(
-                  Icons.done,
-                  color: Colors.grey,
-                ),
-                completeText: 'Refresh Completed',
+            body: Padding(
+              padding: EdgeInsets.symmetric(
+                horizontal: SizeConfig.horizontalPadding,
               ),
-              onLoading: _onLoadMoreMyProducts,
-              footer: ClassicFooter(
-                loadStyle: LoadStyle.ShowWhenLoading,
-                onClick: () {
-                  _refreshController.requestLoading();
-                },
-                height: 30,
-                failedText: 'Load Failed!',
-                canLoadingText: 'release to load more',
-                // noDataText: AppLocalizations.of(context)!.allDataHaveBeenLoaded,
-                idleText: 'pull up load',
-                loadingText: 'Loading...',
-                loadingIcon: const SizedBox(
-                  width: 20,
-                  height: 20,
-                  child: CircularProgressIndicator(
-                    strokeWidth: 2,
-                    valueColor: AlwaysStoppedAnimation(
-                      Colors.grey,
+              child: Column(
+                children: [
+                  const MyProductFilterWidget(),
+                  const SizedBox(
+                    height: 10,
+                  ),
+                  Expanded(
+                    child: SmartRefresher(
+                      controller: _refreshController,
+                      enablePullUp: true,
+                      enablePullDown: true,
+                      onRefresh: _onRefresh,
+                      header: const ClassicHeader(
+                        height: 30,
+                        refreshingText: 'Loading',
+                        refreshingIcon: SizedBox(
+                          width: 20,
+                          height: 20,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            valueColor: AlwaysStoppedAnimation(Colors.grey),
+                          ),
+                        ),
+                        completeIcon: Icon(
+                          Icons.done,
+                          color: Colors.grey,
+                        ),
+                        completeText: 'Refresh Completed',
+                      ),
+                      onLoading: _onLoadMoreMyProducts,
+                      footer: ClassicFooter(
+                        loadStyle: LoadStyle.ShowWhenLoading,
+                        onClick: () {
+                          _refreshController.requestLoading();
+                        },
+                        height: 30,
+                        failedText: 'Load Failed!',
+                        canLoadingText: 'release to load more',
+                        // noDataText: AppLocalizations.of(context)!.allDataHaveBeenLoaded,
+                        idleText: 'pull up load',
+                        loadingText: 'Loading...',
+                        loadingIcon: const SizedBox(
+                          width: 20,
+                          height: 20,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            valueColor: AlwaysStoppedAnimation(
+                              Colors.grey,
+                            ),
+                          ),
+                        ),
+                      ),
+                      child: const MyProductWidget(),
                     ),
                   ),
-                ),
-              ),
-              child: SingleChildScrollView(
-                padding: EdgeInsets.symmetric(
-                  horizontal: SizeConfig.horizontalPadding,
-                ),
-                child: const Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    MyProductFilterWidget(),
-                    SizedBox(
-                      height: 10,
-                    ),
-                    MyProductWidget(),
-                  ],
-                ),
+                ],
               ),
             ),
           );

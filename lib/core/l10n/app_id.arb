@@ -182,5 +182,6 @@
     "confirmChangeQuantity": "Konfirmasi ganti kuantitas",
     "deleteProductBecauseQuantityLessThanOne": "Kuantitas yang anda inputkan kurang dari 1, maka produk akan dihapus permanen",
     "cannotStartWithZero": "Tidak bisa dimulai dengan 0",
-    "refreshTheProducts": "Refresh produk untuk melihat produk terbaru"
+    "refreshTheProducts": "Refresh produk untuk melihat produk terbaru",
+    "pleaseTypeSomething": "Silakan ketik sesuatu"
 }

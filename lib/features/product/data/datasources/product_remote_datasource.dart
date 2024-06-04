@@ -99,7 +99,8 @@ class ProductRemoteDataSourceImpl implements ProductRemoteDataSource {
 
       // if name is not null, filter by name
       if (name != null) {
-        query = query.where('name', isEqualTo: name);
+        // add start name filter
+        query = query.where('name', isGreaterThanOrEqualTo: name);
       }
 
       // if categoryId is not null, filter by categoryId

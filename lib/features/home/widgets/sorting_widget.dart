@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../shared/configs/color_config.dart';
 import '../../../shared/configs/size_config.dart';
@@ -8,15 +7,16 @@ import '../../../shared/extensions/context_parsing.dart';
 import '../../../shared/extensions/product_sort_parsing.dart';
 import '../../../shared/widgets/app_bars/app_bar_widget.dart';
 import '../../../shared/widgets/buttons/normal_text_button_widget.dart';
-import '../presentation/cubit/my_products_filter/my_products_filter_cubit.dart';
 import 'filter_item_widget.dart';
 
 class SortingWidget extends StatefulWidget {
   final ProductSort? activeSort;
+  final Function(ProductSort?) onConfirm;
 
   const SortingWidget({
     super.key,
     this.activeSort,
+    required this.onConfirm,
   });
 
   @override
@@ -145,9 +145,7 @@ class _SortingWidgetState extends State<SortingWidget> {
   }
 
   void _onConfirm() {
-    BlocProvider.of<MyProductsFilterCubit>(context).setProductSort(
-      _selectedSort,
-    );
+    widget.onConfirm(_selectedSort);
 
     // close this bottom sheet
     Navigator.of(context).pop();

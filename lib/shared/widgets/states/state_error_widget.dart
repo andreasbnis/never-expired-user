@@ -44,6 +44,8 @@ class StateErrorWidget extends StatelessWidget {
             color: ColorConfig.black3,
           ),
           textAlign: TextAlign.center,
+          maxLines: 5,
+          overflow: TextOverflow.ellipsis,
         ),
       ],
     );

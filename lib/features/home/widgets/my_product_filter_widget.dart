@@ -135,6 +135,15 @@ class _MyProductFilterWidgetState extends State<MyProductFilterWidget> {
             return FilterWidget(
               activeCategory: state.selectedCategory,
               activeLocation: state.selectedLocation,
+              onConfirm: (category, location) {
+                BlocProvider.of<MyProductsFilterCubit>(context).setCategory(
+                  category,
+                );
+
+                BlocProvider.of<MyProductsFilterCubit>(context).setLocation(
+                  location,
+                );
+              },
             );
           },
         ),
@@ -155,6 +164,11 @@ class _MyProductFilterWidgetState extends State<MyProductFilterWidget> {
           builder: (context, state) {
             return SortingWidget(
               activeSort: state.productSort,
+              onConfirm: (sort) {
+                BlocProvider.of<MyProductsFilterCubit>(context).setProductSort(
+                  sort,
+                );
+              },
             );
           },
         ),

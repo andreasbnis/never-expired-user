@@ -9,6 +9,9 @@ class SearchFormFieldWidget extends StatelessWidget {
   final Function()? onClear;
   final Function(String? query)? onChanged;
   final bool? isDisableDebouncer;
+  final EdgeInsetsGeometry? contentPadding;
+  final bool? autoFocus;
+  final BorderRadius? borderRadius;
 
   const SearchFormFieldWidget({
     super.key,
@@ -17,6 +20,9 @@ class SearchFormFieldWidget extends StatelessWidget {
     this.onClear,
     this.onChanged,
     this.isDisableDebouncer,
+    this.contentPadding,
+    this.autoFocus,
+    this.borderRadius,
   });
 
   @override
@@ -25,6 +31,9 @@ class SearchFormFieldWidget extends StatelessWidget {
       controller: controller,
       hintText: hintText,
       onClear: onClear,
+      contentPadding: contentPadding,
+      autoFocus: autoFocus,
+      borderRadius: borderRadius,
       onChanged: (value) {
         if (onChanged == null) {
           return;

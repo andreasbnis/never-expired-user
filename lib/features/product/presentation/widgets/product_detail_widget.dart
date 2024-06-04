@@ -6,6 +6,7 @@ import '../../../../shared/configs/text_style_config.dart';
 import '../../../../shared/extensions/context_parsing.dart';
 import '../../../../shared/extensions/date_time_parsing.dart';
 import '../../../../shared/extensions/product_quantity_parsing.dart';
+import '../../../../shared/extensions/string_parsing.dart';
 import '../../../home/widgets/edit_product_quantity_widget.dart';
 import '../../../home/widgets/product_quantity_button_widget.dart';
 import '../../data/models/product_model.dart';
@@ -47,7 +48,7 @@ class _ProductDetailWidgetState extends State<ProductDetailWidget> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            _product.name ?? "",
+            _product.name?.toCapitalizes() ?? "",
             style: TextStyleConfig.title4,
           ),
           if (_product.description != null &&
@@ -56,7 +57,7 @@ class _ProductDetailWidgetState extends State<ProductDetailWidget> {
               height: 5,
             ),
             Text(
-              _product.description ?? "",
+              _product.description?.toCapitalize() ?? "",
               style: TextStyleConfig.description4.copyWith(
                 color: ColorConfig.black3,
               ),

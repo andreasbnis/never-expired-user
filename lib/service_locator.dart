@@ -68,6 +68,8 @@ import 'features/product/presentation/cubit/my_products/my_products_cubit.dart';
 import 'features/product/presentation/cubit/product_category/product_category_cubit.dart';
 import 'features/product/presentation/cubit/product_locations/product_locations_cubit.dart';
 import 'features/product/presentation/cubit/submitted_new_products/submitted_new_products_cubit.dart';
+import 'features/search_products/presentation/cubit/search_products/search_products_cubit.dart';
+import 'features/search_products/presentation/cubit/search_products_filter/search_products_filter_cubit.dart';
 import 'features/setting/data/datasources/user_remote_datasource.dart';
 import 'features/setting/data/repositories/user_repository_impl.dart';
 import 'features/setting/domain/repositories/user_repository.dart';
@@ -91,6 +93,8 @@ Future<void> init() async {
   await _main();
 
   await _product();
+
+  await _searchProducts();
 
   await _setting();
 }
@@ -461,6 +465,20 @@ Future<void> _product() async {
   });
   sl.registerFactory<MyProductsFilterCubit>(() {
     return MyProductsFilterCubit();
+  });
+}
+
+Future<void> _searchProducts() async {
+  // cubit
+  sl.registerFactory<SearchProductsFilterCubit>(() {
+    return SearchProductsFilterCubit();
+  });
+  sl.registerFactory<SearchProductsCubit>(() {
+    return SearchProductsCubit(
+      deleteMyProductUseCase: sl(),
+      getMyProductsUseCase: sl(),
+      updateMyProductQuantityUseCase: sl(),
+    );
   });
 }
 

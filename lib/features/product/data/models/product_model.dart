@@ -112,8 +112,8 @@ class ProductModel extends ProductEntity {
     return {
       'product_id': productId,
       'barcode': barcode,
-      'name': name,
-      'description': description,
+      'name': name?.toLowerCase(),
+      'description': description?.toLowerCase(),
       'front_image_url': frontImageUrl,
       'back_image_url': backImageUrl,
       'category': CategoryModel(
@@ -140,8 +140,8 @@ class ProductModel extends ProductEntity {
     return {
       'user_id': userId,
       'barcode': barcode,
-      'name': name,
-      'description': description,
+      'name': name?.toLowerCase(),
+      'description': description?.toLowerCase(),
       'front_image_url': frontImageUrl,
       'back_image_url': backImageUrl,
       'category': CategoryModel(

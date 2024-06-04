@@ -182,5 +182,6 @@
     "confirmChangeQuantity": "Confirm Edit Quantity",
     "deleteProductBecauseQuantityLessThanOne": "The quantity you enter is less than 1, then the product will be permanently deleted",
     "cannotStartWithZero": "Cannot start with zero",
-    "refreshTheProducts": "Refresh the products to see new product"
+    "refreshTheProducts": "Refresh the products to see new product",
+    "pleaseTypeSomething": "Please type something"
 }

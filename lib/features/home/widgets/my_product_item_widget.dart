@@ -8,6 +8,7 @@ import '../../../../shared/extensions/router_parsing.dart';
 import '../../../../shared/widgets/images/network_image_widget.dart';
 import '../../../shared/extensions/context_parsing.dart';
 import '../../../shared/extensions/product_quantity_parsing.dart';
+import '../../../shared/extensions/string_parsing.dart';
 import '../../../shared/extensions/timestamp_parsing.dart';
 import '../../product/data/models/product_model.dart';
 import '../../product/presentation/pages/product_details_page.dart';
@@ -55,7 +56,7 @@ class _MyProductItemWidgetState extends State<MyProductItemWidget> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      widget.product.name ?? "",
+                      widget.product.name?.toCapitalizes() ?? "",
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyleConfig.title3.copyWith(
@@ -127,11 +128,18 @@ class _MyProductItemWidgetState extends State<MyProductItemWidget> {
                                 const SizedBox(
                                   width: 10,
                                 ),
-                                Text(
-                                  "${widget.product.quantity ?? 0.0}"
-                                      .split('.')
-                                      .first,
-                                  style: TextStyleConfig.title3,
+                                ConstrainedBox(
+                                  constraints: BoxConstraints(
+                                    maxWidth: context.width * 0.11,
+                                  ),
+                                  child: Text(
+                                    "${widget.product.quantity ?? 0.0}"
+                                        .split('.')
+                                        .first,
+                                    style: TextStyleConfig.title3,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
                                 ),
                                 const SizedBox(
                                   width: 10,

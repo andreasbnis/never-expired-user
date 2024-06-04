@@ -11,7 +11,7 @@ import '../../features/product/presentation/pages/add_product/add_product_page.d
 import '../../features/product/presentation/pages/new_product_detail_page.dart';
 import '../../features/product/presentation/pages/product_details_page.dart';
 import '../../features/product/presentation/pages/scan_product_page.dart';
-import '../../features/product/presentation/pages/search_product_page.dart';
+import '../../features/search_products/presentation/pages/search_product_page.dart';
 import '../../features/setting/presentation/pages/add_product_location_page.dart';
 import '../../features/setting/presentation/pages/display_settings_page.dart';
 import '../../features/setting/presentation/pages/edit_product_location_page.dart';

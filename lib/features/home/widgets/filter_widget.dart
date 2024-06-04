@@ -11,17 +11,18 @@ import '../../product/data/models/category_model.dart';
 import '../../product/data/models/location_model.dart';
 import '../../product/presentation/cubit/product_category/product_category_cubit.dart';
 import '../../product/presentation/cubit/product_locations/product_locations_cubit.dart';
-import '../presentation/cubit/my_products_filter/my_products_filter_cubit.dart';
 import 'filter_item_widget.dart';
 
 class FilterWidget extends StatefulWidget {
   final CategoryModel? activeCategory;
   final LocationModel? activeLocation;
+  final Function(CategoryModel?, LocationModel?) onConfirm;
 
   const FilterWidget({
     super.key,
     this.activeCategory,
     this.activeLocation,
+    required this.onConfirm,
   });
 
   @override
@@ -220,11 +221,8 @@ class _FilterWidgetState extends State<FilterWidget> {
   }
 
   void _onConfirm() {
-    BlocProvider.of<MyProductsFilterCubit>(context).setCategory(
+    widget.onConfirm(
       _selectedCategory,
-    );
-
-    BlocProvider.of<MyProductsFilterCubit>(context).setLocation(
       _selectedLocation,
     );
 
