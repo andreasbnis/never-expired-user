@@ -46,6 +46,7 @@ class SearchProductsWidget extends StatelessWidget {
               itemCount: state.products.length,
               physics: const NeverScrollableScrollPhysics(),
               shrinkWrap: true,
+              primary: false,
               separatorBuilder: (context, index) {
                 return const Divider(
                   height: 5,

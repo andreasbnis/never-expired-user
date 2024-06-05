@@ -121,7 +121,7 @@ class __BodyState extends State<_Body> {
                 if (state.myProducts != null &&
                     state.myProducts!.isNotEmpty) ...[
                   Expanded(
-                    child: Padding(
+                    child: SingleChildScrollView(
                       padding: EdgeInsets.symmetric(
                         horizontal: SizeConfig.horizontalPadding,
                       ),
@@ -141,13 +141,17 @@ class __BodyState extends State<_Body> {
                           ListView.separated(
                             itemCount: state.myProducts!.length,
                             shrinkWrap: true,
+                            primary: false,
                             separatorBuilder: (context, index) {
                               return const Divider(
                                 height: 5,
                                 thickness: 0.5,
                               );
                             },
-                            padding: EdgeInsets.zero,
+                            physics: const NeverScrollableScrollPhysics(),
+                            padding: EdgeInsets.only(
+                              bottom: context.paddingBottom,
+                            ),
                             itemBuilder: (context, index) {
                               final product = state.myProducts![index];
 
