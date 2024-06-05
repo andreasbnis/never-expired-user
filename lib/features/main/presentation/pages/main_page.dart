@@ -4,7 +4,6 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../shared/configs/route_config.dart';
 import '../../../../shared/extensions/bottom_navigation_item_parsing.dart';
-import '../../../../shared/extensions/router_parsing.dart';
 import '../../../../shared/widgets/box_shadow/box_shadows.dart';
 import '../../../product/presentation/cubit/product_category/product_category_cubit.dart';
 import '../../../product/presentation/cubit/product_locations/product_locations_cubit.dart';

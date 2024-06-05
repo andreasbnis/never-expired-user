@@ -12,7 +12,6 @@ import '../../../../shared/configs/text_style_config.dart';
 import '../../../../shared/configs/toast_type_parsing.dart';
 import '../../../../shared/extensions/context_parsing.dart';
 import '../../../../shared/extensions/object_parsing.dart';
-import '../../../../shared/extensions/router_parsing.dart';
 import '../../../../shared/widgets/app_bars/app_bar_widget.dart';
 import '../../../../shared/widgets/dialogs/confirmation_dialog_widget.dart';
 import '../../../../shared/widgets/dialogs/error_dialog_widget.dart';
@@ -193,11 +192,15 @@ class _SettingsPageState extends State<SettingsPage> {
     context.goNamed(RouteConfig.productLocationSetting.name);
   }
 
-  void _onNotifications() {}
+  void _onNotifications() {
+    // TODO: go to notification settings
+  }
 
   void _onDisplays() {
     context.goNamed(RouteConfig.displaySettings.name);
   }
 
-  void _onPrivacyPolicy() {}
+  void _onPrivacyPolicy() {
+    // TODO: go to privacy policy
+  }
 }

@@ -6,7 +6,6 @@ import '../../../shared/configs/color_config.dart';
 import '../../../shared/configs/route_config.dart';
 import '../../../shared/configs/text_style_config.dart';
 import '../../../shared/extensions/context_parsing.dart';
-import '../../../shared/extensions/router_parsing.dart';
 import '../../../shared/extensions/string_parsing.dart';
 import '../presentation/cubit/my_products_filter/my_products_filter_cubit.dart';
 import 'filter_widget.dart';

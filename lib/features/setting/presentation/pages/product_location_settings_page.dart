@@ -8,7 +8,6 @@ import '../../../../shared/configs/size_config.dart';
 import '../../../../shared/configs/text_style_config.dart';
 import '../../../../shared/extensions/context_parsing.dart';
 import '../../../../shared/extensions/object_parsing.dart';
-import '../../../../shared/extensions/router_parsing.dart';
 import '../../../../shared/extensions/string_parsing.dart';
 import '../../../../shared/widgets/app_bars/app_bar_widget.dart';
 import '../../../../shared/widgets/loadings/list_loading_widget.dart';

@@ -12,7 +12,6 @@ import '../../../../shared/configs/size_config.dart';
 import '../../../../shared/configs/toast_type_parsing.dart';
 import '../../../../shared/extensions/context_parsing.dart';
 import '../../../../shared/extensions/object_parsing.dart';
-import '../../../../shared/extensions/router_parsing.dart';
 import '../../../../shared/widgets/logo/app_logo_widget.dart';
 import '../../../locale/presentation/cubit/locale/locale_cubit.dart';
 import '../../domain/usecases/check_sign_in_status_use_case.dart';

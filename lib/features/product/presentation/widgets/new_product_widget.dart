@@ -4,7 +4,6 @@ import 'package:go_router/go_router.dart';
 import '../../../../shared/configs/color_config.dart';
 import '../../../../shared/configs/route_config.dart';
 import '../../../../shared/configs/text_style_config.dart';
-import '../../../../shared/extensions/router_parsing.dart';
 import '../../../../shared/extensions/string_parsing.dart';
 import '../../../../shared/extensions/submit_product_status_parsing.dart';
 import '../../../../shared/widgets/images/network_image_widget.dart';

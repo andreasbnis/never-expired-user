@@ -12,7 +12,6 @@ import '../../../../../shared/extensions/add_product_type_parsing.dart';
 import '../../../../../shared/extensions/bottom_navigation_item_parsing.dart';
 import '../../../../../shared/extensions/context_parsing.dart';
 import '../../../../../shared/extensions/object_parsing.dart';
-import '../../../../../shared/extensions/router_parsing.dart';
 import '../../../../../shared/widgets/buttons/normal_text_button_widget.dart';
 import '../../../../../shared/widgets/dialogs/confirmation_dialog_widget.dart';
 import '../../../../../shared/widgets/dialogs/error_dialog_widget.dart';

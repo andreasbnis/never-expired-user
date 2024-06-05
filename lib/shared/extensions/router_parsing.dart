@@ -21,51 +21,6 @@ import '../../features/webview/presentation/pages/webview_page.dart';
 import '../configs/route_config.dart';
 
 extension RouterParsing on RouteConfig {
-  String get name {
-    switch (this) {
-      case RouteConfig.splash:
-        return 'SPLASH';
-      case RouteConfig.onboarding:
-        return 'ONBOARDING';
-      case RouteConfig.signUp:
-        return 'SIGN_UP';
-      case RouteConfig.privacyPolicySignUp:
-        return 'PRIVACY_POLICY_SIGN_UP';
-      case RouteConfig.signIn:
-        return 'SIGN_IN';
-      case RouteConfig.privacyPolicySignIn:
-        return 'PRIVACY_POLICY_SIGN_IN';
-      case RouteConfig.resetPassword:
-        return 'RESET_PASSWORD';
-      case RouteConfig.main:
-        return 'MAIN';
-      case RouteConfig.searchProduct:
-        return 'SEARCH_PRODUCT';
-      case RouteConfig.searchProductDetails:
-        return 'SEARCH_PRODUCT_DETAILS';
-      case RouteConfig.productDetails:
-        return 'PRODUCT_DETAILS';
-      case RouteConfig.newProductDetails:
-        return 'NEW_PRODUCT_DETAILS';
-      case RouteConfig.scanProduct:
-        return 'SCAN_PRODUCT';
-      case RouteConfig.addProduct:
-        return 'ADD_PRODUCT';
-      case RouteConfig.notificationSettings:
-        return 'NOTIFICATION_SETTINGS';
-      case RouteConfig.displaySettings:
-        return 'DISPLAY_SETTINGS';
-      case RouteConfig.privacyPolicySetting:
-        return 'PRIVACY_POLICY_SETTING';
-      case RouteConfig.productLocationSetting:
-        return 'PRODUCT_LOCATION_SETTING';
-      case RouteConfig.editProductLocation:
-        return 'EDIT_PRODUCT_LOCATION';
-      case RouteConfig.addProductLocation:
-        return 'ADD_PRODUCT_LOCATION';
-    }
-  }
-
   String get path {
     switch (this) {
       case RouteConfig.splash:

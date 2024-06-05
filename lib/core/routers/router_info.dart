@@ -30,9 +30,11 @@ class RouterInfo {
       RouteConfig.main.router(
         routes: [
           RouteConfig.productDetails.router(),
-          RouteConfig.searchProduct.router(routes: [
-            RouteConfig.searchProductDetails.router(),
-          ]),
+          RouteConfig.searchProduct.router(
+            routes: [
+              RouteConfig.searchProductDetails.router(),
+            ],
+          ),
           RouteConfig.newProductDetails.router(),
           RouteConfig.scanProduct.router(),
           RouteConfig.addProduct.router(),

@@ -60,6 +60,7 @@ class SearchProductsWidget extends StatelessWidget {
 
                 return MyProductItemWidget(
                   product: product,
+                  isHideEditQuantityButton: true,
                   onTap: () {
                     _onProductDetails(
                       context: context,

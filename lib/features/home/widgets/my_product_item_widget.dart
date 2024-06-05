@@ -13,11 +13,13 @@ import 'product_quantity_button_widget.dart';
 
 class MyProductItemWidget extends StatefulWidget {
   final ProductModel product;
+  final bool? isHideEditQuantityButton;
   final Function() onTap;
 
   const MyProductItemWidget({
     super.key,
     required this.product,
+    this.isHideEditQuantityButton = false,
     required this.onTap,
   });
 
@@ -114,41 +116,57 @@ class _MyProductItemWidgetState extends State<MyProductItemWidget> {
                         const SizedBox(
                           width: 10,
                         ),
-                        InkWell(
-                          onTap: _onChangeQuantity,
-                          child: Material(
-                            color: Colors.white,
-                            child: Row(
-                              children: [
-                                const ProductQuantityButtonWidget(
-                                  action: ProductQuantityAction.remove,
-                                ),
-                                const SizedBox(
-                                  width: 10,
-                                ),
-                                ConstrainedBox(
-                                  constraints: BoxConstraints(
-                                    maxWidth: context.width * 0.11,
-                                  ),
-                                  child: Text(
-                                    "${widget.product.quantity ?? 0.0}"
-                                        .split('.')
-                                        .first,
-                                    style: TextStyleConfig.title3,
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                  ),
-                                ),
-                                const SizedBox(
-                                  width: 10,
-                                ),
-                                const ProductQuantityButtonWidget(
-                                  action: ProductQuantityAction.add,
-                                ),
-                              ],
+                        if (widget.isHideEditQuantityButton == true) ...[
+                          ConstrainedBox(
+                            constraints: BoxConstraints(
+                              maxWidth: context.width * 0.3,
+                            ),
+                            child: Text(
+                              "${widget.product.quantity ?? 0.0}"
+                                  .split('.')
+                                  .first,
+                              style: TextStyleConfig.title3,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
                             ),
                           ),
-                        ),
+                        ] else ...[
+                          InkWell(
+                            onTap: _onChangeQuantity,
+                            child: Material(
+                              color: Colors.white,
+                              child: Row(
+                                children: [
+                                  const ProductQuantityButtonWidget(
+                                    action: ProductQuantityAction.remove,
+                                  ),
+                                  const SizedBox(
+                                    width: 10,
+                                  ),
+                                  ConstrainedBox(
+                                    constraints: BoxConstraints(
+                                      maxWidth: context.width * 0.11,
+                                    ),
+                                    child: Text(
+                                      "${widget.product.quantity ?? 0.0}"
+                                          .split('.')
+                                          .first,
+                                      style: TextStyleConfig.title3,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                  ),
+                                  const SizedBox(
+                                    width: 10,
+                                  ),
+                                  const ProductQuantityButtonWidget(
+                                    action: ProductQuantityAction.add,
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ],
                       ],
                     ),
                   ],

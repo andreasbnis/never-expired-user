@@ -7,7 +7,6 @@ import '../../../../shared/configs/size_config.dart';
 import '../../../../shared/configs/text_style_config.dart';
 import '../../../../shared/extensions/add_product_type_parsing.dart';
 import '../../../../shared/extensions/context_parsing.dart';
-import '../../../../shared/extensions/router_parsing.dart';
 import '../../../../shared/widgets/app_bars/app_bar_widget.dart';
 import '../../../../shared/widgets/images/network_image_widget.dart';
 import '../../data/models/product_model.dart';

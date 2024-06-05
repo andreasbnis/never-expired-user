@@ -11,7 +11,6 @@ import '../../../../shared/configs/size_config.dart';
 import '../../../../shared/configs/text_style_config.dart';
 import '../../../../shared/extensions/context_parsing.dart';
 import '../../../../shared/extensions/onboarding_item_parsing.dart';
-import '../../../../shared/extensions/router_parsing.dart';
 import '../../../../shared/widgets/buttons/normal_text_icon_button_widget.dart';
 import '../../../../shared/widgets/languages/swicth_language_widget.dart';
 import '../../../../shared/widgets/logo/app_logo_widget.dart';
