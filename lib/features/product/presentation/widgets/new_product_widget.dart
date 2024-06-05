@@ -64,11 +64,14 @@ class NewProductWidget extends StatelessWidget {
                         children: [
                           TextSpan(
                             text: product.barcode ?? "",
+                            style: const TextStyle(
+                              fontWeight: FontWeight.bold,
+                            ),
                           ),
                           if (product.weightPerUnit != null) ...[
                             TextSpan(
                               text:
-                                  "${product.weightPerUnit ?? ""} ${product.unit ?? ""}",
+                                  " - ${product.weightPerUnit ?? ""} ${product.unit ?? ""}",
                             )
                           ],
                         ],

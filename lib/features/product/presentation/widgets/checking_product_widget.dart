@@ -170,8 +170,7 @@ class __BodyState extends State<_Body> {
                       ),
                     ),
                   ),
-                ] else if (state.myProducts == null &&
-                    state.globalProduct == null) ...[
+                ] else ...[
                   Expanded(
                     child: Padding(
                       padding: const EdgeInsets.symmetric(

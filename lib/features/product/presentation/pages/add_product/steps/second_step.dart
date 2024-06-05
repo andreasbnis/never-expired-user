@@ -170,6 +170,12 @@ class _SecondStepWidgetState extends State<SecondStepWidget> {
                     hintText: context.locale.inputDescription,
                     maxLines: 3,
                     readOnly: state.type != AddProductType.submitNew,
+                    onChanged: (val) {
+                      BlocProvider.of<AddProductCubit>(context)
+                          .setProductDescription(
+                        description: val,
+                      );
+                    },
                   ),
                   const SizedBox(
                     height: 10,
@@ -185,6 +191,12 @@ class _SecondStepWidgetState extends State<SecondStepWidget> {
                           hintText: context.locale.inputWeight,
                           keyboardType: TextInputType.number,
                           readOnly: state.type != AddProductType.submitNew,
+                          onChanged: (val) {
+                            BlocProvider.of<AddProductCubit>(context)
+                                .setWeightPerItem(
+                              weight: val,
+                            );
+                          },
                         ),
                       ),
                       const SizedBox(
@@ -197,6 +209,12 @@ class _SecondStepWidgetState extends State<SecondStepWidget> {
                               "${context.locale.weightUnit} (${context.locale.optional.toLowerCase()})",
                           hintText: context.locale.inputWeightUnit,
                           readOnly: state.type != AddProductType.submitNew,
+                          onChanged: (val) {
+                            BlocProvider.of<AddProductCubit>(context)
+                                .setWeightUnit(
+                              unit: val,
+                            );
+                          },
                         ),
                       ),
                     ],
