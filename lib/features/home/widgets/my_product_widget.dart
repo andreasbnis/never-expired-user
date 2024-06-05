@@ -23,27 +23,17 @@ class MyProductWidget extends StatelessWidget {
       child: BlocBuilder<MyProductsCubit, MyProductsState>(
         builder: (context, state) {
           if (state is MyProductsError) {
-            return Padding(
-              padding: EdgeInsets.only(
-                top: context.height * 0.1,
+            return StateErrorWidget(
+              title: context.locale.failed(
+                context.locale.getProducts,
               ),
-              child: StateErrorWidget(
-                title: context.locale.failed(
-                  context.locale.getProducts,
-                ),
-                description: state.error.message,
-              ),
+              description: state.error.message,
             );
           } else if (state is MyProductsLoaded) {
             if (state.products.isEmpty) {
-              return Padding(
-                padding: EdgeInsets.only(
-                  top: context.height * 0.1,
-                ),
-                child: StateEmptyWidget(
-                  buttonText: context.locale.addProduct,
-                  onTapButton: () => _onAddProduct(context),
-                ),
+              return StateEmptyWidget(
+                buttonText: context.locale.addProduct,
+                onTapButton: () => _onAddProduct(context),
               );
             }
 
