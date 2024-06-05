@@ -141,7 +141,6 @@ class __BodyState extends State<_Body> {
                           ),
                           ListView.separated(
                             itemCount: state.myProducts!.length,
-                            physics: const NeverScrollableScrollPhysics(),
                             shrinkWrap: true,
                             separatorBuilder: (context, index) {
                               return const Divider(
@@ -155,6 +154,11 @@ class __BodyState extends State<_Body> {
 
                               return MyProductItemWidget(
                                 product: product,
+                                onTap: () {
+                                  _onProductDetails(
+                                    product: product,
+                                  );
+                                },
                               );
                             },
                           ),
@@ -224,6 +228,20 @@ class __BodyState extends State<_Body> {
       route.name,
       extra: {
         'params': arguments,
+      },
+    );
+  }
+
+  void _onProductDetails({
+    required ProductModel product,
+  }) {
+    // go to product details
+    context.goNamed(
+      RouteConfig.productDetails.name,
+      extra: {
+        'params': ProductDetailsPageParams(
+          product: product,
+        ),
       },
     );
   }

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../../../shared/configs/route_config.dart';
 import '../../../../shared/configs/size_config.dart';
 import '../../../../shared/extensions/context_parsing.dart';
 import '../../../../shared/extensions/object_parsing.dart';
@@ -8,6 +10,8 @@ import '../../../../shared/widgets/loadings/products_loading_widget.dart';
 import '../../../../shared/widgets/states/state_empty_widget.dart';
 import '../../../../shared/widgets/states/state_error_widget.dart';
 import '../../../home/widgets/my_product_item_widget.dart';
+import '../../../product/data/models/product_model.dart';
+import '../../../product/presentation/pages/product_details_page.dart';
 import '../cubit/search_products/search_products_cubit.dart';
 
 class SearchProductsWidget extends StatelessWidget {
@@ -56,6 +60,12 @@ class SearchProductsWidget extends StatelessWidget {
 
                 return MyProductItemWidget(
                   product: product,
+                  onTap: () {
+                    _onProductDetails(
+                      context: context,
+                      product: product,
+                    );
+                  },
                 );
               },
             );
@@ -64,6 +74,21 @@ class SearchProductsWidget extends StatelessWidget {
           return const ProductsLoadingWidget();
         },
       ),
+    );
+  }
+
+  void _onProductDetails({
+    required BuildContext context,
+    required ProductModel product,
+  }) {
+    // go to search product details
+    context.goNamed(
+      RouteConfig.searchProductDetails.name,
+      extra: {
+        'params': ProductDetailsPageParams(
+          product: product,
+        ),
+      },
     );
   }
 }

@@ -1,26 +1,24 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../shared/configs/color_config.dart';
-import '../../../../shared/configs/route_config.dart';
 import '../../../../shared/configs/text_style_config.dart';
-import '../../../../shared/extensions/router_parsing.dart';
 import '../../../../shared/widgets/images/network_image_widget.dart';
 import '../../../shared/extensions/context_parsing.dart';
 import '../../../shared/extensions/product_quantity_parsing.dart';
 import '../../../shared/extensions/string_parsing.dart';
 import '../../../shared/extensions/timestamp_parsing.dart';
 import '../../product/data/models/product_model.dart';
-import '../../product/presentation/pages/product_details_page.dart';
 import 'edit_product_quantity_widget.dart';
 import 'product_quantity_button_widget.dart';
 
 class MyProductItemWidget extends StatefulWidget {
   final ProductModel product;
+  final Function() onTap;
 
   const MyProductItemWidget({
     super.key,
     required this.product,
+    required this.onTap,
   });
 
   @override
@@ -31,7 +29,7 @@ class _MyProductItemWidgetState extends State<MyProductItemWidget> {
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      onTap: () => _onProductDetails(context),
+      onTap: widget.onTap,
       child: Container(
         padding: const EdgeInsets.symmetric(
           vertical: 10,
@@ -160,18 +158,6 @@ class _MyProductItemWidgetState extends State<MyProductItemWidget> {
           ],
         ),
       ),
-    );
-  }
-
-  void _onProductDetails(BuildContext context) {
-    // go to new product details
-    context.goNamed(
-      RouteConfig.productDetails.name,
-      extra: {
-        'params': ProductDetailsPageParams(
-          product: widget.product,
-        ),
-      },
     );
   }
 

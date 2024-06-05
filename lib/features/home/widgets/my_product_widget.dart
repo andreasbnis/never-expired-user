@@ -10,7 +10,9 @@ import '../../../shared/extensions/router_parsing.dart';
 import '../../../shared/widgets/loadings/products_loading_widget.dart';
 import '../../../shared/widgets/states/state_empty_widget.dart';
 import '../../../shared/widgets/states/state_error_widget.dart';
+import '../../product/data/models/product_model.dart';
 import '../../product/presentation/cubit/my_products/my_products_cubit.dart';
+import '../../product/presentation/pages/product_details_page.dart';
 import 'my_product_item_widget.dart';
 
 class MyProductWidget extends StatelessWidget {
@@ -55,6 +57,10 @@ class MyProductWidget extends StatelessWidget {
 
                 return MyProductItemWidget(
                   product: product,
+                  onTap: () => _onProductDetails(
+                    context: context,
+                    product: product,
+                  ),
                 );
               },
             );
@@ -70,6 +76,21 @@ class MyProductWidget extends StatelessWidget {
     // go to scan page
     context.goNamed(
       RouteConfig.scanProduct.name,
+    );
+  }
+
+  void _onProductDetails({
+    required BuildContext context,
+    required ProductModel product,
+  }) {
+    // go to product details
+    context.goNamed(
+      RouteConfig.productDetails.name,
+      extra: {
+        'params': ProductDetailsPageParams(
+          product: product,
+        ),
+      },
     );
   }
 }
