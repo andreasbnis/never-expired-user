@@ -397,7 +397,7 @@ class ProductRemoteDataSourceImpl implements ProductRemoteDataSource {
       query = newProductsCollection.where('user_id', isEqualTo: userId);
 
       // add limit
-      query = newProductsCollection.limit(limit);
+      query = query.limit(limit);
 
       // if startFromId is not null, start after the document
       if (startFromId != null) {

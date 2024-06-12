@@ -63,6 +63,9 @@ class _SplashPageState extends State<SplashPage> {
         message: error.message,
       );
 
+      // go to onboarding page
+      context.goNamed(RouteConfig.onboarding.name);
+
       Logger.error('_init error: $error');
     }
   }

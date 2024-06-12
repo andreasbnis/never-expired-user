@@ -35,23 +35,46 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
     try {
       Logger.info("checkSignInStatus");
 
-      final user = firebaseAuth.currentUser;
+      // reload user
+      await firebaseAuth.currentUser?.reload();
 
-      Logger.success("checkSignInStatus user: $user");
-
-      if (user == null) {
+      // check current user
+      final currentUser = firebaseAuth.currentUser;
+      Logger.success("checkSignInStatus currentUser: $currentUser");
+      if (currentUser == null) {
         return false;
       }
 
       // check on firestore
-      final userDocument =
-          await firebaseFirestore.collection('users').doc(user.uid).get();
-      Logger.success("checkSignInStatus userDocument: $userDocument");
-      if (!userDocument.exists) {
+      final userCollection = firebaseFirestore.collection('users');
+      final userDocument = userCollection.doc(currentUser.uid);
+      final user = await userDocument.get();
+      Logger.success("checkSignInStatus user: $user");
+      if (!user.exists) {
         // sign out
         await signOut();
 
         return false;
+      }
+
+      // check user role on firestore
+      final userRoles = user.data()?['roles'];
+      Logger.success("signIn userRoles: $userRoles");
+
+      if (userRoles == null || userRoles is! Map) {
+        // if don't have role, sign out
+        await signOut();
+
+        throw Exception('User not authorized');
+      }
+
+      // check user role
+      final isUser = userRoles['user'];
+      if (isUser != true) {
+        // if not user role, sign out
+        await signOut();
+
+        throw Exception('User not authorized');
       }
 
       return true;
@@ -88,6 +111,10 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       await firebaseFirestore.collection('users').doc(user.uid).set({
         'name': name,
         'email': email,
+        'roles': {
+          'admin': false,
+          'user': true,
+        }
       });
 
       if (!user.emailVerified) {
@@ -137,6 +164,40 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
         email: email,
         password: password,
       );
+      Logger.success('signIn result: $result');
+
+      // check user on firestore
+      final userCollection = firebaseFirestore.collection('users');
+      final userDocument = userCollection.doc(result.user?.uid);
+      final user = await userDocument.get();
+      Logger.success("signIn user: $user");
+
+      if (!user.exists) {
+        // sign out
+        await signOut();
+
+        throw Exception('User not found');
+      }
+
+      // check user role on firestore
+      final userRoles = user.data()?['roles'];
+      Logger.success("signIn userRoles: $userRoles");
+
+      if (userRoles == null || userRoles is! Map) {
+        // if don't have role, sign out
+        await signOut();
+
+        throw Exception('User not authorized');
+      }
+
+      // check user role
+      final isUser = userRoles['user'];
+      if (isUser != true) {
+        // if not user role, sign out
+        await signOut();
+
+        throw Exception('User not authorized');
+      }
 
       // check email verification
       if (!result.user!.emailVerified) {
