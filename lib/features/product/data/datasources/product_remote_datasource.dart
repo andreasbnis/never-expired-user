@@ -305,7 +305,7 @@ class ProductRemoteDataSourceImpl implements ProductRemoteDataSource {
       // submit new product
       final resultSubmitProduct = await newProductsCollection.add(
         product.newProductJson(
-          userId: user?.uid, // for user who submit new product
+          creatorId: user?.uid, // for user who submit new product
           newSubmitStatus: 'pending', // add submit status
         ),
       );

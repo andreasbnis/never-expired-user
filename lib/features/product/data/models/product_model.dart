@@ -134,11 +134,11 @@ class ProductModel extends ProductEntity {
   }
 
   Map<String, dynamic> newProductJson({
-    required String? userId,
+    required String? creatorId,
     required String? newSubmitStatus,
   }) {
     return {
-      'user_id': userId,
+      'creator_id': creatorId,
       'barcode': barcode,
       'name': name?.toLowerCase(),
       'description': description?.toLowerCase(),
