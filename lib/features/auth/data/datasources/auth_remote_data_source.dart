@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:expiring_products_user/core/notifications/firebase_messaging_info.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
 import '../../../../core/observers/logger.dart';
@@ -24,10 +25,12 @@ abstract class AuthRemoteDataSource {
 class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   final FirebaseAuth firebaseAuth;
   final FirebaseFirestore firebaseFirestore;
+  final FirebaseMessagingInfo firebaseMessagingInfo;
 
   AuthRemoteDataSourceImpl({
     required this.firebaseAuth,
     required this.firebaseFirestore,
+    required this.firebaseMessagingInfo,
   });
 
   @override
@@ -207,6 +210,12 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
         throw Exception('Email not verified');
       }
 
+      // save fcm token
+      final fcmToken = await firebaseMessagingInfo.getToken();
+      await userDocument.update({
+        'fcm_token': fcmToken,
+      });
+
       Logger.success('signIn result: $result');
     } catch (error) {
       Logger.error('signIn error: $error');
@@ -240,6 +249,10 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
     try {
       Logger.info("signOut");
 
+      // delete fcm token
+      await firebaseMessagingInfo.deleteToken();
+
+      // sign out
       await firebaseAuth.signOut();
 
       Logger.success("signOut success");

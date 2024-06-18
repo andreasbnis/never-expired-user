@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/notifications/firebase_messaging_info.dart';
 import '../../../../core/observers/logger.dart';
 import '../../../../core/usecases/usecase.dart';
 import '../../../../core/utils/toast_info.dart';
@@ -43,6 +44,9 @@ class _SplashPageState extends State<SplashPage> {
 
         // delay 1 seconds
         Future.delayed(const Duration(seconds: 1)),
+
+        // init firebase messaging info
+        sl<FirebaseMessagingInfo>().init(),
       ]);
 
       // check login status

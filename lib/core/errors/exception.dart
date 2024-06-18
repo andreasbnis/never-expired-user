@@ -36,3 +36,10 @@ class AuthException extends CustomException {
     super.message,
   });
 }
+
+class PermissionException extends CustomException {
+  const PermissionException({
+    super.code,
+    super.message,
+  });
+}

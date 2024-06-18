@@ -2,21 +2,14 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:firebase_storage/firebase_storage.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:get_it/get_it.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'core/networks/network_info.dart';
-import 'core/observers/firebase_analytics_observer_info.dart';
-import 'core/observers/firebase_crashlytics_core.dart';
-import 'core/utils/bottom_sheet_info.dart';
-import 'core/utils/date_picker_info.dart';
-import 'core/utils/dialog_info.dart';
-import 'core/utils/directory_info.dart';
-import 'core/utils/image_compress_info.dart';
-import 'core/utils/local_picker_info.dart';
-import 'core/utils/toast_info.dart';
+import 'core/di/depedency_injection.dart';
 import 'features/auth/data/datasources/auth_remote_data_source.dart';
 import 'features/auth/data/datasources/config_local_datasource.dart';
 import 'features/auth/data/repositories/auth_repository_impl.dart';
@@ -82,7 +75,7 @@ final sl = GetIt.instance;
 Future<void> init() async {
   await _extnernal();
 
-  await _core();
+  await CoreDI.init();
 
   await _shared();
 
@@ -135,64 +128,15 @@ Future<void> _extnernal() async {
   sl.registerLazySingleton<ImagePicker>(() {
     return ImagePicker();
   });
-}
 
-Future<void> _core() async {
-  // bottom sheet
-  sl.registerLazySingleton<BottomSheetInfo>(() {
-    return BottomSheetInfoImpl();
+  // firebase messaging
+  sl.registerLazySingleton<FirebaseMessaging>(() {
+    return FirebaseMessaging.instance;
   });
 
-  // dialog info
-  sl.registerLazySingleton<DialogInfo>(() {
-    return DialogInfoImpl();
-  });
-
-  // toast info
-  sl.registerLazySingleton<ToastInfo>(() {
-    return ToastInfoImpl();
-  });
-
-  // date picker info
-  sl.registerLazySingleton<DatePickerInfo>(() {
-    return DatePickerInfoImpl();
-  });
-
-  // network info
-  sl.registerLazySingleton<NetworkInfo>(() {
-    return NetworkInfoImpl(
-      connectivity: sl(),
-    );
-  });
-
-  // FirebaseAnalyticsObserverInfo
-  sl.registerLazySingleton<FirebaseAnalyticsObserverInfo>(
-    () => FirebaseAnalyticsObserverInfoImpl(
-      analytics: sl(),
-    ),
-  );
-
-  sl.registerLazySingleton<FirebaseCrashlyticsCore>(() {
-    return FirebaseCrashlyticsCoreImpl();
-  });
-
-  // image picker info
-  sl.registerLazySingleton<LocalPickerInfo>(() {
-    return LocalPickerInfoImpl(
-      imagePicker: sl(),
-    );
-  });
-
-  // directory info
-  sl.registerLazySingleton<DirectoryInfo>(() {
-    return const DirectoryInfoImpl();
-  });
-
-  // image compress info
-  sl.registerLazySingleton<ImageCompressInfo>(() {
-    return ImageCompressInfoImpl(
-      directoryInfo: sl<DirectoryInfo>(),
-    );
+  // local notification
+  sl.registerLazySingleton<FlutterLocalNotificationsPlugin>(() {
+    return FlutterLocalNotificationsPlugin();
   });
 }
 
@@ -245,6 +189,7 @@ Future<void> _auth() async {
     return AuthRemoteDataSourceImpl(
       firebaseAuth: sl(),
       firebaseFirestore: sl(),
+      firebaseMessagingInfo: sl(),
     );
   });
   sl.registerLazySingleton<ConfigLocalDataSource>(() {

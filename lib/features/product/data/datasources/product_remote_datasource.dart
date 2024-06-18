@@ -342,6 +342,8 @@ class ProductRemoteDataSourceImpl implements ProductRemoteDataSource {
     } catch (error) {
       Logger.error('submitNewProduct error $error');
 
+      // TODO: If error upload image, delete created product
+
       rethrow;
     }
   }
@@ -393,8 +395,8 @@ class ProductRemoteDataSourceImpl implements ProductRemoteDataSource {
       // QUERY START
       Query<Map<String, dynamic>> query;
 
-      // filter by user id
-      query = newProductsCollection.where('user_id', isEqualTo: userId);
+      // filter by creator id
+      query = newProductsCollection.where('creator_id', isEqualTo: userId);
 
       // add limit
       query = query.limit(limit);

@@ -4,7 +4,7 @@ abstract class FirebaseAnalyticsObserverInfo {
   FirebaseAnalyticsObserver get analyticsObserver;
   void createLogEvent({
     required String name,
-    required Map<String, dynamic> parameters,
+    required Map<String, Object> parameters,
   });
 }
 
@@ -24,7 +24,7 @@ class FirebaseAnalyticsObserverInfoImpl
   @override
   void createLogEvent({
     required String name,
-    required Map<String, dynamic> parameters,
+    required Map<String, Object> parameters,
   }) {
     analytics.logEvent(
       name: name,

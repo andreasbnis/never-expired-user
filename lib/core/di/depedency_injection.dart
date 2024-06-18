@@ -1,0 +1,89 @@
+import '../../service_locator.dart';
+import '../networks/network_info.dart';
+import '../notifications/firebase_messaging_info.dart';
+import '../notifications/local_notification_info.dart';
+import '../observers/firebase_analytics_observer_info.dart';
+import '../observers/firebase_crashlytics_core.dart';
+import '../utils/bottom_sheet_info.dart';
+import '../utils/date_picker_info.dart';
+import '../utils/dialog_info.dart';
+import '../utils/directory_info.dart';
+import '../utils/image_compress_info.dart';
+import '../utils/local_picker_info.dart';
+import '../utils/toast_info.dart';
+
+class CoreDI {
+  static Future<void> init() async {
+    // bottom sheet
+    sl.registerLazySingleton<BottomSheetInfo>(() {
+      return BottomSheetInfoImpl();
+    });
+
+    // dialog info
+    sl.registerLazySingleton<DialogInfo>(() {
+      return DialogInfoImpl();
+    });
+
+    // toast info
+    sl.registerLazySingleton<ToastInfo>(() {
+      return ToastInfoImpl();
+    });
+
+    // date picker info
+    sl.registerLazySingleton<DatePickerInfo>(() {
+      return DatePickerInfoImpl();
+    });
+
+    // network info
+    sl.registerLazySingleton<NetworkInfo>(() {
+      return NetworkInfoImpl(
+        connectivity: sl(),
+      );
+    });
+
+    // FirebaseAnalyticsObserverInfo
+    sl.registerLazySingleton<FirebaseAnalyticsObserverInfo>(
+      () => FirebaseAnalyticsObserverInfoImpl(
+        analytics: sl(),
+      ),
+    );
+
+    sl.registerLazySingleton<FirebaseCrashlyticsCore>(() {
+      return FirebaseCrashlyticsCoreImpl();
+    });
+
+    // image picker info
+    sl.registerLazySingleton<LocalPickerInfo>(() {
+      return LocalPickerInfoImpl(
+        imagePicker: sl(),
+      );
+    });
+
+    // directory info
+    sl.registerLazySingleton<DirectoryInfo>(() {
+      return const DirectoryInfoImpl();
+    });
+
+    // image compress info
+    sl.registerLazySingleton<ImageCompressInfo>(() {
+      return ImageCompressInfoImpl(
+        directoryInfo: sl(),
+      );
+    });
+
+    // firebase messaging info
+    sl.registerLazySingleton<FirebaseMessagingInfo>(() {
+      return FirebaseMessagingInfoImpl(
+        firebaseMessaging: sl(),
+        localNotificationInfo: sl(),
+      );
+    });
+
+    // local notification info
+    sl.registerLazySingleton<LocalNotificationInfo>(() {
+      return LocalNotificationInfoImpl(
+        flutterLocalNotificationsPlugin: sl(),
+      );
+    });
+  }
+}
