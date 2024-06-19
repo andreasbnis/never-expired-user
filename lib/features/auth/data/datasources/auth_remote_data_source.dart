@@ -112,7 +112,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
 
       // save user data
       await firebaseFirestore.collection('users').doc(user.uid).set({
-        'name': name,
+        'name': name.toLowerCase(),
         'email': email,
         'roles': {
           'admin': false,

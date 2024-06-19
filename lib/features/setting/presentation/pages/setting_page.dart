@@ -12,6 +12,7 @@ import '../../../../shared/configs/text_style_config.dart';
 import '../../../../shared/configs/toast_type_parsing.dart';
 import '../../../../shared/extensions/context_parsing.dart';
 import '../../../../shared/extensions/object_parsing.dart';
+import '../../../../shared/extensions/string_parsing.dart';
 import '../../../../shared/widgets/app_bars/app_bar_widget.dart';
 import '../../../../shared/widgets/dialogs/confirmation_dialog_widget.dart';
 import '../../../../shared/widgets/dialogs/error_dialog_widget.dart';
@@ -81,7 +82,7 @@ class _SettingsPageState extends State<SettingsPage> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          state.user.name ?? '',
+                          state.user.name?.toCapitalize() ?? '',
                           style: TextStyleConfig.title2,
                         ),
                         const SizedBox(
