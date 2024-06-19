@@ -106,14 +106,14 @@ extension DynamicParsing on dynamic {
   /// Example: "100"
   ///
   /// Return: 100.0
-  double get dynamicToDouble {
+  double? get dynamicToDouble {
     try {
       Logger.info('dynamicToDouble $this type $runtimeType');
 
       double? result;
 
       if (this is String) {
-        result = double.parse(this);
+        result = double.tryParse(this);
       } else if (this is int) {
         result = (this as int).toDouble();
       } else if (this is double) {
@@ -122,11 +122,11 @@ extension DynamicParsing on dynamic {
 
       Logger.success('dynamicToDouble result $result');
 
-      return result ?? 0.0;
+      return result;
     } catch (e) {
       Logger.error('dynamicToDouble error $e');
 
-      return 0.0;
+      return null;
     }
   }
 }

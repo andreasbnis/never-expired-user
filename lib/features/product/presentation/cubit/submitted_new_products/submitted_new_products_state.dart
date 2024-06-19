@@ -13,13 +13,21 @@ class SubmittedNewProductsLoading extends SubmittedNewProductsState {}
 
 class SubmittedNewProductsLoaded extends SubmittedNewProductsState {
   final List<ProductModel> products;
+  final int limit;
+  final String? lastProductId;
 
   const SubmittedNewProductsLoaded({
     required this.products,
+    required this.limit,
+    this.lastProductId,
   });
 
   @override
-  List<Object?> get props => [products];
+  List<Object?> get props => [
+        products,
+        limit,
+        lastProductId,
+      ];
 }
 
 class SubmittedNewProductsError extends SubmittedNewProductsState {

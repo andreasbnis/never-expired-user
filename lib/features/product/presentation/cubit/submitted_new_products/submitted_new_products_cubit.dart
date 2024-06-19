@@ -13,32 +13,9 @@ class SubmittedNewProductsCubit extends Cubit<SubmittedNewProductsState> {
     required this.getSubmittedNewProductsUseCase,
   }) : super(SubmittedNewProductsInitial());
 
-  Future<void> getSubmittedNewProductsList({
-    required int limit,
-    String? startFromId,
-    String? status,
-  }) async {
-    try {
-      emit(SubmittedNewProductsLoading());
+  int limit = 15;
 
-      final result = await getSubmittedNewProductsUseCase(
-        GetSubmittedNewProductsParams(
-          limit: limit,
-          startFromId: startFromId,
-          status: status,
-        ),
-      );
-
-      emit(SubmittedNewProductsLoaded(
-        products: result,
-      ));
-    } catch (error) {
-      emit(SubmittedNewProductsError(error: error));
-    }
-  }
-
-  Future<void> reloadGetSubmittedNewProductsList({
-    required int limit,
+  Future<void> init({
     String? startFromId,
     String? status,
   }) async {
@@ -48,12 +25,7 @@ class SubmittedNewProductsCubit extends Cubit<SubmittedNewProductsState> {
         return;
       }
 
-      if (state is! SubmittedNewProductsLoaded) {
-        // if last state is not loaded, then emit loading
-        emit(SubmittedNewProductsLoading());
-      }
-
-      final result = await getSubmittedNewProductsUseCase(
+      final products = await getSubmittedNewProductsUseCase(
         GetSubmittedNewProductsParams(
           limit: limit,
           startFromId: startFromId,
@@ -62,10 +34,35 @@ class SubmittedNewProductsCubit extends Cubit<SubmittedNewProductsState> {
       );
 
       emit(SubmittedNewProductsLoaded(
-        products: result,
+        products: products,
+        lastProductId: products.isEmpty ? null : products.last.id,
+        limit: limit,
       ));
     } catch (error) {
-      emit(SubmittedNewProductsError(error: error));
+      emit(SubmittedNewProductsError(
+        error: error,
+      ));
     }
+  }
+
+  Future<List<ProductModel>> loadMore({
+    String? lastProductId,
+  }) async {
+    try {
+      final products = await getSubmittedNewProductsUseCase(
+        GetSubmittedNewProductsParams(
+          limit: limit,
+          startFromId: lastProductId,
+        ),
+      );
+
+      return products;
+    } catch (_) {
+      rethrow;
+    }
+  }
+
+  void setState(SubmittedNewProductsState state) {
+    emit(state);
   }
 }

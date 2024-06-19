@@ -1,7 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 import '../../../../shared/extensions/dynamic_parsing.dart';
-import '../../../../shared/extensions/submit_product_status_parsing.dart';
 import '../../domain/entities/product_entity.dart';
 import 'category_model.dart';
 import 'location_model.dart';
@@ -25,17 +24,6 @@ class ProductModel extends ProductEntity {
     super.expiryDate,
     super.submitStatus,
   });
-
-  bool get isGlobalProduct {
-    // assume if submit status is null or empty, it is not live products
-    if (submitStatus == null || submitStatus!.isEmpty) {
-      return true;
-    }
-
-    final status = SubmitProductStatusParsing.parse(submitStatus);
-    // assume if submit status is pending, it is not live products
-    return status != SubmitProductStatus.pending;
-  }
 
   factory ProductModel.fromJson(
     Map<String, dynamic> json, {

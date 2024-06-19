@@ -183,5 +183,10 @@
     "deleteProductBecauseQuantityLessThanOne": "The quantity you enter is less than 1, then the product will be permanently deleted",
     "cannotStartWithZero": "Cannot start with zero",
     "refreshTheProducts": "Refresh the products to see new product",
-    "pleaseTypeSomething": "Please type something"
+    "pleaseTypeSomething": "Please type something",
+    "allDataHaveBeenLoaded": "All data have been loaded",
+    "loadFailed": "Load failed",
+    "releaseToLoadMore": "Release to load more",
+    "pullUpLoad": "Pull up load",
+    "refreshCompleted": "Refresh completed"
 }

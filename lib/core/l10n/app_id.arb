@@ -183,5 +183,10 @@
     "deleteProductBecauseQuantityLessThanOne": "Kuantitas yang anda inputkan kurang dari 1, maka produk akan dihapus permanen",
     "cannotStartWithZero": "Tidak bisa dimulai dengan 0",
     "refreshTheProducts": "Refresh produk untuk melihat produk terbaru",
-    "pleaseTypeSomething": "Silakan ketik sesuatu"
+    "pleaseTypeSomething": "Silakan ketik sesuatu",
+    "allDataHaveBeenLoaded": "Semua data telah dimuat",
+    "loadFailed": "Pemuatan gagal",
+    "releaseToLoadMore": "Lepaskan untuk memuat lebih banyak",
+    "pullUpLoad": "Tarik memuat",
+    "refreshCompleted": "Penyegaran selesai"
 }

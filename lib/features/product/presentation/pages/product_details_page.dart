@@ -74,13 +74,11 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
         context: context,
         title: context.locale.productDetails,
         actions: [
-          if (widget.params?.product?.isGlobalProduct == true) ...[
-            // show add button
-            IconButton(
-              onPressed: _onAdd,
-              icon: const Icon(Icons.add),
-            ),
-          ]
+          // show add button
+          IconButton(
+            onPressed: _onAdd,
+            icon: const Icon(Icons.add),
+          ),
         ],
       ),
       body: SingleChildScrollView(
@@ -140,6 +138,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                 ),
                 ProductDetailWidget(
                   product: widget.params!.product!,
+                  isGlobalProduct: true,
                 ),
               ],
             ],

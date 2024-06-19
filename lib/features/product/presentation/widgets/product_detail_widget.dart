@@ -14,10 +14,12 @@ import 'item_detail.dart';
 
 class ProductDetailWidget extends StatefulWidget {
   final ProductModel product;
+  final bool isGlobalProduct;
 
   const ProductDetailWidget({
     super.key,
     required this.product,
+    required this.isGlobalProduct,
   });
 
   @override
@@ -78,7 +80,7 @@ class _ProductDetailWidgetState extends State<ProductDetailWidget> {
             title: context.locale.weightPerItem,
             value: "${_product.weightPerUnit ?? "-"} ${_product.unit ?? ""}",
           ),
-          if (_product.isGlobalProduct == true) ...[
+          if (widget.isGlobalProduct) ...[
             ProductItemDetailWidget(
               title: context.locale.location,
               value: _product.location?.location,

@@ -127,10 +127,10 @@ class _HomePageState extends State<HomePage> {
                       enablePullUp: true,
                       enablePullDown: true,
                       onRefresh: _onRefresh,
-                      header: const ClassicHeader(
+                      header: ClassicHeader(
                         height: 30,
-                        refreshingText: 'Loading',
-                        refreshingIcon: SizedBox(
+                        refreshingText: context.locale.loading,
+                        refreshingIcon: const SizedBox(
                           width: 20,
                           height: 20,
                           child: CircularProgressIndicator(
@@ -138,11 +138,11 @@ class _HomePageState extends State<HomePage> {
                             valueColor: AlwaysStoppedAnimation(Colors.grey),
                           ),
                         ),
-                        completeIcon: Icon(
+                        completeIcon: const Icon(
                           Icons.done,
                           color: Colors.grey,
                         ),
-                        completeText: 'Refresh Completed',
+                        completeText: context.locale.refreshCompleted,
                       ),
                       onLoading: _onLoadMoreMyProducts,
                       footer: ClassicFooter(
@@ -151,11 +151,11 @@ class _HomePageState extends State<HomePage> {
                           _refreshController.requestLoading();
                         },
                         height: 30,
-                        failedText: 'Load Failed!',
-                        canLoadingText: 'release to load more',
-                        // noDataText: AppLocalizations.of(context)!.allDataHaveBeenLoaded,
-                        idleText: 'pull up load',
-                        loadingText: 'Loading...',
+                        failedText: '${context.locale.loadFailed}!',
+                        canLoadingText: context.locale.releaseToLoadMore,
+                        noDataText: context.locale.allDataHaveBeenLoaded,
+                        idleText: context.locale.pullUpLoad,
+                        loadingText: '${context.locale.loading}...',
                         loadingIcon: const SizedBox(
                           width: 20,
                           height: 20,

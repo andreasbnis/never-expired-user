@@ -145,6 +145,7 @@ class _NewProductDetailsPageState extends State<NewProductDetailsPage> {
                 ),
                 ProductDetailWidget(
                   product: widget.params!.product!,
+                  isGlobalProduct: false,
                 ),
               ],
               Padding(
