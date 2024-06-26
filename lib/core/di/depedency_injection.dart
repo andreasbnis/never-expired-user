@@ -10,6 +10,7 @@ import '../utils/dialog_info.dart';
 import '../utils/directory_info.dart';
 import '../utils/image_compress_info.dart';
 import '../utils/local_picker_info.dart';
+import '../utils/open_app_info.dart';
 import '../utils/toast_info.dart';
 
 class CoreDI {
@@ -84,6 +85,11 @@ class CoreDI {
       return LocalNotificationInfoImpl(
         flutterLocalNotificationsPlugin: sl(),
       );
+    });
+
+    // open app info
+    sl.registerLazySingleton<OpenAppInfo>(() {
+      return const OpenAppInfoImpl();
     });
   }
 }

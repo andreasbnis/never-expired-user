@@ -14,6 +14,7 @@ import '../../../../shared/configs/toast_type_parsing.dart';
 import '../../../../shared/extensions/context_parsing.dart';
 import '../../../../shared/extensions/object_parsing.dart';
 import '../../../../shared/widgets/logo/app_logo_widget.dart';
+import '../../../ads/presentation/cubit/ads/ads_cubit.dart';
 import '../../../locale/presentation/cubit/locale/locale_cubit.dart';
 import '../../domain/usecases/check_sign_in_status_use_case.dart';
 import '../cubit/yaml/yaml_cubit.dart';
@@ -47,6 +48,9 @@ class _SplashPageState extends State<SplashPage> {
 
         // init firebase messaging info
         sl<FirebaseMessagingInfo>().init(),
+
+        // get ads
+        BlocProvider.of<AdsCubit>(context).getAds(),
       ]);
 
       // check login status

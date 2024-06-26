@@ -10,6 +10,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'core/di/depedency_injection.dart';
+import 'features/ads/di/depedency_injection.dart';
 import 'features/auth/data/datasources/auth_remote_data_source.dart';
 import 'features/auth/data/datasources/config_local_datasource.dart';
 import 'features/auth/data/repositories/auth_repository_impl.dart';
@@ -90,6 +91,8 @@ Future<void> init() async {
   await _searchProducts();
 
   await _setting();
+
+  AdsDI.init();
 }
 
 Future<void> _extnernal() async {

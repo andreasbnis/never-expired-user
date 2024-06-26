@@ -9,6 +9,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'core/observers/bloc_observer_info.dart';
 import 'core/observers/firebase_crashlytics_core.dart';
 import 'core/routers/router_info.dart';
+import 'features/ads/presentation/cubit/ads/ads_cubit.dart';
 import 'features/auth/presentation/cubit/yaml/yaml_cubit.dart';
 import 'features/home/presentation/cubit/my_products_filter/my_products_filter_cubit.dart';
 import 'features/locale/presentation/cubit/locale/locale_cubit.dart';
@@ -92,6 +93,9 @@ class MainApp extends StatelessWidget {
         ),
         BlocProvider(
           create: (context) => di.sl<ProfileCubit>(),
+        ),
+        BlocProvider(
+          create: (context) => di.sl<AdsCubit>(),
         ),
       ],
       child: BlocBuilder<LocaleCubit, LocaleState>(

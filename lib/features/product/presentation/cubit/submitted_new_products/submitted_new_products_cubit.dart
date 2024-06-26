@@ -15,7 +15,11 @@ class SubmittedNewProductsCubit extends Cubit<SubmittedNewProductsState> {
 
   int limit = 15;
 
-  Future<void> init({
+  void init() {
+    emit(SubmittedNewProductsInitial());
+  }
+
+  Future<void> getSubmittedNewProducts({
     String? startFromId,
     String? status,
   }) async {

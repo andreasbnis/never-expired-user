@@ -46,7 +46,8 @@ class _HistorySubmitNewProductPageState
   }
 
   Future<void> _onGetSubmittedNewProducts() async {
-    await BlocProvider.of<SubmittedNewProductsCubit>(context).init();
+    await BlocProvider.of<SubmittedNewProductsCubit>(context)
+        .getSubmittedNewProducts();
   }
 
   @override

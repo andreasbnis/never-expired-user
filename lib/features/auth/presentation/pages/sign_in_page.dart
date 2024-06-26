@@ -13,6 +13,8 @@ import '../../../../shared/widgets/box_shadow/box_shadows.dart';
 import '../../../../shared/widgets/buttons/normal_text_button_widget.dart';
 import '../../../../shared/widgets/dialogs/error_dialog_widget.dart';
 import '../../../../shared/widgets/forms/text_form_field_widget.dart';
+import '../../../ads/data/datasources/ads_key_config.dart';
+import '../../../ads/presentation/pages/ads_page.dart';
 import '../../domain/usecases/sign_in_use_case.dart';
 import '../widgets/auth_app_bar_widget.dart';
 
@@ -204,8 +206,7 @@ class _SignInPageState extends State<SignInPage> {
         ),
       );
 
-      // go to main page
-      context.goNamed(RouteConfig.main.name);
+      _onSuccessSignIn();
     } catch (error) {
       // show error dialog
       context.showDialog(
@@ -221,6 +222,22 @@ class _SignInPageState extends State<SignInPage> {
       // close  fullscreen loading
       context.hideFullScreenLoading;
     }
+  }
+
+  Future<void> _onSuccessSignIn() async {
+    // show ads
+    await Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (context) => AdsPage(
+          params: AdsPageParams(
+            adsKey: AdsKeyConfig.afterSignIn,
+          ),
+        ),
+      ),
+    );
+
+    // go to main page
+    context.goNamed(RouteConfig.main.name);
   }
 
   void _onSignUp() {

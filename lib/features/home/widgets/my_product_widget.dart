@@ -9,6 +9,8 @@ import '../../../shared/extensions/object_parsing.dart';
 import '../../../shared/widgets/loadings/products_loading_widget.dart';
 import '../../../shared/widgets/states/state_empty_widget.dart';
 import '../../../shared/widgets/states/state_error_widget.dart';
+import '../../ads/data/datasources/ads_key_config.dart';
+import '../../ads/presentation/pages/ads_page.dart';
 import '../../product/data/models/product_model.dart';
 import '../../product/presentation/cubit/my_products/my_products_cubit.dart';
 import '../../product/presentation/pages/product_details_page.dart';
@@ -82,7 +84,18 @@ class MyProductWidget extends StatelessWidget {
   void _onProductDetails({
     required BuildContext context,
     required ProductModel product,
-  }) {
+  }) async {
+    // show ads
+    await Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (context) => AdsPage(
+          params: AdsPageParams(
+            adsKey: AdsKeyConfig.openingMyProduct,
+          ),
+        ),
+      ),
+    );
+
     // go to product details
     context.goNamed(
       RouteConfig.productDetails.name,

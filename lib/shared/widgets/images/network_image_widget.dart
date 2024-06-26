@@ -9,6 +9,7 @@ class NetworkImageWidget extends StatelessWidget {
   final BoxFit? fit;
   final BorderRadius? borderRadius;
   final BoxShape? shape;
+  final Function()? onTap;
 
   const NetworkImageWidget({
     super.key,
@@ -17,54 +18,61 @@ class NetworkImageWidget extends StatelessWidget {
     this.fit,
     this.borderRadius,
     this.shape,
+    this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
     if (imageUrl == null) {
-      return PlaceholderImageWidget(
-        size: size,
-        fit: fit,
-        borderRadius: borderRadius,
-        shape: shape,
+      return GestureDetector(
+        onTap: onTap,
+        child: PlaceholderImageWidget(
+          size: size,
+          fit: fit,
+          borderRadius: borderRadius,
+          shape: shape,
+        ),
       );
     }
 
-    return CachedNetworkImage(
-      imageUrl: imageUrl!,
-      fit: fit,
-      width: size?.width,
-      height: size?.height,
-      imageBuilder: (context, imageProvider) {
-        return Container(
-          width: size?.width,
-          height: size?.height,
-          decoration: BoxDecoration(
-            borderRadius: borderRadius,
-            shape: shape ?? BoxShape.rectangle,
-            image: DecorationImage(
-              image: imageProvider,
-              fit: fit,
+    return GestureDetector(
+      onTap: onTap,
+      child: CachedNetworkImage(
+        imageUrl: imageUrl!,
+        fit: fit,
+        width: size?.width,
+        height: size?.height,
+        imageBuilder: (context, imageProvider) {
+          return Container(
+            width: size?.width,
+            height: size?.height,
+            decoration: BoxDecoration(
+              borderRadius: borderRadius,
+              shape: shape ?? BoxShape.rectangle,
+              image: DecorationImage(
+                image: imageProvider,
+                fit: fit,
+              ),
             ),
-          ),
-        );
-      },
-      placeholder: (context, url) {
-        return PlaceholderImageWidget(
-          size: size,
-          fit: fit,
-          borderRadius: borderRadius,
-          shape: shape,
-        );
-      },
-      errorWidget: (context, url, error) {
-        return PlaceholderImageWidget(
-          size: size,
-          fit: fit,
-          borderRadius: borderRadius,
-          shape: shape,
-        );
-      },
+          );
+        },
+        placeholder: (context, url) {
+          return PlaceholderImageWidget(
+            size: size,
+            fit: fit,
+            borderRadius: borderRadius,
+            shape: shape,
+          );
+        },
+        errorWidget: (context, url, error) {
+          return PlaceholderImageWidget(
+            size: size,
+            fit: fit,
+            borderRadius: borderRadius,
+            shape: shape,
+          );
+        },
+      ),
     );
   }
 }
