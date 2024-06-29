@@ -1,4 +1,3 @@
-import 'package:expiring_products_user/features/product/presentation/cubit/submitted_new_products/submitted_new_products_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -19,7 +18,9 @@ import '../../../../shared/widgets/dialogs/confirmation_dialog_widget.dart';
 import '../../../../shared/widgets/dialogs/error_dialog_widget.dart';
 import '../../../auth/domain/usecases/sign_out_use_case.dart';
 import '../../../main/presentation/cubit/bottom_navigation/bottom_navigation_cubit.dart';
+import '../../../notification/presentation/cubit/notifications/notifications_cubit.dart';
 import '../../../product/presentation/cubit/my_products/my_products_cubit.dart';
+import '../../../product/presentation/cubit/submitted_new_products/submitted_new_products_cubit.dart';
 import '../cubit/profile/profile_cubit.dart';
 import '../widgets/profile_loading_widget.dart';
 import '../widgets/setting_item_widget.dart';
@@ -185,7 +186,7 @@ class _SettingsPageState extends State<SettingsPage> {
       BlocProvider.of<BottomNavigationCubit>(context).init();
       BlocProvider.of<MyProductsCubit>(context).init();
       BlocProvider.of<SubmittedNewProductsCubit>(context).init();
-      // TODO: Init notifications
+      BlocProvider.of<NotificationsCubit>(context).init();
 
       // navigate to splash page
       context.goNamed(RouteConfig.splash.name);

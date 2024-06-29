@@ -34,6 +34,7 @@ import 'features/locale/domain/usecases/get_locale_usecase.dart';
 import 'features/locale/domain/usecases/set_locale_usecase.dart';
 import 'features/locale/presentation/cubit/locale/locale_cubit.dart';
 import 'features/main/presentation/cubit/bottom_navigation/bottom_navigation_cubit.dart';
+import 'features/notification/di/depedency_injection.dart';
 import 'features/product/data/datasources/category_remote_datasource.dart';
 import 'features/product/data/datasources/location_remote_datasource.dart';
 import 'features/product/data/datasources/product_remote_datasource.dart';
@@ -93,6 +94,8 @@ Future<void> init() async {
   await _setting();
 
   AdsDI.init();
+
+  NotificationDI.init();
 }
 
 Future<void> _extnernal() async {
