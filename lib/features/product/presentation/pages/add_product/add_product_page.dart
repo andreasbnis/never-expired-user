@@ -249,10 +249,6 @@ class __BodyState extends State<_Body> {
             }
             break;
           case AddProductType.add:
-            if (state.networkFrontImageUrl == null ||
-                state.networkBackImageUrl == null) {
-              return;
-            }
             break;
         }
 

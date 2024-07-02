@@ -102,6 +102,10 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                       children: _images.map((image) {
                         return NetworkImageWidget(
                           imageUrl: image,
+                          size: Size(
+                            context.width,
+                            context.width,
+                          ),
                           fit: BoxFit.cover,
                         );
                       }).toList(),
@@ -132,15 +136,23 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                   ],
                 ),
               ),
-              if (widget.params?.product != null) ...[
-                const SizedBox(
-                  height: 16,
+            ] else ...[
+              NetworkImageWidget(
+                size: Size(
+                  context.width,
+                  context.width,
                 ),
-                ProductDetailWidget(
-                  product: widget.params!.product!,
-                  isGlobalProduct: true,
-                ),
-              ],
+                fit: BoxFit.cover,
+              ),
+            ],
+            if (widget.params?.product != null) ...[
+              const SizedBox(
+                height: 16,
+              ),
+              ProductDetailWidget(
+                product: widget.params!.product!,
+                isGlobalProduct: true,
+              ),
             ],
             SizedBox(
               height: SizeConfig.bottomPadding,
