@@ -1,0 +1,479 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Indonesian (`id`).
+class AppLocalizationsId extends AppLocalizations {
+  AppLocalizationsId([String locale = 'id']) : super(locale);
+
+  @override
+  String get onboardingItemFirstTitle =>
+      'Catat tanggal kadaluwarsa produk Anda';
+
+  @override
+  String get onboardingItemFirstDescription =>
+      'Anda dapat mencatat tanggal kadaluwarsa produk Anda dan mendapatkan notifikasi kapan kadaluwarsanya.';
+
+  @override
+  String get onboardingItemSecondTitle =>
+      'Kelompokkan produk Anda dengan mudah';
+
+  @override
+  String get onboardingItemSecondDescription =>
+      'Anda dapat mengelompokkan produk Anda berdasarkan kategori dan mengaksesnya dengan mudah.';
+
+  @override
+  String get onboardingItemThirdTitle => 'Dapatkan notifikasi kadaluwarsa';
+
+  @override
+  String get onboardingItemThirdDescription =>
+      'Anda bisa mendapatkan notifikasi ketika produk Anda kedaluwarsa.';
+
+  @override
+  String get next => 'Selanjutnya';
+
+  @override
+  String get signUp => 'Daftar';
+
+  @override
+  String get iHaveAnAccount => 'Saya sudah memiliki akun';
+
+  @override
+  String get name => 'Nama';
+
+  @override
+  String get namePlaceholder => 'Masukkan nama Anda';
+
+  @override
+  String get email => 'Email';
+
+  @override
+  String get emailPlaceholder => 'Masukkan email Anda';
+
+  @override
+  String get password => 'Kata Sandi';
+
+  @override
+  String get passwordPlaceholder => 'Masukkan kata sandi Anda';
+
+  @override
+  String get confirmPassword => 'Konfirmasi Kata Sandi';
+
+  @override
+  String get confirmPasswordPlaceholder => 'Konfirmasi kata sandi Anda';
+
+  @override
+  String get bySigningUp => 'Dengan mandaftar';
+
+  @override
+  String get youAgreeToThe => 'Kamu setuju dengan';
+
+  @override
+  String get agreeAndSignUp => 'Setuju dan Daftar';
+
+  @override
+  String get confirm => 'Konfirmasi';
+
+  @override
+  String get cancel => 'Batal';
+
+  @override
+  String get cannotBeEmpty => 'Tidak boleh kosong';
+
+  @override
+  String get invalidEmail => 'Email tidak valid';
+
+  @override
+  String get passwordsMustBe6Characters => 'Kata sandi minimal 6 karakter';
+
+  @override
+  String get passwordMustContainLetter => 'Kata sandi harus mengandung huruf';
+
+  @override
+  String get passwordMustContainNumber => 'Kata sandi harus mengandung angka';
+
+  @override
+  String get passwordsDoNotMatch => 'Kata sandi tidak cocok';
+
+  @override
+  String get signUpSuccess => 'Pendaftaran berhasil';
+
+  @override
+  String get signUpError => 'Pendaftaran gagal';
+
+  @override
+  String get checkEmailConfirmation =>
+      'Silakan cek email Anda untuk konfirmasi';
+
+  @override
+  String get signIn => 'Masuk';
+
+  @override
+  String get canNotSignIn => 'Tidak bisa masuk';
+
+  @override
+  String get iDontHaveAnAccount => 'Saya tidak memiliki akun';
+
+  @override
+  String get signInSuccess => 'Berhasil masuk';
+
+  @override
+  String get signInError => 'Gagal masuk';
+
+  @override
+  String get resetPassword => 'Atur ulang kata sandi';
+
+  @override
+  String get sendResetPasswordEmail => 'Kirim email atur ulang';
+
+  @override
+  String get resetPasswordLinkSentSuccess =>
+      'Tautan atur ulang kata sandi terkirim';
+
+  @override
+  String get resetPasswordLinkSentError =>
+      'Tautan atur ulang kata sandi gagal dikirim';
+
+  @override
+  String get changePassword => 'Ubah kata sandi';
+
+  @override
+  String get changePasswordSuccess => 'Kata sandi berhasil diubah';
+
+  @override
+  String get changePasswordError => 'Kata sandi gagal diubah';
+
+  @override
+  String get dataNotFound => 'Data tidak ditemukan';
+
+  @override
+  String get ifDataExistWillShowHere =>
+      'Jika data tersedia akan ditampilkan di sini';
+
+  @override
+  String get somethingWentWrong => 'Ada yang salah';
+
+  @override
+  String get pleaseTryAgainLater => 'Silakan coba lagi nanti';
+
+  @override
+  String productNotFound(String productName) {
+    return '$productName tidak ditemukan';
+  }
+
+  @override
+  String get notFound => 'Tidak ditemukan';
+
+  @override
+  String get product => 'Produk';
+
+  @override
+  String get checkingProduct => 'Memeriksa produk';
+
+  @override
+  String get scanProduct => 'Scan Produk';
+
+  @override
+  String get addNewProduct => 'Tambah produk baru';
+
+  @override
+  String get addProduct => 'Tambah produk';
+
+  @override
+  String get photos => 'Foto';
+
+  @override
+  String get details => 'Detail';
+
+  @override
+  String get quantityAndExpirationDate => 'Jumlah dan Tanggal Kedaluwarsa';
+
+  @override
+  String get reviewAndConfirmation => 'Tinjauan dan Konfirmasi';
+
+  @override
+  String get saveData => 'Simpan data';
+
+  @override
+  String get back => 'Kembali';
+
+  @override
+  String areYouSureWantSave(String item) {
+    return 'Apakah Anda yakin ingin menyimpan $item ini';
+  }
+
+  @override
+  String get makeSureDataIsCorrect => 'Pastikan data Anda sudah benar';
+
+  @override
+  String get submit => 'Kirim';
+
+  @override
+  String get areYouSureWantBack =>
+      'Apakah Anda yakin ingin menutup halaman ini';
+
+  @override
+  String get allYourFilledDataWillBeLose =>
+      'Semua data yang Anda isi akan hilang';
+
+  @override
+  String get successSubmitNewProduct => 'Berhasil mengirimkan produk baru';
+
+  @override
+  String get weWillReviewYourProduct =>
+      'Produk yang kamu tambahkan akan segera kami review';
+
+  @override
+  String failed(String item) {
+    return 'Gagal $item';
+  }
+
+  @override
+  String get submitProduct => 'menambahkan produk';
+
+  @override
+  String get frontPhoto => 'Foto Depan';
+
+  @override
+  String get backPhoto => 'Foto Belakang';
+
+  @override
+  String get addNewPhoto => 'Tambah foto baru';
+
+  @override
+  String get selectPhotoFrom => 'Pilih sumber gambar';
+
+  @override
+  String get camera => 'Kamera';
+
+  @override
+  String get gallery => 'Gallery';
+
+  @override
+  String get barcodeNumber => 'Nomor barcode';
+
+  @override
+  String get inputBarcodeNumber => 'Masukkan nomor barcode';
+
+  @override
+  String get category => 'Kategori';
+
+  @override
+  String get selectCategory => 'Pilih kategori';
+
+  @override
+  String get title => 'Judul';
+
+  @override
+  String get inputTitle => 'Masukkan judul';
+
+  @override
+  String get description => 'Deskripsi';
+
+  @override
+  String get inputDescription => 'Masukkan deskripsi';
+
+  @override
+  String get optional => 'Opsional';
+
+  @override
+  String get weightPerItem => 'Berat per produk';
+
+  @override
+  String get inputWeight => 'Input berat';
+
+  @override
+  String get weightUnit => 'Satuan berat';
+
+  @override
+  String get inputWeightUnit => 'Masukkan satuan';
+
+  @override
+  String get location => 'Lokasi';
+
+  @override
+  String get selectLocation => 'Pilih lokasi';
+
+  @override
+  String get quantity => 'Kuantitas';
+
+  @override
+  String get inputQuantity => 'Masukkan kuantitas';
+
+  @override
+  String get expirationDate => 'Tanggal kadaluwarsa';
+
+  @override
+  String get selectDate => 'Pilih tanggal';
+
+  @override
+  String get weekUnit => 'M';
+
+  @override
+  String get monthUnit => 'B';
+
+  @override
+  String get yearUnit => 'T';
+
+  @override
+  String get onlyNumber => 'hanya angka yang diperbolehkan';
+
+  @override
+  String get historySubmitNewProduct => 'Riwayat submit produk baru';
+
+  @override
+  String get productDetails => 'Detail Produk';
+
+  @override
+  String areYouSureWantDelete(String item) {
+    return 'Apakah Anda yakin ingin menghapus $item ini';
+  }
+
+  @override
+  String success(String item) {
+    return 'Berhasil $item';
+  }
+
+  @override
+  String get delete => 'mengahpus';
+
+  @override
+  String failedDelete(String item) {
+    return 'Gagal menghapus $item';
+  }
+
+  @override
+  String get afterDeletingThis =>
+      'Setelah menghapus ini, semua data pengguna akan dihapus secara permanen';
+
+  @override
+  String get settings => 'Pengaturan';
+
+  @override
+  String get notifications => 'Notifikasi';
+
+  @override
+  String get displays => 'Tampilan';
+
+  @override
+  String get logout => 'Keluar';
+
+  @override
+  String get areYouSureWantLogout => 'Apakah Anda yakin ingin keluar';
+
+  @override
+  String get youWillLogoutFromThisAccount => 'Anda akan keluar dari akun ini';
+
+  @override
+  String get productLocations => 'Lokasi produk';
+
+  @override
+  String get getProducts => 'mendapatkan produk';
+
+  @override
+  String get welcomeBack => 'Selamat datang kembali';
+
+  @override
+  String get searchProducts => 'Cari produk';
+
+  @override
+  String get reset => 'Atur ulang';
+
+  @override
+  String get apply => 'Terapkan';
+
+  @override
+  String get filter => 'Filter';
+
+  @override
+  String get sort => 'Urutkan';
+
+  @override
+  String get yourProducts => 'Produk kamu';
+
+  @override
+  String get status => 'Status';
+
+  @override
+  String get addProductLocation => 'Tambah lokasi produk';
+
+  @override
+  String get editProductLocation => 'Ganti lokasi produk';
+
+  @override
+  String get save => 'Simpan';
+
+  @override
+  String get inputLocation => 'Masukkan lokasi';
+
+  @override
+  String get displaySettings => 'Pengaturan Tampilan';
+
+  @override
+  String get language => 'Bahasa';
+
+  @override
+  String get localLanguage => 'Bahasa lokal';
+
+  @override
+  String get showLocalLanguageBasedOn =>
+      'Tampilkan bahasa berdasarkan bahasa lokal Anda';
+
+  @override
+  String get selectLanguage => 'Pilih Bahasa';
+
+  @override
+  String get changeLanguage => 'Ganti bahasa';
+
+  @override
+  String get loading => 'Memuat';
+
+  @override
+  String get all => 'Semua';
+
+  @override
+  String get latestUpdated => 'Terbaru diperbarui';
+
+  @override
+  String get soonest => 'Paling cepat';
+
+  @override
+  String get oldest => 'Terlama';
+
+  @override
+  String get editQuantity => 'Ganti Kuantitas';
+
+  @override
+  String get confirmChangeQuantity => 'Konfirmasi ganti kuantitas';
+
+  @override
+  String get deleteProductBecauseQuantityLessThanOne =>
+      'Kuantitas yang anda inputkan kurang dari 1, maka produk akan dihapus permanen';
+
+  @override
+  String get cannotStartWithZero => 'Tidak bisa dimulai dengan 0';
+
+  @override
+  String get refreshTheProducts =>
+      'Refresh produk untuk melihat produk terbaru';
+
+  @override
+  String get pleaseTypeSomething => 'Silakan ketik sesuatu';
+
+  @override
+  String get allDataHaveBeenLoaded => 'Semua data telah dimuat';
+
+  @override
+  String get loadFailed => 'Pemuatan gagal';
+
+  @override
+  String get releaseToLoadMore => 'Lepaskan untuk memuat lebih banyak';
+
+  @override
+  String get pullUpLoad => 'Tarik memuat';
+
+  @override
+  String get refreshCompleted => 'Penyegaran selesai';
+}

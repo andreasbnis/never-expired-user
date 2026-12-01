@@ -1,0 +1,1015 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_en.dart';
+import 'app_localizations_id.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppLocalizations
+/// returned by `AppLocalizations.of(context)`.
+///
+/// Applications need to include `AppLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'l10n/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppLocalizations.localizationsDelegates,
+///   supportedLocales: AppLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppLocalizations.supportedLocales
+/// property.
+abstract class AppLocalizations {
+  AppLocalizations(String locale)
+      : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppLocalizations? of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations);
+  }
+
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+    delegate,
+    GlobalMaterialLocalizations.delegate,
+    GlobalCupertinoLocalizations.delegate,
+    GlobalWidgetsLocalizations.delegate,
+  ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('en'),
+    Locale('id')
+  ];
+
+  /// No description provided for @onboardingItemFirstTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Note the expiration date of your products'**
+  String get onboardingItemFirstTitle;
+
+  /// No description provided for @onboardingItemFirstDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'You can note the expiration date of your products and get notifications when they expire.'**
+  String get onboardingItemFirstDescription;
+
+  /// No description provided for @onboardingItemSecondTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Group your products easily'**
+  String get onboardingItemSecondTitle;
+
+  /// No description provided for @onboardingItemSecondDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'You can group your products by category and easily access them.'**
+  String get onboardingItemSecondDescription;
+
+  /// No description provided for @onboardingItemThirdTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Get expired notifications'**
+  String get onboardingItemThirdTitle;
+
+  /// No description provided for @onboardingItemThirdDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'You can get notifications when your products expire.'**
+  String get onboardingItemThirdDescription;
+
+  /// No description provided for @next.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get next;
+
+  /// No description provided for @signUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign Up'**
+  String get signUp;
+
+  /// No description provided for @iHaveAnAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'I have an acount'**
+  String get iHaveAnAccount;
+
+  /// No description provided for @name.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get name;
+
+  /// No description provided for @namePlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your name'**
+  String get namePlaceholder;
+
+  /// No description provided for @email.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get email;
+
+  /// No description provided for @emailPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email'**
+  String get emailPlaceholder;
+
+  /// No description provided for @password.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get password;
+
+  /// No description provided for @passwordPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your password'**
+  String get passwordPlaceholder;
+
+  /// No description provided for @confirmPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm Password'**
+  String get confirmPassword;
+
+  /// No description provided for @confirmPasswordPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm your password'**
+  String get confirmPasswordPlaceholder;
+
+  /// No description provided for @bySigningUp.
+  ///
+  /// In en, this message translates to:
+  /// **'By signing up'**
+  String get bySigningUp;
+
+  /// No description provided for @youAgreeToThe.
+  ///
+  /// In en, this message translates to:
+  /// **'you agree to the'**
+  String get youAgreeToThe;
+
+  /// No description provided for @agreeAndSignUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Agree and Sign Up'**
+  String get agreeAndSignUp;
+
+  /// No description provided for @confirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get confirm;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @cannotBeEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot be empty'**
+  String get cannotBeEmpty;
+
+  /// No description provided for @invalidEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid email'**
+  String get invalidEmail;
+
+  /// No description provided for @passwordsMustBe6Characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords must be at least 6 characters'**
+  String get passwordsMustBe6Characters;
+
+  /// No description provided for @passwordMustContainLetter.
+  ///
+  /// In en, this message translates to:
+  /// **'Password must contain at least one letter'**
+  String get passwordMustContainLetter;
+
+  /// No description provided for @passwordMustContainNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Password must contain at least one number'**
+  String get passwordMustContainNumber;
+
+  /// No description provided for @passwordsDoNotMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords do not match'**
+  String get passwordsDoNotMatch;
+
+  /// No description provided for @signUpSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign up success'**
+  String get signUpSuccess;
+
+  /// No description provided for @signUpError.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign up failed'**
+  String get signUpError;
+
+  /// No description provided for @checkEmailConfirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your email for confirmation'**
+  String get checkEmailConfirmation;
+
+  /// No description provided for @signIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign In'**
+  String get signIn;
+
+  /// No description provided for @canNotSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t sign in'**
+  String get canNotSignIn;
+
+  /// No description provided for @iDontHaveAnAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'I don\'t have an account'**
+  String get iDontHaveAnAccount;
+
+  /// No description provided for @signInSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in success'**
+  String get signInSuccess;
+
+  /// No description provided for @signInError.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in failed'**
+  String get signInError;
+
+  /// No description provided for @resetPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset Password'**
+  String get resetPassword;
+
+  /// No description provided for @sendResetPasswordEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Send Reset Email'**
+  String get sendResetPasswordEmail;
+
+  /// No description provided for @resetPasswordLinkSentSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset password link sent successfully'**
+  String get resetPasswordLinkSentSuccess;
+
+  /// No description provided for @resetPasswordLinkSentError.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset password link sent failed'**
+  String get resetPasswordLinkSentError;
+
+  /// No description provided for @changePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Change Password'**
+  String get changePassword;
+
+  /// No description provided for @changePasswordSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Change password success'**
+  String get changePasswordSuccess;
+
+  /// No description provided for @changePasswordError.
+  ///
+  /// In en, this message translates to:
+  /// **'Change password failed'**
+  String get changePasswordError;
+
+  /// No description provided for @dataNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Data not found'**
+  String get dataNotFound;
+
+  /// No description provided for @ifDataExistWillShowHere.
+  ///
+  /// In en, this message translates to:
+  /// **'If data exists will show here'**
+  String get ifDataExistWillShowHere;
+
+  /// No description provided for @somethingWentWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong'**
+  String get somethingWentWrong;
+
+  /// No description provided for @pleaseTryAgainLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Please try again later'**
+  String get pleaseTryAgainLater;
+
+  /// No description provided for @productNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'{productName} not found'**
+  String productNotFound(String productName);
+
+  /// No description provided for @notFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Not found'**
+  String get notFound;
+
+  /// No description provided for @product.
+  ///
+  /// In en, this message translates to:
+  /// **'Product'**
+  String get product;
+
+  /// No description provided for @checkingProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking Product'**
+  String get checkingProduct;
+
+  /// No description provided for @scanProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan Product'**
+  String get scanProduct;
+
+  /// No description provided for @addNewProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Add new product'**
+  String get addNewProduct;
+
+  /// No description provided for @addProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Add product'**
+  String get addProduct;
+
+  /// No description provided for @photos.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos'**
+  String get photos;
+
+  /// No description provided for @details.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get details;
+
+  /// No description provided for @quantityAndExpirationDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity and Expiration Date'**
+  String get quantityAndExpirationDate;
+
+  /// No description provided for @reviewAndConfirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'Review and Confirmation'**
+  String get reviewAndConfirmation;
+
+  /// No description provided for @saveData.
+  ///
+  /// In en, this message translates to:
+  /// **'Save data'**
+  String get saveData;
+
+  /// No description provided for @back.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get back;
+
+  /// No description provided for @areYouSureWantSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure want save this {item}'**
+  String areYouSureWantSave(String item);
+
+  /// No description provided for @makeSureDataIsCorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'Make sure your data is correct'**
+  String get makeSureDataIsCorrect;
+
+  /// No description provided for @submit.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit'**
+  String get submit;
+
+  /// No description provided for @areYouSureWantBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure want close this page'**
+  String get areYouSureWantBack;
+
+  /// No description provided for @allYourFilledDataWillBeLose.
+  ///
+  /// In en, this message translates to:
+  /// **'All your filled data will be lose'**
+  String get allYourFilledDataWillBeLose;
+
+  /// No description provided for @successSubmitNewProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Successfully submit new product'**
+  String get successSubmitNewProduct;
+
+  /// No description provided for @weWillReviewYourProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'We will review the products you submit soon'**
+  String get weWillReviewYourProduct;
+
+  /// No description provided for @failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed {item}'**
+  String failed(String item);
+
+  /// No description provided for @submitProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'submit product'**
+  String get submitProduct;
+
+  /// No description provided for @frontPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Front Photo'**
+  String get frontPhoto;
+
+  /// No description provided for @backPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Back Photo'**
+  String get backPhoto;
+
+  /// No description provided for @addNewPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Add new photo'**
+  String get addNewPhoto;
+
+  /// No description provided for @selectPhotoFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Select image source'**
+  String get selectPhotoFrom;
+
+  /// No description provided for @camera.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera'**
+  String get camera;
+
+  /// No description provided for @gallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Gallery'**
+  String get gallery;
+
+  /// No description provided for @barcodeNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Barcode number'**
+  String get barcodeNumber;
+
+  /// No description provided for @inputBarcodeNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Input barcode number'**
+  String get inputBarcodeNumber;
+
+  /// No description provided for @category.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get category;
+
+  /// No description provided for @selectCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Select category'**
+  String get selectCategory;
+
+  /// No description provided for @title.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get title;
+
+  /// No description provided for @inputTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Input title'**
+  String get inputTitle;
+
+  /// No description provided for @description.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get description;
+
+  /// No description provided for @inputDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Input description'**
+  String get inputDescription;
+
+  /// No description provided for @optional.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get optional;
+
+  /// No description provided for @weightPerItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight per item'**
+  String get weightPerItem;
+
+  /// No description provided for @inputWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Input weight'**
+  String get inputWeight;
+
+  /// No description provided for @weightUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight unit'**
+  String get weightUnit;
+
+  /// No description provided for @inputWeightUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'Input unit'**
+  String get inputWeightUnit;
+
+  /// No description provided for @location.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get location;
+
+  /// No description provided for @selectLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Select location'**
+  String get selectLocation;
+
+  /// No description provided for @quantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get quantity;
+
+  /// No description provided for @inputQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Input quantity'**
+  String get inputQuantity;
+
+  /// No description provided for @expirationDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Expiration date'**
+  String get expirationDate;
+
+  /// No description provided for @selectDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Select date'**
+  String get selectDate;
+
+  /// No description provided for @weekUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'W'**
+  String get weekUnit;
+
+  /// No description provided for @monthUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'M'**
+  String get monthUnit;
+
+  /// No description provided for @yearUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'Y'**
+  String get yearUnit;
+
+  /// No description provided for @onlyNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Only number are allowed'**
+  String get onlyNumber;
+
+  /// No description provided for @historySubmitNewProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'History submit new product'**
+  String get historySubmitNewProduct;
+
+  /// No description provided for @productDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Product Details'**
+  String get productDetails;
+
+  /// No description provided for @areYouSureWantDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure want delete this {item}'**
+  String areYouSureWantDelete(String item);
+
+  /// No description provided for @success.
+  ///
+  /// In en, this message translates to:
+  /// **'Success {item}'**
+  String success(String item);
+
+  /// No description provided for @delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
+
+  /// No description provided for @failedDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed delete {item}'**
+  String failedDelete(String item);
+
+  /// No description provided for @afterDeletingThis.
+  ///
+  /// In en, this message translates to:
+  /// **'After deleting this, all the user’s data will be deleted permanently'**
+  String get afterDeletingThis;
+
+  /// No description provided for @settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settings;
+
+  /// No description provided for @notifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notifications;
+
+  /// No description provided for @displays.
+  ///
+  /// In en, this message translates to:
+  /// **'Displays'**
+  String get displays;
+
+  /// No description provided for @logout.
+  ///
+  /// In en, this message translates to:
+  /// **'Logout'**
+  String get logout;
+
+  /// No description provided for @areYouSureWantLogout.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure want logout'**
+  String get areYouSureWantLogout;
+
+  /// No description provided for @youWillLogoutFromThisAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'You will logout from this account'**
+  String get youWillLogoutFromThisAccount;
+
+  /// No description provided for @productLocations.
+  ///
+  /// In en, this message translates to:
+  /// **'Product locations'**
+  String get productLocations;
+
+  /// No description provided for @getProducts.
+  ///
+  /// In en, this message translates to:
+  /// **'get products'**
+  String get getProducts;
+
+  /// No description provided for @welcomeBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back'**
+  String get welcomeBack;
+
+  /// No description provided for @searchProducts.
+  ///
+  /// In en, this message translates to:
+  /// **'Search products'**
+  String get searchProducts;
+
+  /// No description provided for @reset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get reset;
+
+  /// No description provided for @apply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get apply;
+
+  /// No description provided for @filter.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter'**
+  String get filter;
+
+  /// No description provided for @sort.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort'**
+  String get sort;
+
+  /// No description provided for @yourProducts.
+  ///
+  /// In en, this message translates to:
+  /// **'Your products'**
+  String get yourProducts;
+
+  /// No description provided for @status.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get status;
+
+  /// No description provided for @addProductLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Add product location'**
+  String get addProductLocation;
+
+  /// No description provided for @editProductLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit product location'**
+  String get editProductLocation;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @inputLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Input location'**
+  String get inputLocation;
+
+  /// No description provided for @displaySettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Display Settings'**
+  String get displaySettings;
+
+  /// No description provided for @language.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get language;
+
+  /// No description provided for @localLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Local language'**
+  String get localLanguage;
+
+  /// No description provided for @showLocalLanguageBasedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Show language based on your local language'**
+  String get showLocalLanguageBasedOn;
+
+  /// No description provided for @selectLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Select language'**
+  String get selectLanguage;
+
+  /// No description provided for @changeLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'change language'**
+  String get changeLanguage;
+
+  /// No description provided for @loading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading'**
+  String get loading;
+
+  /// No description provided for @all.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get all;
+
+  /// No description provided for @latestUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest updated'**
+  String get latestUpdated;
+
+  /// No description provided for @soonest.
+  ///
+  /// In en, this message translates to:
+  /// **'Soonest'**
+  String get soonest;
+
+  /// No description provided for @oldest.
+  ///
+  /// In en, this message translates to:
+  /// **'Oldest'**
+  String get oldest;
+
+  /// No description provided for @editQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit quantity'**
+  String get editQuantity;
+
+  /// No description provided for @confirmChangeQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm Edit Quantity'**
+  String get confirmChangeQuantity;
+
+  /// No description provided for @deleteProductBecauseQuantityLessThanOne.
+  ///
+  /// In en, this message translates to:
+  /// **'The quantity you enter is less than 1, then the product will be permanently deleted'**
+  String get deleteProductBecauseQuantityLessThanOne;
+
+  /// No description provided for @cannotStartWithZero.
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot start with zero'**
+  String get cannotStartWithZero;
+
+  /// No description provided for @refreshTheProducts.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh the products to see new product'**
+  String get refreshTheProducts;
+
+  /// No description provided for @pleaseTypeSomething.
+  ///
+  /// In en, this message translates to:
+  /// **'Please type something'**
+  String get pleaseTypeSomething;
+
+  /// No description provided for @allDataHaveBeenLoaded.
+  ///
+  /// In en, this message translates to:
+  /// **'All data have been loaded'**
+  String get allDataHaveBeenLoaded;
+
+  /// No description provided for @loadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Load failed'**
+  String get loadFailed;
+
+  /// No description provided for @releaseToLoadMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Release to load more'**
+  String get releaseToLoadMore;
+
+  /// No description provided for @pullUpLoad.
+  ///
+  /// In en, this message translates to:
+  /// **'Pull up load'**
+  String get pullUpLoad;
+
+  /// No description provided for @refreshCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh completed'**
+  String get refreshCompleted;
+}
+
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) =>
+      <String>['en', 'id'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'en':
+      return AppLocalizationsEn();
+    case 'id':
+      return AppLocalizationsId();
+  }
+
+  throw FlutterError(
+      'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+      'an issue with the localizations generation tool. Please file an issue '
+      'on GitHub with a reproducible sample app and the gen-l10n configuration '
+      'that was used.');
+}

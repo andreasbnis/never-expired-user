@@ -20,7 +20,12 @@ class LocalPickerInfoImpl implements LocalPickerInfo {
     required ImageSource imageSource,
   }) async {
     try {
-      final XFile? result = await imagePicker.pickImage(source: imageSource);
+            final XFile? result = await imagePicker.pickImage(
+        source: imageSource,
+        maxWidth: 1280,
+        maxHeight: 1280,
+        imageQuality: 80,
+      );
 
       if (result == null) {
         return null;

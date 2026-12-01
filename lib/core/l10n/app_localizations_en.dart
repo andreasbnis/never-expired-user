@@ -1,0 +1,476 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppLocalizationsEn extends AppLocalizations {
+  AppLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get onboardingItemFirstTitle =>
+      'Note the expiration date of your products';
+
+  @override
+  String get onboardingItemFirstDescription =>
+      'You can note the expiration date of your products and get notifications when they expire.';
+
+  @override
+  String get onboardingItemSecondTitle => 'Group your products easily';
+
+  @override
+  String get onboardingItemSecondDescription =>
+      'You can group your products by category and easily access them.';
+
+  @override
+  String get onboardingItemThirdTitle => 'Get expired notifications';
+
+  @override
+  String get onboardingItemThirdDescription =>
+      'You can get notifications when your products expire.';
+
+  @override
+  String get next => 'Next';
+
+  @override
+  String get signUp => 'Sign Up';
+
+  @override
+  String get iHaveAnAccount => 'I have an acount';
+
+  @override
+  String get name => 'Name';
+
+  @override
+  String get namePlaceholder => 'Enter your name';
+
+  @override
+  String get email => 'Email';
+
+  @override
+  String get emailPlaceholder => 'Enter your email';
+
+  @override
+  String get password => 'Password';
+
+  @override
+  String get passwordPlaceholder => 'Enter your password';
+
+  @override
+  String get confirmPassword => 'Confirm Password';
+
+  @override
+  String get confirmPasswordPlaceholder => 'Confirm your password';
+
+  @override
+  String get bySigningUp => 'By signing up';
+
+  @override
+  String get youAgreeToThe => 'you agree to the';
+
+  @override
+  String get agreeAndSignUp => 'Agree and Sign Up';
+
+  @override
+  String get confirm => 'Confirm';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get cannotBeEmpty => 'Cannot be empty';
+
+  @override
+  String get invalidEmail => 'Invalid email';
+
+  @override
+  String get passwordsMustBe6Characters =>
+      'Passwords must be at least 6 characters';
+
+  @override
+  String get passwordMustContainLetter =>
+      'Password must contain at least one letter';
+
+  @override
+  String get passwordMustContainNumber =>
+      'Password must contain at least one number';
+
+  @override
+  String get passwordsDoNotMatch => 'Passwords do not match';
+
+  @override
+  String get signUpSuccess => 'Sign up success';
+
+  @override
+  String get signUpError => 'Sign up failed';
+
+  @override
+  String get checkEmailConfirmation => 'Check your email for confirmation';
+
+  @override
+  String get signIn => 'Sign In';
+
+  @override
+  String get canNotSignIn => 'Can\'t sign in';
+
+  @override
+  String get iDontHaveAnAccount => 'I don\'t have an account';
+
+  @override
+  String get signInSuccess => 'Sign in success';
+
+  @override
+  String get signInError => 'Sign in failed';
+
+  @override
+  String get resetPassword => 'Reset Password';
+
+  @override
+  String get sendResetPasswordEmail => 'Send Reset Email';
+
+  @override
+  String get resetPasswordLinkSentSuccess =>
+      'Reset password link sent successfully';
+
+  @override
+  String get resetPasswordLinkSentError => 'Reset password link sent failed';
+
+  @override
+  String get changePassword => 'Change Password';
+
+  @override
+  String get changePasswordSuccess => 'Change password success';
+
+  @override
+  String get changePasswordError => 'Change password failed';
+
+  @override
+  String get dataNotFound => 'Data not found';
+
+  @override
+  String get ifDataExistWillShowHere => 'If data exists will show here';
+
+  @override
+  String get somethingWentWrong => 'Something went wrong';
+
+  @override
+  String get pleaseTryAgainLater => 'Please try again later';
+
+  @override
+  String productNotFound(String productName) {
+    return '$productName not found';
+  }
+
+  @override
+  String get notFound => 'Not found';
+
+  @override
+  String get product => 'Product';
+
+  @override
+  String get checkingProduct => 'Checking Product';
+
+  @override
+  String get scanProduct => 'Scan Product';
+
+  @override
+  String get addNewProduct => 'Add new product';
+
+  @override
+  String get addProduct => 'Add product';
+
+  @override
+  String get photos => 'Photos';
+
+  @override
+  String get details => 'Details';
+
+  @override
+  String get quantityAndExpirationDate => 'Quantity and Expiration Date';
+
+  @override
+  String get reviewAndConfirmation => 'Review and Confirmation';
+
+  @override
+  String get saveData => 'Save data';
+
+  @override
+  String get back => 'Back';
+
+  @override
+  String areYouSureWantSave(String item) {
+    return 'Are you sure want save this $item';
+  }
+
+  @override
+  String get makeSureDataIsCorrect => 'Make sure your data is correct';
+
+  @override
+  String get submit => 'Submit';
+
+  @override
+  String get areYouSureWantBack => 'Are you sure want close this page';
+
+  @override
+  String get allYourFilledDataWillBeLose => 'All your filled data will be lose';
+
+  @override
+  String get successSubmitNewProduct => 'Successfully submit new product';
+
+  @override
+  String get weWillReviewYourProduct =>
+      'We will review the products you submit soon';
+
+  @override
+  String failed(String item) {
+    return 'Failed $item';
+  }
+
+  @override
+  String get submitProduct => 'submit product';
+
+  @override
+  String get frontPhoto => 'Front Photo';
+
+  @override
+  String get backPhoto => 'Back Photo';
+
+  @override
+  String get addNewPhoto => 'Add new photo';
+
+  @override
+  String get selectPhotoFrom => 'Select image source';
+
+  @override
+  String get camera => 'Camera';
+
+  @override
+  String get gallery => 'Gallery';
+
+  @override
+  String get barcodeNumber => 'Barcode number';
+
+  @override
+  String get inputBarcodeNumber => 'Input barcode number';
+
+  @override
+  String get category => 'Category';
+
+  @override
+  String get selectCategory => 'Select category';
+
+  @override
+  String get title => 'Title';
+
+  @override
+  String get inputTitle => 'Input title';
+
+  @override
+  String get description => 'Description';
+
+  @override
+  String get inputDescription => 'Input description';
+
+  @override
+  String get optional => 'Optional';
+
+  @override
+  String get weightPerItem => 'Weight per item';
+
+  @override
+  String get inputWeight => 'Input weight';
+
+  @override
+  String get weightUnit => 'Weight unit';
+
+  @override
+  String get inputWeightUnit => 'Input unit';
+
+  @override
+  String get location => 'Location';
+
+  @override
+  String get selectLocation => 'Select location';
+
+  @override
+  String get quantity => 'Quantity';
+
+  @override
+  String get inputQuantity => 'Input quantity';
+
+  @override
+  String get expirationDate => 'Expiration date';
+
+  @override
+  String get selectDate => 'Select date';
+
+  @override
+  String get weekUnit => 'W';
+
+  @override
+  String get monthUnit => 'M';
+
+  @override
+  String get yearUnit => 'Y';
+
+  @override
+  String get onlyNumber => 'Only number are allowed';
+
+  @override
+  String get historySubmitNewProduct => 'History submit new product';
+
+  @override
+  String get productDetails => 'Product Details';
+
+  @override
+  String areYouSureWantDelete(String item) {
+    return 'Are you sure want delete this $item';
+  }
+
+  @override
+  String success(String item) {
+    return 'Success $item';
+  }
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String failedDelete(String item) {
+    return 'Failed delete $item';
+  }
+
+  @override
+  String get afterDeletingThis =>
+      'After deleting this, all the user’s data will be deleted permanently';
+
+  @override
+  String get settings => 'Settings';
+
+  @override
+  String get notifications => 'Notifications';
+
+  @override
+  String get displays => 'Displays';
+
+  @override
+  String get logout => 'Logout';
+
+  @override
+  String get areYouSureWantLogout => 'Are you sure want logout';
+
+  @override
+  String get youWillLogoutFromThisAccount =>
+      'You will logout from this account';
+
+  @override
+  String get productLocations => 'Product locations';
+
+  @override
+  String get getProducts => 'get products';
+
+  @override
+  String get welcomeBack => 'Welcome back';
+
+  @override
+  String get searchProducts => 'Search products';
+
+  @override
+  String get reset => 'Reset';
+
+  @override
+  String get apply => 'Apply';
+
+  @override
+  String get filter => 'Filter';
+
+  @override
+  String get sort => 'Sort';
+
+  @override
+  String get yourProducts => 'Your products';
+
+  @override
+  String get status => 'Status';
+
+  @override
+  String get addProductLocation => 'Add product location';
+
+  @override
+  String get editProductLocation => 'Edit product location';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get inputLocation => 'Input location';
+
+  @override
+  String get displaySettings => 'Display Settings';
+
+  @override
+  String get language => 'Language';
+
+  @override
+  String get localLanguage => 'Local language';
+
+  @override
+  String get showLocalLanguageBasedOn =>
+      'Show language based on your local language';
+
+  @override
+  String get selectLanguage => 'Select language';
+
+  @override
+  String get changeLanguage => 'change language';
+
+  @override
+  String get loading => 'Loading';
+
+  @override
+  String get all => 'All';
+
+  @override
+  String get latestUpdated => 'Latest updated';
+
+  @override
+  String get soonest => 'Soonest';
+
+  @override
+  String get oldest => 'Oldest';
+
+  @override
+  String get editQuantity => 'Edit quantity';
+
+  @override
+  String get confirmChangeQuantity => 'Confirm Edit Quantity';
+
+  @override
+  String get deleteProductBecauseQuantityLessThanOne =>
+      'The quantity you enter is less than 1, then the product will be permanently deleted';
+
+  @override
+  String get cannotStartWithZero => 'Cannot start with zero';
+
+  @override
+  String get refreshTheProducts => 'Refresh the products to see new product';
+
+  @override
+  String get pleaseTypeSomething => 'Please type something';
+
+  @override
+  String get allDataHaveBeenLoaded => 'All data have been loaded';
+
+  @override
+  String get loadFailed => 'Load failed';
+
+  @override
+  String get releaseToLoadMore => 'Release to load more';
+
+  @override
+  String get pullUpLoad => 'Pull up load';
+
+  @override
+  String get refreshCompleted => 'Refresh completed';
+}
