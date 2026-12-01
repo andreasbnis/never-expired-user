@@ -92,6 +92,7 @@
     "submitProduct": "submit product",
     "frontPhoto": "Front Photo",
     "backPhoto": "Back Photo",
+    "photosRequired": "Front and back photos are required",
     "addNewPhoto": "Add new photo",
     "selectPhotoFrom": "Select image source",
     "camera": "Camera",

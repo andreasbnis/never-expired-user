@@ -237,6 +237,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get backPhoto => 'Back Photo';
 
   @override
+  String get photosRequired => 'Front and back photos are required';
+
+  @override
   String get addNewPhoto => 'Add new photo';
 
   @override

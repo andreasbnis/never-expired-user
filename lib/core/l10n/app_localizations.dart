@@ -524,6 +524,12 @@ abstract class AppLocalizations {
   /// **'Back Photo'**
   String get backPhoto;
 
+  /// No description provided for @photosRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Front and back photos are required'**
+  String get photosRequired;
+
   /// No description provided for @addNewPhoto.
   ///
   /// In en, this message translates to:

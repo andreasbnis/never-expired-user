@@ -2,11 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../../core/utils/toast_info.dart';
 import '../../../../../service_locator.dart';
 import '../../../../../shared/configs/color_config.dart';
 import '../../../../../shared/configs/route_config.dart';
 import '../../../../../shared/configs/size_config.dart';
 import '../../../../../shared/configs/text_style_config.dart';
+import '../../../../../shared/configs/toast_type_parsing.dart';
 import '../../../../../shared/extensions/add_product_step_parsing.dart';
 import '../../../../../shared/extensions/add_product_type_parsing.dart';
 import '../../../../../shared/extensions/bottom_navigation_item_parsing.dart';
@@ -245,6 +247,10 @@ class __BodyState extends State<_Body> {
         switch (addType) {
           case AddProductType.submitNew:
             if (state.frontImage == null || state.backImage == null) {
+              sl<ToastInfo>().showToast(
+                type: ToastType.warning,
+                message: context.locale.photosRequired,
+              );
               return;
             }
             break;
