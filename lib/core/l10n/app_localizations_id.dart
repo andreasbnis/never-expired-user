@@ -240,6 +240,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get backPhoto => 'Foto Belakang';
 
   @override
+  String get photosRequired => 'Foto depan dan belakang wajib diisi';
+
+  @override
   String get addNewPhoto => 'Tambah foto baru';
 
   @override

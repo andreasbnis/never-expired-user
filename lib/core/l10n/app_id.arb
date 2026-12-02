@@ -92,6 +92,7 @@
     "submitProduct": "menambahkan produk",
     "frontPhoto": "Foto Depan",
     "backPhoto": "Foto Belakang",
+    "photosRequired": "Foto depan dan belakang wajib diisi",
     "addNewPhoto": "Tambah foto baru",
     "selectPhotoFrom": "Pilih sumber gambar",
     "camera": "Kamera",
