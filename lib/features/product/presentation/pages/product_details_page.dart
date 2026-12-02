@@ -12,6 +12,8 @@ import '../../../../shared/widgets/images/network_image_widget.dart';
 import '../../data/models/product_model.dart';
 import '../widgets/product_detail_widget.dart';
 import 'add_product/add_product_page.dart';
+import 'stock_out_page.dart';
+import '../../../../shared/widgets/buttons/normal_text_button_widget.dart';
 
 class ProductDetailsPageParams {
   final ProductModel? product;
@@ -153,6 +155,20 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                 product: widget.params!.product!,
                 isGlobalProduct: true,
               ),
+              if (widget.params!.product!.barcode != null) ...[
+                const SizedBox(
+                  height: 20,
+                ),
+                Padding(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: SizeConfig.horizontalPadding,
+                  ),
+                  child: NormalTextButtonWidget(
+                    text: context.locale.stockOut,
+                    onTap: _onStockOut,
+                  ),
+                ),
+              ],
             ],
             SizedBox(
               height: SizeConfig.bottomPadding,
@@ -161,6 +177,24 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
         ),
       ),
     );
+  }
+
+  Future<void> _onStockOut() async {
+    final product = widget.params?.product;
+    if (product == null) {
+      return;
+    }
+
+    final isDone = await Navigator.of(context).push<bool?>(
+      MaterialPageRoute(
+        builder: (context) => StockOutPage(product: product),
+      ),
+    );
+
+    // stok sudah berubah: kembali ke beranda yang sudah dimuat ulang
+    if (isDone == true && mounted) {
+      Navigator.of(context).maybePop();
+    }
   }
 
   void _onAdd() {

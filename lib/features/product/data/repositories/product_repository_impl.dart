@@ -6,6 +6,7 @@ import '../../../../shared/extensions/product_sort_parsing.dart';
 import '../../domain/repositories/product_repository.dart';
 import '../datasources/product_remote_datasource.dart';
 import '../models/product_model.dart';
+import '../models/stock_allocation.dart';
 
 class ProductRepositoryImpl implements ProductRepository {
   final NetworkInfo networkInfo;
@@ -53,12 +54,54 @@ class ProductRepositoryImpl implements ProductRepository {
   Future<void> updateMyProductQuantity({
     required ProductModel product,
     required int newQuantity,
+    StockReason? reason,
   }) async {
     if (await networkInfo.isConnected) {
       try {
         await productRemoteDataSource.updateMyProductQuantity(
           product: product,
           newQuantity: newQuantity,
+          reason: reason,
+        );
+      } catch (error) {
+        throw ServerException(
+          code: error,
+        );
+      }
+    } else {
+      throw const NetworkException();
+    }
+  }
+
+  @override
+  Future<List<ProductModel>> getActiveBatches({
+    required String barcode,
+  }) async {
+    if (await networkInfo.isConnected) {
+      try {
+        return await productRemoteDataSource.getActiveBatches(
+          barcode: barcode,
+        );
+      } catch (error) {
+        throw ServerException(
+          code: error,
+        );
+      }
+    } else {
+      throw const NetworkException();
+    }
+  }
+
+  @override
+  Future<void> stockOut({
+    required List<StockAllocation> allocations,
+    required StockReason reason,
+  }) async {
+    if (await networkInfo.isConnected) {
+      try {
+        await productRemoteDataSource.stockOut(
+          allocations: allocations,
+          reason: reason,
         );
       } catch (error) {
         throw ServerException(

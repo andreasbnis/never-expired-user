@@ -69,6 +69,15 @@ class _MyProductItemWidgetState extends State<MyProductItemWidget> {
                     Text.rich(
                       TextSpan(
                         children: [
+                          if (widget.product.batchCode != null) ...[
+                            TextSpan(
+                              text: "${widget.product.batchCode} · ",
+                              style: const TextStyle(
+                                fontWeight: FontWeight.bold,
+                                color: ColorConfig.main,
+                              ),
+                            ),
+                          ],
                           TextSpan(
                             text: widget.product.barcode ?? "",
                             style: const TextStyle(

@@ -81,6 +81,12 @@ class _ProductDetailWidgetState extends State<ProductDetailWidget> {
             value: "${_product.weightPerUnit ?? "-"} ${_product.unit ?? ""}",
           ),
           if (widget.isGlobalProduct) ...[
+            if (_product.batchCode != null) ...[
+              ProductItemDetailWidget(
+                title: context.locale.batchCode,
+                value: _product.batchCode,
+              ),
+            ],
             ProductItemDetailWidget(
               title: context.locale.location,
               value: _product.location?.location,

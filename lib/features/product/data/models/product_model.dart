@@ -22,6 +22,8 @@ class ProductModel extends ProductEntity {
     super.quantity,
     super.location,
     super.expiryDate,
+    super.batchCode,
+    super.initialQuantity,
     super.submitStatus,
   });
 
@@ -54,6 +56,8 @@ class ProductModel extends ProductEntity {
               json['location'],
             ),
       expiryDate: json['expiry_date'],
+      batchCode: json['batch_code'],
+      initialQuantity: DynamicParsing(json['initial_quantity']).dynamicToDouble,
       submitStatus: json['submit_status'],
     );
   }
@@ -74,6 +78,8 @@ class ProductModel extends ProductEntity {
     double? quantity,
     LocationModel? location,
     Timestamp? expiryDate,
+    String? batchCode,
+    double? initialQuantity,
     String? submitStatus,
   }) {
     return ProductModel(
@@ -92,6 +98,8 @@ class ProductModel extends ProductEntity {
       quantity: quantity ?? this.quantity,
       location: location ?? this.location,
       expiryDate: expiryDate ?? this.expiryDate,
+      batchCode: batchCode ?? this.batchCode,
+      initialQuantity: initialQuantity ?? this.initialQuantity,
       submitStatus: submitStatus ?? this.submitStatus,
     );
   }

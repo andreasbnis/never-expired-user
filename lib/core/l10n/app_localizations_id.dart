@@ -453,7 +453,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get deleteProductBecauseQuantityLessThanOne =>
-      'Kuantitas yang anda inputkan kurang dari 1, maka produk akan dihapus permanen';
+      'Jumlahnya 0, batch ini akan dipindah ke arsip';
 
   @override
   String get cannotStartWithZero => 'Tidak bisa dimulai dengan 0';
@@ -479,4 +479,61 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get refreshCompleted => 'Penyegaran selesai';
+
+  @override
+  String get batchCode => 'Kode batch';
+
+  @override
+  String get stockOut => 'Stok Keluar';
+
+  @override
+  String get quantityToTake => 'Jumlah yang dikeluarkan';
+
+  @override
+  String get reason => 'Alasan';
+
+  @override
+  String get reasonUsed => 'Terpakai';
+
+  @override
+  String get reasonSold => 'Terjual';
+
+  @override
+  String get reasonDiscarded => 'Dibuang';
+
+  @override
+  String get reasonDamaged => 'Rusak';
+
+  @override
+  String get reasonLost => 'Hilang';
+
+  @override
+  String get reasonWrongInput => 'Salah input';
+
+  @override
+  String get selectReason => 'Kenapa jumlahnya berkurang?';
+
+  @override
+  String get fefoSuggestion => 'Yang paling cepat kedaluwarsa diambil lebih dulu. Jumlahnya bisa diubah.';
+
+  @override
+  String get useFefoSuggestion => 'Pakai saran';
+
+  @override
+  String get remaining => 'Sisa';
+
+  @override
+  String get takeFromBatch => 'Ambil';
+
+  @override
+  String get allocationMismatch => 'Total yang diambil harus sama dengan jumlah';
+
+  @override
+  String get quantityExceedsStock => 'Jumlah melebihi stok yang ada';
+
+  @override
+  String get noActiveBatches => 'Tidak ada batch aktif';
+
+  @override
+  String get totalStock => 'Total stok';
 }

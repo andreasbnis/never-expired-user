@@ -2,6 +2,7 @@ import 'dart:io';
 
 import '../../../../shared/extensions/product_sort_parsing.dart';
 import '../../data/models/product_model.dart';
+import '../../data/models/stock_allocation.dart';
 
 abstract class ProductRepository {
   Future<List<ProductModel>> getMyProducts({
@@ -16,9 +17,17 @@ abstract class ProductRepository {
   Future<void> updateMyProductQuantity({
     required ProductModel product,
     required int newQuantity,
+    StockReason? reason,
   });
   Future<void> deleteMyProduct({
     required ProductModel product,
+  });
+  Future<List<ProductModel>> getActiveBatches({
+    required String barcode,
+  });
+  Future<void> stockOut({
+    required List<StockAllocation> allocations,
+    required StockReason reason,
   });
   Future<List<ProductModel>> getGlobalProducts({
     required int limit,

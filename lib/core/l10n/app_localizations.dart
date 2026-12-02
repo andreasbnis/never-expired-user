@@ -530,6 +530,120 @@ abstract class AppLocalizations {
   /// **'Front and back photos are required'**
   String get photosRequired;
 
+  /// No description provided for @batchCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Batch code'**
+  String get batchCode;
+
+  /// No description provided for @stockOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock Out'**
+  String get stockOut;
+
+  /// No description provided for @quantityToTake.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity to take out'**
+  String get quantityToTake;
+
+  /// No description provided for @reason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get reason;
+
+  /// No description provided for @reasonUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Used'**
+  String get reasonUsed;
+
+  /// No description provided for @reasonSold.
+  ///
+  /// In en, this message translates to:
+  /// **'Sold'**
+  String get reasonSold;
+
+  /// No description provided for @reasonDiscarded.
+  ///
+  /// In en, this message translates to:
+  /// **'Discarded'**
+  String get reasonDiscarded;
+
+  /// No description provided for @reasonDamaged.
+  ///
+  /// In en, this message translates to:
+  /// **'Damaged'**
+  String get reasonDamaged;
+
+  /// No description provided for @reasonLost.
+  ///
+  /// In en, this message translates to:
+  /// **'Lost'**
+  String get reasonLost;
+
+  /// No description provided for @reasonWrongInput.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong input'**
+  String get reasonWrongInput;
+
+  /// No description provided for @selectReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Why is the quantity reduced?'**
+  String get selectReason;
+
+  /// No description provided for @fefoSuggestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Earliest expiry is taken first. You can change the amounts.'**
+  String get fefoSuggestion;
+
+  /// No description provided for @useFefoSuggestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Use suggestion'**
+  String get useFefoSuggestion;
+
+  /// No description provided for @remaining.
+  ///
+  /// In en, this message translates to:
+  /// **'Remaining'**
+  String get remaining;
+
+  /// No description provided for @takeFromBatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Take'**
+  String get takeFromBatch;
+
+  /// No description provided for @allocationMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Total taken must equal the quantity'**
+  String get allocationMismatch;
+
+  /// No description provided for @quantityExceedsStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity exceeds available stock'**
+  String get quantityExceedsStock;
+
+  /// No description provided for @noActiveBatches.
+  ///
+  /// In en, this message translates to:
+  /// **'No active batches'**
+  String get noActiveBatches;
+
+  /// No description provided for @totalStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Total stock'**
+  String get totalStock;
+
   /// No description provided for @addNewPhoto.
   ///
   /// In en, this message translates to:
@@ -935,7 +1049,7 @@ abstract class AppLocalizations {
   /// No description provided for @deleteProductBecauseQuantityLessThanOne.
   ///
   /// In en, this message translates to:
-  /// **'The quantity you enter is less than 1, then the product will be permanently deleted'**
+  /// **'The quantity is 0, so this batch will be moved to the archive'**
   String get deleteProductBecauseQuantityLessThanOne;
 
   /// No description provided for @cannotStartWithZero.

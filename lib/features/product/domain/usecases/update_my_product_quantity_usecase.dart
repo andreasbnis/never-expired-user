@@ -1,5 +1,6 @@
 import '../../../../core/usecases/usecase.dart';
 import '../../data/models/product_model.dart';
+import '../../data/models/stock_allocation.dart';
 import '../repositories/product_repository.dart';
 
 class UpdateMyProductQuantityUseCase
@@ -15,6 +16,7 @@ class UpdateMyProductQuantityUseCase
     return productRepository.updateMyProductQuantity(
       product: params.product,
       newQuantity: params.newQuantity,
+      reason: params.reason,
     );
   }
 }
@@ -22,9 +24,11 @@ class UpdateMyProductQuantityUseCase
 class UpdateMyProductQuantityUseCaseParams {
   final ProductModel product;
   final int newQuantity;
+  final StockReason? reason;
 
   UpdateMyProductQuantityUseCaseParams({
     required this.product,
     required this.newQuantity,
+    this.reason,
   });
 }
