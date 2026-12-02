@@ -287,7 +287,7 @@ class ProductRemoteDataSourceImpl implements ProductRemoteDataSource {
       final products = await query.get();
       Logger.success('getMyProducts products $products');
 
-      return _ensureBatchCodes(products.docs.map((doc) {
+      return await _ensureBatchCodes(products.docs.map((doc) {
         return ProductModel.fromJson(
           doc.data(),
           id: doc.id,
