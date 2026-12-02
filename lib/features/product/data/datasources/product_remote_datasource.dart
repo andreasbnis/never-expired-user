@@ -362,7 +362,10 @@ class ProductRemoteDataSourceImpl implements ProductRemoteDataSource {
       );
 
       final ref = firebaseStorage.ref().child(path).child(fileName);
-      final uploadTask = ref.putFile(compressedImage);
+      final uploadTask = ref.putFile(
+        compressedImage,
+        SettableMetadata(contentType: 'image/jpeg'),
+      );
 
       // upload image
       final snapshot = await uploadTask.whenComplete(() => null);
