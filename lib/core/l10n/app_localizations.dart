@@ -530,6 +530,174 @@ abstract class AppLocalizations {
   /// **'Front and back photos are required'**
   String get photosRequired;
 
+  /// No description provided for @summary.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary'**
+  String get summary;
+
+  /// No description provided for @inventory.
+  ///
+  /// In en, this message translates to:
+  /// **'Inventory'**
+  String get inventory;
+
+  /// No description provided for @totalItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Items'**
+  String get totalItems;
+
+  /// No description provided for @uniqueProducts.
+  ///
+  /// In en, this message translates to:
+  /// **'Unique products'**
+  String get uniqueProducts;
+
+  /// No description provided for @totalBatches.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Batches'**
+  String get totalBatches;
+
+  /// No description provided for @activeBatches.
+  ///
+  /// In en, this message translates to:
+  /// **'Active batches'**
+  String get activeBatches;
+
+  /// No description provided for @attention.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs attention'**
+  String get attention;
+
+  /// No description provided for @recall.
+  ///
+  /// In en, this message translates to:
+  /// **'Recall'**
+  String get recall;
+
+  /// No description provided for @expiredLast7Days.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired (7 days)'**
+  String get expiredLast7Days;
+
+  /// No description provided for @within0To7Days.
+  ///
+  /// In en, this message translates to:
+  /// **'0–7 days'**
+  String get within0To7Days;
+
+  /// No description provided for @within8To30Days.
+  ///
+  /// In en, this message translates to:
+  /// **'8–30 days'**
+  String get within8To30Days;
+
+  /// No description provided for @minimumStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimum stock'**
+  String get minimumStock;
+
+  /// No description provided for @nearestExpiry.
+  ///
+  /// In en, this message translates to:
+  /// **'Expiring Soonest'**
+  String get nearestExpiry;
+
+  /// No description provided for @seeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get seeAll;
+
+  /// No description provided for @quickAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick Access'**
+  String get quickAccess;
+
+  /// No description provided for @stockIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock In'**
+  String get stockIn;
+
+  /// No description provided for @scan.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan'**
+  String get scan;
+
+  /// No description provided for @recentActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent Activity'**
+  String get recentActivity;
+
+  /// No description provided for @last3Days.
+  ///
+  /// In en, this message translates to:
+  /// **'3 days'**
+  String get last3Days;
+
+  /// No description provided for @noActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'No activity yet'**
+  String get noActivity;
+
+  /// No description provided for @expiredTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get expiredTag;
+
+  /// No description provided for @today.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get today;
+
+  /// No description provided for @days.
+  ///
+  /// In en, this message translates to:
+  /// **'days'**
+  String get days;
+
+  /// No description provided for @movementIn.
+  ///
+  /// In en, this message translates to:
+  /// **'In'**
+  String get movementIn;
+
+  /// No description provided for @movementOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Out'**
+  String get movementOut;
+
+  /// No description provided for @movementAdjust.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjustment'**
+  String get movementAdjust;
+
+  /// No description provided for @selectProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Select product'**
+  String get selectProduct;
+
+  /// No description provided for @batch.
+  ///
+  /// In en, this message translates to:
+  /// **'batch'**
+  String get batch;
+
   /// No description provided for @batchCode.
   ///
   /// In en, this message translates to:

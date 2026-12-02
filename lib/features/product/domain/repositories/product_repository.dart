@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import '../../../../shared/extensions/product_sort_parsing.dart';
+import '../../data/models/dashboard_summary.dart';
 import '../../data/models/product_model.dart';
 import '../../data/models/stock_allocation.dart';
 
@@ -29,6 +30,7 @@ abstract class ProductRepository {
     required List<StockAllocation> allocations,
     required StockReason reason,
   });
+  Future<DashboardSummary> getDashboard();
   Future<List<ProductModel>> getGlobalProducts({
     required int limit,
     String? startFromId,

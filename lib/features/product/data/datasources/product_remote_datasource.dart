@@ -7,6 +7,7 @@ import 'package:firebase_storage/firebase_storage.dart';
 import '../../../../core/observers/logger.dart';
 import '../../../../core/utils/image_compress_info.dart';
 import '../../../../shared/extensions/product_sort_parsing.dart';
+import '../models/dashboard_summary.dart';
 import '../models/product_model.dart';
 import '../models/stock_allocation.dart';
 
@@ -35,6 +36,7 @@ abstract class ProductRemoteDataSource {
     required List<StockAllocation> allocations,
     required StockReason reason,
   });
+  Future<DashboardSummary> getDashboard();
   Future<List<ProductModel>> getGlobalProducts({
     required int limit,
     String? startFromId,
@@ -516,6 +518,59 @@ class ProductRemoteDataSourceImpl implements ProductRemoteDataSource {
       Logger.success('stockOut');
     } catch (error) {
       Logger.error('stockOut error $error');
+
+      rethrow;
+    }
+  }
+
+  @override
+  Future<DashboardSummary> getDashboard() async {
+    try {
+      Logger.info('getDashboard');
+
+      final snapshot = await _batchesCollection.get();
+      final batches = await _ensureBatchCodes(snapshot.docs.map((doc) {
+        return ProductModel.fromJson(doc.data(), id: doc.id);
+      }).where((batch) {
+        return (batch.quantity ?? 0) > 0;
+      }).toList());
+
+      batches.sort((a, b) {
+        final x = a.expiryDate;
+        final y = b.expiryDate;
+        if (x == null && y == null) return 0;
+        if (x == null) return 1;
+        if (y == null) return -1;
+        return x.compareTo(y);
+      });
+
+      // aktivitas 3 hari terakhir
+      List<StockMovementModel> movements = [];
+      try {
+        final since = Timestamp.fromDate(
+          DateTime.now().subtract(const Duration(days: 3)),
+        );
+        final movementSnapshot = await _userDocument
+            .collection(_movementsName)
+            .where('created', isGreaterThanOrEqualTo: since)
+            .orderBy('created', descending: true)
+            .limit(5)
+            .get();
+        movements = movementSnapshot.docs.map((doc) {
+          return StockMovementModel.fromJson(doc.data(), id: doc.id);
+        }).toList();
+      } catch (error) {
+        Logger.error('getDashboard movements error $error');
+      }
+
+      Logger.success('getDashboard ${batches.length} batches');
+
+      return DashboardSummary(
+        batches: batches,
+        recentMovements: movements,
+      );
+    } catch (error) {
+      Logger.error('getDashboard error $error');
 
       rethrow;
     }
