@@ -451,7 +451,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deleteProductBecauseQuantityLessThanOne =>
-      'The quantity you enter is less than 1, then the product will be permanently deleted';
+      'The quantity is 0, so this batch will be moved to the archive';
 
   @override
   String get cannotStartWithZero => 'Cannot start with zero';
@@ -476,4 +476,61 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get refreshCompleted => 'Refresh completed';
+
+  @override
+  String get batchCode => 'Batch code';
+
+  @override
+  String get stockOut => 'Stock Out';
+
+  @override
+  String get quantityToTake => 'Quantity to take out';
+
+  @override
+  String get reason => 'Reason';
+
+  @override
+  String get reasonUsed => 'Used';
+
+  @override
+  String get reasonSold => 'Sold';
+
+  @override
+  String get reasonDiscarded => 'Discarded';
+
+  @override
+  String get reasonDamaged => 'Damaged';
+
+  @override
+  String get reasonLost => 'Lost';
+
+  @override
+  String get reasonWrongInput => 'Wrong input';
+
+  @override
+  String get selectReason => 'Why is the quantity reduced?';
+
+  @override
+  String get fefoSuggestion => 'Earliest expiry is taken first. You can change the amounts.';
+
+  @override
+  String get useFefoSuggestion => 'Use suggestion';
+
+  @override
+  String get remaining => 'Remaining';
+
+  @override
+  String get takeFromBatch => 'Take';
+
+  @override
+  String get allocationMismatch => 'Total taken must equal the quantity';
+
+  @override
+  String get quantityExceedsStock => 'Quantity exceeds available stock';
+
+  @override
+  String get noActiveBatches => 'No active batches';
+
+  @override
+  String get totalStock => 'Total stock';
 }

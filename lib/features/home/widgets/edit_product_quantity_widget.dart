@@ -17,6 +17,8 @@ import '../../../shared/widgets/dialogs/confirmation_dialog_widget.dart';
 import '../../../shared/widgets/dialogs/error_dialog_widget.dart';
 import '../../../shared/widgets/forms/text_form_field_widget.dart';
 import '../../product/data/models/product_model.dart';
+import '../../product/data/models/stock_allocation.dart';
+import '../../product/presentation/widgets/select_stock_reason_widget.dart';
 import '../../product/presentation/cubit/my_products/my_products_cubit.dart';
 import 'product_quantity_button_widget.dart';
 
@@ -197,6 +199,18 @@ class _EditProductQuantityWidgetState extends State<EditProductQuantityWidget> {
       }
 
       final newQuantity = _quantityTextController.text.toInt ?? 0;
+
+      // jumlah berkurang: tanyakan alasannya (terpakai, dibuang, dll.)
+      StockReason? reason;
+      if (newQuantity < (_activeQuantity.toInt ?? 0)) {
+        reason = await context.showDialog<StockReason?>(
+          child: const SelectStockReasonWidget(),
+        );
+        if (reason == null) {
+          return;
+        }
+      }
+
       if (newQuantity < 1) {
         // show confirmation dialog
         final isConfirm = await context.showDialog<bool?>(
@@ -220,6 +234,7 @@ class _EditProductQuantityWidgetState extends State<EditProductQuantityWidget> {
       await BlocProvider.of<MyProductsCubit>(context).updateQuantity(
         product: widget.product,
         newQuantity: newQuantity,
+        reason: reason,
       );
 
       // show toast

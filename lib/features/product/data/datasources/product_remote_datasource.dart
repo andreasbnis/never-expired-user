@@ -8,6 +8,7 @@ import '../../../../core/observers/logger.dart';
 import '../../../../core/utils/image_compress_info.dart';
 import '../../../../shared/extensions/product_sort_parsing.dart';
 import '../models/product_model.dart';
+import '../models/stock_allocation.dart';
 
 abstract class ProductRemoteDataSource {
   Future<List<ProductModel>> getMyProducts({
@@ -22,9 +23,17 @@ abstract class ProductRemoteDataSource {
   Future<void> updateMyProductQuantity({
     required ProductModel product,
     required int newQuantity,
+    StockReason? reason,
   });
   Future<void> deleteMyProduct({
     required ProductModel product,
+  });
+  Future<List<ProductModel>> getActiveBatches({
+    required String barcode,
+  });
+  Future<void> stockOut({
+    required List<StockAllocation> allocations,
+    required StockReason reason,
   });
   Future<List<ProductModel>> getGlobalProducts({
     required int limit,
@@ -58,6 +67,137 @@ class ProductRemoteDataSourceImpl implements ProductRemoteDataSource {
     required this.firebaseStorage,
     required this.imageCompressInfo,
   });
+
+  static const _batchesName = 'products';
+  static const _archivedName = 'archived_products';
+  static const _movementsName = 'stock_movements';
+
+  DocumentReference<Map<String, dynamic>> get _userDocument {
+    return firebaseFirestore
+        .collection('users')
+        .doc(firebaseAuth.currentUser?.uid);
+  }
+
+  CollectionReference<Map<String, dynamic>> get _batchesCollection {
+    return _userDocument.collection(_batchesName);
+  }
+
+  /// Kode batch berurutan per user, misal B-001.
+  static String formatBatchCode(int number) {
+    return 'B-${number.toString().padLeft(3, '0')}';
+  }
+
+  static int _toInt(dynamic value) {
+    if (value is num) {
+      return value.toInt();
+    }
+    return int.tryParse('$value') ?? 0;
+  }
+
+  static double _toDouble(dynamic value) {
+    if (value is num) {
+      return value.toDouble();
+    }
+    return double.tryParse('$value') ?? 0;
+  }
+
+  static bool _isSameDay(Timestamp a, Timestamp b) {
+    final x = a.toDate();
+    final y = b.toDate();
+    return x.year == y.year && x.month == y.month && x.day == y.day;
+  }
+
+  /// Catat satu pergerakan stok (masuk/keluar/penyesuaian) di dalam transaksi.
+  void _addMovement({
+    required Transaction transaction,
+    required String batchId,
+    required Map<String, dynamic> batchData,
+    required String type,
+    required double quantity,
+    String? reason,
+  }) {
+    transaction.set(
+      _userDocument.collection(_movementsName).doc(),
+      {
+        'batch_id': batchId,
+        'batch_code': batchData['batch_code'],
+        'product_id': batchData['product_id'],
+        'barcode': batchData['barcode'],
+        'name': batchData['name'],
+        'type': type,
+        'quantity': quantity,
+        'reason': reason,
+        'created': FieldValue.serverTimestamp(),
+      },
+    );
+  }
+
+  /// Batch yang habis dipindah ke arsip (tidak dihapus permanen).
+  void _archiveBatch({
+    required Transaction transaction,
+    required DocumentReference<Map<String, dynamic>> batchRef,
+    required Map<String, dynamic> batchData,
+  }) {
+    transaction.set(
+      _userDocument.collection(_archivedName).doc(batchRef.id),
+      {
+        ...batchData,
+        'quantity': 0.0,
+        'status': 'arsip',
+        'archived_at': FieldValue.serverTimestamp(),
+        'updated': FieldValue.serverTimestamp(),
+      },
+    );
+    transaction.delete(batchRef);
+  }
+
+  /// Beri kode batch ke data lama (dibuat sebelum fitur batch ada).
+  Future<List<ProductModel>> _ensureBatchCodes(
+    List<ProductModel> products,
+  ) async {
+    final missing = products.where((product) {
+      return product.batchCode == null && product.id != null;
+    }).toList();
+    if (missing.isEmpty) {
+      return products;
+    }
+
+    try {
+      final codes = <String, String>{};
+      await firebaseFirestore.runTransaction((transaction) async {
+        codes.clear();
+        final userSnapshot = await transaction.get(_userDocument);
+        var counter = _toInt(userSnapshot.data()?['batch_counter']);
+
+        for (final product in missing) {
+          counter++;
+          final code = formatBatchCode(counter);
+          codes[product.id!] = code;
+          transaction.update(_batchesCollection.doc(product.id), {
+            'batch_code': code,
+            if (product.initialQuantity == null)
+              'initial_quantity': product.quantity ?? 0.0,
+          });
+        }
+        transaction.update(_userDocument, {'batch_counter': counter});
+      });
+
+      return products.map((product) {
+        final code = codes[product.id];
+        if (code == null) {
+          return product;
+        }
+        return product.copyWith(
+          batchCode: code,
+          initialQuantity: product.initialQuantity ?? product.quantity,
+        );
+      }).toList();
+    } catch (error) {
+      Logger.error('_ensureBatchCodes error $error');
+
+      return products;
+    }
+  }
 
   @override
   Future<List<ProductModel>> getMyProducts({
@@ -147,12 +287,12 @@ class ProductRemoteDataSourceImpl implements ProductRemoteDataSource {
       final products = await query.get();
       Logger.success('getMyProducts products $products');
 
-      return products.docs.map((doc) {
+      return await _ensureBatchCodes(products.docs.map((doc) {
         return ProductModel.fromJson(
           doc.data(),
           id: doc.id,
         );
-      }).toList();
+      }).toList());
     } catch (error) {
       Logger.error('getMyProducts error $error');
 
@@ -164,20 +304,62 @@ class ProductRemoteDataSourceImpl implements ProductRemoteDataSource {
   Future<void> updateMyProductQuantity({
     required ProductModel product,
     required int newQuantity,
+    StockReason? reason,
   }) async {
     try {
       Logger.info(
-          'updateMyProductQuantity params: product $product, newQuantity $newQuantity');
+          'updateMyProductQuantity params: product $product, newQuantity $newQuantity, reason $reason');
 
-      final user = firebaseAuth.currentUser;
-      final userDocument = firebaseFirestore.collection('users').doc(user?.uid);
-      final userProductsCollection = userDocument.collection('products');
-      final productDocument = userProductsCollection.doc(product.id);
+      final batchRef = _batchesCollection.doc(product.id);
 
-      // update product
-      await productDocument.update({
-        'quantity': newQuantity.toDouble(),
-        'updated': FieldValue.serverTimestamp(),
+      await firebaseFirestore.runTransaction((transaction) async {
+        final snapshot = await transaction.get(batchRef);
+        final data = snapshot.data();
+        if (data == null) {
+          throw Exception('Batch not found');
+        }
+
+        final oldQuantity = _toDouble(data['quantity']);
+        final delta = newQuantity.toDouble() - oldQuantity;
+
+        if (delta > 0) {
+          _addMovement(
+            transaction: transaction,
+            batchId: batchRef.id,
+            batchData: data,
+            type: 'masuk',
+            quantity: delta,
+            reason: 'tambah_manual',
+          );
+        } else if (delta < 0) {
+          final stockReason = reason ?? StockReason.used;
+          _addMovement(
+            transaction: transaction,
+            batchId: batchRef.id,
+            batchData: data,
+            type: stockReason.movementType,
+            quantity: -delta,
+            reason: stockReason.value,
+          );
+        }
+
+        if (newQuantity <= 0) {
+          _archiveBatch(
+            transaction: transaction,
+            batchRef: batchRef,
+            batchData: data,
+          );
+        } else {
+          transaction.update(batchRef, {
+            'quantity': newQuantity.toDouble(),
+            if (delta > 0)
+              'initial_quantity': _toDouble(
+                    data['initial_quantity'] ?? oldQuantity,
+                  ) +
+                  delta,
+            'updated': FieldValue.serverTimestamp(),
+          });
+        }
       });
 
       Logger.success('updateMyProductQuantity');
@@ -195,17 +377,145 @@ class ProductRemoteDataSourceImpl implements ProductRemoteDataSource {
     try {
       Logger.info('deleteMyProduct params: product $product');
 
-      final user = firebaseAuth.currentUser;
-      final userDocument = firebaseFirestore.collection('users').doc(user?.uid);
-      final userProductsCollection = userDocument.collection('products');
-      final productDocument = userProductsCollection.doc(product.id);
+      final batchRef = _batchesCollection.doc(product.id);
 
-      // delete product
-      await productDocument.delete();
+      // batch tidak dihapus permanen, tetapi dipindah ke arsip
+      await firebaseFirestore.runTransaction((transaction) async {
+        final snapshot = await transaction.get(batchRef);
+        final data = snapshot.data();
+        if (data == null) {
+          return;
+        }
+
+        final quantity = _toDouble(data['quantity']);
+        if (quantity > 0) {
+          _addMovement(
+            transaction: transaction,
+            batchId: batchRef.id,
+            batchData: data,
+            type: 'penyesuaian',
+            quantity: quantity,
+            reason: 'hapus',
+          );
+        }
+        _archiveBatch(
+          transaction: transaction,
+          batchRef: batchRef,
+          batchData: data,
+        );
+      });
 
       Logger.success('deleteMyProduct');
     } catch (error) {
       Logger.error('deleteMyProduct error $error');
+
+      rethrow;
+    }
+  }
+
+  @override
+  Future<List<ProductModel>> getActiveBatches({
+    required String barcode,
+  }) async {
+    try {
+      Logger.info('getActiveBatches params: barcode $barcode');
+
+      final snapshot =
+          await _batchesCollection.where('barcode', isEqualTo: barcode).get();
+
+      final batches = await _ensureBatchCodes(snapshot.docs.map((doc) {
+        return ProductModel.fromJson(doc.data(), id: doc.id);
+      }).where((batch) {
+        return (batch.quantity ?? 0) > 0;
+      }).toList());
+
+      // urutkan FEFO: kedaluwarsa paling awal di atas
+      batches.sort((a, b) {
+        final x = a.expiryDate;
+        final y = b.expiryDate;
+        if (x == null && y == null) return 0;
+        if (x == null) return 1;
+        if (y == null) return -1;
+        return x.compareTo(y);
+      });
+
+      Logger.success('getActiveBatches ${batches.length}');
+
+      return batches;
+    } catch (error) {
+      Logger.error('getActiveBatches error $error');
+
+      rethrow;
+    }
+  }
+
+  @override
+  Future<void> stockOut({
+    required List<StockAllocation> allocations,
+    required StockReason reason,
+  }) async {
+    try {
+      Logger.info(
+          'stockOut params: ${allocations.length} batches, reason $reason');
+
+      final takes = allocations.where((allocation) {
+        return allocation.quantity > 0 && allocation.batch.id != null;
+      }).toList();
+      if (takes.isEmpty) {
+        return;
+      }
+
+      await firebaseFirestore.runTransaction((transaction) async {
+        // baca semua batch dulu (aturan transaksi Firestore)
+        final snapshots =
+            <DocumentSnapshot<Map<String, dynamic>>>[];
+        for (final take in takes) {
+          snapshots.add(
+            await transaction.get(_batchesCollection.doc(take.batch.id)),
+          );
+        }
+
+        for (var i = 0; i < takes.length; i++) {
+          final snapshot = snapshots[i];
+          final data = snapshot.data();
+          if (data == null) {
+            throw Exception('Batch not found');
+          }
+
+          final available = _toDouble(data['quantity']);
+          final quantity = takes[i].quantity;
+          if (quantity > available) {
+            throw Exception('Quantity exceeds batch stock');
+          }
+
+          _addMovement(
+            transaction: transaction,
+            batchId: snapshot.id,
+            batchData: data,
+            type: reason.movementType,
+            quantity: quantity,
+            reason: reason.value,
+          );
+
+          final rest = available - quantity;
+          if (rest <= 0) {
+            _archiveBatch(
+              transaction: transaction,
+              batchRef: snapshot.reference,
+              batchData: data,
+            );
+          } else {
+            transaction.update(snapshot.reference, {
+              'quantity': rest,
+              'updated': FieldValue.serverTimestamp(),
+            });
+          }
+        }
+      });
+
+      Logger.success('stockOut');
+    } catch (error) {
+      Logger.error('stockOut error $error');
 
       rethrow;
     }
@@ -273,15 +583,77 @@ class ProductRemoteDataSourceImpl implements ProductRemoteDataSource {
     try {
       Logger.info('addProduct product $product');
 
-      final user = firebaseAuth.currentUser;
-      final userDocument = firebaseFirestore.collection('users').doc(user?.uid);
-      final userProductsCollection = userDocument.collection('products');
+      final quantity = product.quantity ?? 0;
 
-      // add product
-      final result = await userProductsCollection.add(
-        product.addProductJson(),
-      );
-      Logger.success('addProduct result $result');
+      // Satu barcode + satu tanggal kedaluwarsa = satu batch.
+      // Jika batch seperti itu sudah ada, jumlahnya ditambah.
+      DocumentReference<Map<String, dynamic>>? sameBatchRef;
+      if (product.barcode != null && product.expiryDate != null) {
+        final sameBarcode = await _batchesCollection
+            .where('barcode', isEqualTo: product.barcode)
+            .get();
+        for (final doc in sameBarcode.docs) {
+          final expiry = doc.data()['expiry_date'];
+          if (expiry is Timestamp &&
+              _isSameDay(expiry, product.expiryDate!)) {
+            sameBatchRef = doc.reference;
+            break;
+          }
+        }
+      }
+
+      final existingRef = sameBatchRef;
+      await firebaseFirestore.runTransaction((transaction) async {
+        if (existingRef != null) {
+          final snapshot = await transaction.get(existingRef);
+          final data = snapshot.data();
+          if (data != null) {
+            final oldQuantity = _toDouble(data['quantity']);
+            transaction.update(existingRef, {
+              'quantity': oldQuantity + quantity,
+              'initial_quantity':
+                  _toDouble(data['initial_quantity'] ?? oldQuantity) +
+                      quantity,
+              'updated': FieldValue.serverTimestamp(),
+            });
+            _addMovement(
+              transaction: transaction,
+              batchId: snapshot.id,
+              batchData: data,
+              type: 'masuk',
+              quantity: quantity,
+              reason: 'scan',
+            );
+            return;
+          }
+        }
+
+        // batch baru dengan kode berurutan
+        final userSnapshot = await transaction.get(_userDocument);
+        final counter = _toInt(userSnapshot.data()?['batch_counter']) + 1;
+        final batchRef = _batchesCollection.doc();
+        final data = {
+          ...product.addProductJson(),
+          'batch_code': formatBatchCode(counter),
+          'initial_quantity': quantity,
+          'status': 'aktif',
+          'created': product.created ?? FieldValue.serverTimestamp(),
+          'updated': product.updated ?? FieldValue.serverTimestamp(),
+        };
+
+        transaction.set(batchRef, data);
+        transaction.update(_userDocument, {'batch_counter': counter});
+        _addMovement(
+          transaction: transaction,
+          batchId: batchRef.id,
+          batchData: data,
+          type: 'masuk',
+          quantity: quantity,
+          reason: 'scan',
+        );
+      });
+
+      Logger.success('addProduct');
     } catch (error) {
       Logger.error('addProduct error $error');
 

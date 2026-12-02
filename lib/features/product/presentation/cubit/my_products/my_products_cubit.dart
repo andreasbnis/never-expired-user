@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../../shared/extensions/product_sort_parsing.dart';
 import '../../../data/models/product_model.dart';
+import '../../../data/models/stock_allocation.dart';
 import '../../../domain/usecases/delete_my_product_usecase.dart';
 import '../../../domain/usecases/get_my_products_usecase.dart';
 import '../../../domain/usecases/update_my_product_quantity_usecase.dart';
@@ -84,6 +85,7 @@ class MyProductsCubit extends Cubit<MyProductsState> {
   Future<void> updateQuantity({
     required ProductModel product,
     required int newQuantity,
+    StockReason? reason,
   }) async {
     try {
       List<ProductModel> newProducts = [];
@@ -118,6 +120,7 @@ class MyProductsCubit extends Cubit<MyProductsState> {
           UpdateMyProductQuantityUseCaseParams(
             product: product,
             newQuantity: newQuantity,
+            reason: reason,
           ),
         );
 
