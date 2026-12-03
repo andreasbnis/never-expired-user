@@ -665,4 +665,13 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get reminderTime => 'Jam pengingat';
+
+  @override
+  String get scheduledReminders => 'Pengingat terjadwal';
+
+  @override
+  String get sendTestNotification => 'Kirim notifikasi uji';
+
+  @override
+  String get testNotificationBody => 'Ini notifikasi uji dari Never Expired';
 }

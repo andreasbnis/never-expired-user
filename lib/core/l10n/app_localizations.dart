@@ -530,6 +530,24 @@ abstract class AppLocalizations {
   /// **'Front and back photos are required'**
   String get photosRequired;
 
+  /// No description provided for @scheduledReminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled reminders'**
+  String get scheduledReminders;
+
+  /// No description provided for @sendTestNotification.
+  ///
+  /// In en, this message translates to:
+  /// **'Send test notification'**
+  String get sendTestNotification;
+
+  /// No description provided for @testNotificationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This is a test notification from Never Expired'**
+  String get testNotificationBody;
+
   /// No description provided for @reminderTitle.
   ///
   /// In en, this message translates to:

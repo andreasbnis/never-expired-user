@@ -250,5 +250,8 @@
     "reminderSettings": "Expiry reminders",
     "reminderEnabled": "Turn on reminders",
     "reminderSchedule": "Sent 6 months, 3 months, 1 month, 7 days and 1 day before expiry, and on the expiry day.",
-    "reminderTime": "Reminder time"
+    "reminderTime": "Reminder time",
+    "scheduledReminders": "Scheduled reminders",
+    "sendTestNotification": "Send test notification",
+    "testNotificationBody": "This is a test notification from Never Expired"
 }

@@ -250,5 +250,8 @@
     "reminderSettings": "Pengingat kedaluwarsa",
     "reminderEnabled": "Aktifkan pengingat",
     "reminderSchedule": "Dikirim 6 bulan, 3 bulan, 1 bulan, 7 hari, dan 1 hari sebelum kedaluwarsa, serta pada hari kedaluwarsa.",
-    "reminderTime": "Jam pengingat"
+    "reminderTime": "Jam pengingat",
+    "scheduledReminders": "Pengingat terjadwal",
+    "sendTestNotification": "Kirim notifikasi uji",
+    "testNotificationBody": "Ini notifikasi uji dari Never Expired"
 }

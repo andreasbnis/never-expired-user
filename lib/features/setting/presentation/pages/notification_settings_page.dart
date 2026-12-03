@@ -21,6 +21,21 @@ class _NotificationSettingsPageState extends State<NotificationSettingsPage> {
   final _service = sl<ExpiryReminderService>();
 
   late bool _enabled = _service.isEnabled;
+  int? _pending;
+
+  @override
+  void initState() {
+    super.initState();
+
+    _refreshPending();
+  }
+
+  Future<void> _refreshPending() async {
+    final count = await _service.pendingCount();
+    if (mounted) {
+      setState(() => _pending = count);
+    }
+  }
   late TimeOfDay _time = TimeOfDay(hour: _service.hour, minute: _service.minute);
 
   String get _timeText {
@@ -66,6 +81,32 @@ class _NotificationSettingsPageState extends State<NotificationSettingsPage> {
             ),
             onTap: _onPickTime,
           ),
+          const Divider(),
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            title: Text(
+              context.locale.scheduledReminders,
+              style: TextStyleConfig.title3,
+            ),
+            trailing: Text(
+              _pending == null ? '…' : '$_pending',
+              style: TextStyleConfig.title4,
+            ),
+            onTap: _refreshPending,
+          ),
+          if (_service.lastError != null)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: Text(
+                _service.lastError!,
+                style: const TextStyle(color: Colors.red, fontSize: 12),
+              ),
+            ),
+          const SizedBox(height: 8),
+          OutlinedButton(
+            onPressed: _onTest,
+            child: Text(context.locale.sendTestNotification),
+          ),
         ],
       ),
     );
@@ -98,6 +139,14 @@ class _NotificationSettingsPageState extends State<NotificationSettingsPage> {
     await _reschedule();
   }
 
+  Future<void> _onTest() async {
+    await _service.sendTest(
+      title: context.locale.reminderTitle,
+      body: context.locale.testNotificationBody,
+    );
+    await _refreshPending();
+  }
+
   Future<void> _reschedule() async {
     try {
       final locale = context.locale;
@@ -115,6 +164,7 @@ class _NotificationSettingsPageState extends State<NotificationSettingsPage> {
       );
       final summary = await sl<ProductRepository>().getDashboard();
       await _service.reschedule(batches: summary.batches, texts: texts);
+      await _refreshPending();
     } catch (_) {
       // dijadwalkan ulang saat beranda dibuka
     }

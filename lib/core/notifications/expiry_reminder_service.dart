@@ -76,6 +76,63 @@ class ExpiryReminderService {
 
   bool _initialized = false;
 
+  /// Untuk diagnosis di halaman pengaturan.
+  String? lastError;
+  int lastScheduledCount = 0;
+
+  Future<int> pendingCount() async {
+    try {
+      final pending = await plugin.pendingNotificationRequests();
+      return pending
+          .where((request) => (request.payload ?? '').startsWith(_payloadPrefix))
+          .length;
+    } catch (error) {
+      lastError = '$error';
+      return 0;
+    }
+  }
+
+  NotificationDetails _details({String? body}) {
+    return NotificationDetails(
+      android: AndroidNotificationDetails(
+        _channelId,
+        'Pengingat kedaluwarsa',
+        channelDescription: 'Pengingat sebelum barang kedaluwarsa',
+        importance: Importance.high,
+        priority: Priority.high,
+        styleInformation: body == null ? null : BigTextStyleInformation(body),
+      ),
+      iOS: const DarwinNotificationDetails(),
+    );
+  }
+
+  /// Notifikasi uji: satu langsung muncul, satu lagi 1 menit kemudian (terjadwal).
+  Future<void> sendTest({required String title, required String body}) async {
+    if (!_initialized) {
+      await init();
+    }
+    try {
+      await plugin.show(999001, title, body, _details(body: body));
+      await plugin.zonedSchedule(
+        999002,
+        title,
+        '$body (1 min)',
+        tz.TZDateTime.from(
+          DateTime.now().add(const Duration(minutes: 1)).toUtc(),
+          tz.UTC,
+        ),
+        _details(body: '$body (1 min)'),
+        androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+        uiLocalNotificationDateInterpretation:
+            UILocalNotificationDateInterpretation.absoluteTime,
+      );
+      lastError = null;
+    } catch (error) {
+      lastError = '$error';
+      Logger.error('ExpiryReminderService sendTest error $error');
+    }
+  }
+
   bool get isEnabled => sharedPreferences.getBool(_enabledKey) ?? true;
   int get hour => sharedPreferences.getInt(_hourKey) ?? 8;
   int get minute => sharedPreferences.getInt(_minuteKey) ?? 0;
@@ -130,6 +187,7 @@ class ExpiryReminderService {
       _initialized = true;
       Logger.success('ExpiryReminderService initialized');
     } catch (error) {
+      lastError = '$error';
       Logger.error('ExpiryReminderService init error $error');
     }
   }
@@ -272,9 +330,12 @@ class ExpiryReminderService {
         );
       }
 
+      lastScheduledCount = items.take(_maxScheduled).length;
+      lastError = null;
       Logger.success(
-          'ExpiryReminderService scheduled ${items.take(_maxScheduled).length} reminders');
+          'ExpiryReminderService scheduled $lastScheduledCount reminders');
     } catch (error) {
+      lastError = '$error';
       Logger.error('ExpiryReminderService reschedule error $error');
     }
   }

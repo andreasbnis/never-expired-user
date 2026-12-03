@@ -12,3 +12,14 @@
 
 # Flutter: komponen Play Core opsional yang tidak dipakai aplikasi ini
 -dontwarn com.google.android.play.core.**
+
+# flutter_local_notifications: notifikasi terjadwal disimpan dengan Gson.
+# Tanpa aturan ini R8 merusak data jadwal di build rilis.
+-keep class com.dexterous.** { *; }
+-keepattributes Signature
+-keepattributes *Annotation*
+-keep class com.google.gson.reflect.TypeToken { *; }
+-keep class * extends com.google.gson.reflect.TypeToken
+-keep class * implements com.google.gson.TypeAdapterFactory
+-keep class * implements com.google.gson.JsonSerializer
+-keep class * implements com.google.gson.JsonDeserializer

@@ -662,4 +662,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reminderTime => 'Reminder time';
+
+  @override
+  String get scheduledReminders => 'Scheduled reminders';
+
+  @override
+  String get sendTestNotification => 'Send test notification';
+
+  @override
+  String get testNotificationBody => 'This is a test notification from Never Expired';
 }
