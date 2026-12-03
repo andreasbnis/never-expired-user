@@ -722,4 +722,10 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get docExpired => 'Sudah habis';
+
+  @override
+  String get spacePersonal => 'Pribadi';
+
+  @override
+  String get spaceBusiness => 'UMKM';
 }

@@ -14,6 +14,8 @@ import '../../../setting/presentation/cubit/profile/profile_cubit.dart';
 import '../../widgets/my_product_filter_widget.dart';
 import '../../widgets/my_product_widget.dart';
 import '../../widgets/dashboard_view.dart';
+import '../../../../core/space/space_service.dart';
+import '../../../../service_locator.dart';
 import '../../../../shared/extensions/bottom_navigation_item_parsing.dart';
 import '../../../main/presentation/cubit/bottom_navigation/bottom_navigation_cubit.dart';
 import '../cubit/my_products_filter/my_products_filter_cubit.dart';
@@ -119,6 +121,7 @@ class _HomePageState extends State<HomePage> {
             ),
             body: Column(
               children: [
+                _spaceSwitcher(context),
                 _tabSwitcher(context),
                 Expanded(
                   child: _tab == 0
@@ -136,6 +139,59 @@ class _HomePageState extends State<HomePage> {
           );
         },
       ),
+    );
+  }
+
+  /// Pilihan ruang: Pribadi / UMKM (data terpisah).
+  Widget _spaceSwitcher(BuildContext context) {
+    final service = sl<SpaceService>();
+    return ValueListenableBuilder<AppSpace>(
+      valueListenable: service.current,
+      builder: (context, space, _) {
+        Widget chip(AppSpace value, String label, IconData icon) {
+          final selected = space == value;
+          return Padding(
+            padding: const EdgeInsets.only(right: 8),
+            child: ChoiceChip(
+              avatar: Icon(
+                icon,
+                size: 18,
+                color: selected ? Colors.white : const Color(0xFF0F766E),
+              ),
+              label: Text(label),
+              selected: selected,
+              showCheckmark: false,
+              selectedColor: const Color(0xFF0F766E),
+              labelStyle: TextStyle(
+                color: selected ? Colors.white : const Color(0xFF1B1F1D),
+                fontWeight: FontWeight.w600,
+              ),
+              onSelected: (_) async {
+                await service.change(value);
+                if (!mounted) return;
+                BlocProvider.of<MyProductsCubit>(this.context).init();
+              },
+            ),
+          );
+        }
+
+        return Padding(
+          padding: EdgeInsets.fromLTRB(
+            SizeConfig.horizontalPadding,
+            0,
+            SizeConfig.horizontalPadding,
+            6,
+          ),
+          child: Row(
+            children: [
+              chip(AppSpace.pribadi, context.locale.spacePersonal,
+                  Icons.home_outlined),
+              chip(AppSpace.umkm, context.locale.spaceBusiness,
+                  Icons.storefront_outlined),
+            ],
+          ),
+        );
+      },
     );
   }
 

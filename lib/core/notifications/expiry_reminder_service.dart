@@ -5,6 +5,7 @@ import 'package:timezone/data/latest_all.dart' as tz_data;
 import 'package:timezone/timezone.dart' as tz;
 
 import '../../features/document/data/document_model.dart';
+import '../space/space_service.dart';
 import '../../features/product/data/models/product_model.dart';
 import '../observers/logger.dart';
 
@@ -38,6 +39,7 @@ class ReminderTexts {
 /// Jawaban user atas pertanyaan "Barang ini masih ada?".
 class ReminderAnswer {
   final String batchId;
+  final AppSpace space;
 
   /// terpakai / dibuang / masih_ada
   final String answer;
@@ -45,6 +47,7 @@ class ReminderAnswer {
   const ReminderAnswer({
     required this.batchId,
     required this.answer,
+    this.space = AppSpace.pribadi,
   });
 }
 
@@ -201,7 +204,11 @@ class ExpiryReminderService {
     if (!payload.startsWith(_payloadPrefix)) {
       return;
     }
-    final batchId = payload.substring(_payloadPrefix.length).split('|').first;
+    // format: expiry|<ruang>|<batchId>|<titik>  (format lama: expiry|<batchId>|<titik>)
+    final parts = payload.substring(_payloadPrefix.length).split('|');
+    final hasSpace = parts.length >= 3;
+    final space = hasSpace ? AppSpace.fromValue(parts[0]) : AppSpace.pribadi;
+    final batchId = hasSpace ? parts[1] : parts.first;
     final action = response.actionId;
     if (batchId.isEmpty ||
         (action != _actionUsedUp &&
@@ -209,7 +216,11 @@ class ExpiryReminderService {
             action != _actionStillHave)) {
       return;
     }
-    pendingAnswer.value = ReminderAnswer(batchId: batchId, answer: action!);
+    pendingAnswer.value = ReminderAnswer(
+      batchId: batchId,
+      answer: action!,
+      space: space,
+    );
   }
 
   /// Hapus semua pengingat kedaluwarsa yang sudah terjadwal.
@@ -319,7 +330,7 @@ class ExpiryReminderService {
   /// Jadwalkan ulang semua pengingat dari daftar batch aktif.
   /// Batch yang sudah habis otomatis tidak dijadwalkan lagi.
   Future<void> reschedule({
-    required List<ProductModel> batches,
+    required Map<AppSpace, List<ProductModel>> batchesBySpace,
     required ReminderTexts texts,
   }) async {
     if (!_initialized) {
@@ -334,7 +345,9 @@ class ExpiryReminderService {
       final now = DateTime.now();
       final items = <_Reminder>[];
 
-      for (final batch in batches) {
+      for (final entry in batchesBySpace.entries) {
+       final space = entry.key;
+       for (final batch in entry.value) {
         final id = batch.id;
         final expiry = batch.expiryDate?.toDate();
         if (id == null || expiry == null || (batch.quantity ?? 0) <= 0) {
@@ -350,7 +363,9 @@ class ExpiryReminderService {
           5: (day, texts.today, true),
         };
 
-        final name = batch.name ?? '';
+        final name = space == AppSpace.umkm
+            ? '[UMKM] ${batch.name ?? ''}'
+            : batch.name ?? '';
         final code = batch.batchCode == null ? '' : ' (${batch.batchCode})';
 
         points.forEach((index, point) {
@@ -361,11 +376,12 @@ class ExpiryReminderService {
               id: ((id.hashCode & 0x7FFFFF) * 8) + index,
               at: at,
               body: '$name$code $text',
-              payload: '$_payloadPrefix$id|$index',
+              payload: '$_payloadPrefix${space.value}|$id|$index',
               ask: ask,
             ));
           }
         });
+       }
       }
 
       // yang paling dekat dulu, dibatasi jumlahnya

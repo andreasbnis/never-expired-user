@@ -719,4 +719,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get docExpired => 'Expired';
+
+  @override
+  String get spacePersonal => 'Personal';
+
+  @override
+  String get spaceBusiness => 'Business (UMKM)';
 }

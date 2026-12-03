@@ -1,3 +1,4 @@
+import '../../../../core/space/space_service.dart';
 import 'dart:io';
 
 import '../../../../core/errors/exception.dart';
@@ -133,12 +134,14 @@ class ProductRepositoryImpl implements ProductRepository {
   Future<void> confirmFinal({
     required String batchId,
     required String answer,
+    AppSpace space = AppSpace.pribadi,
   }) async {
     if (await networkInfo.isConnected) {
       try {
         await productRemoteDataSource.confirmFinal(
           batchId: batchId,
           answer: answer,
+          space: space,
         );
       } catch (error) {
         throw ServerException(
@@ -148,6 +151,11 @@ class ProductRepositoryImpl implements ProductRepository {
     } else {
       throw const NetworkException();
     }
+  }
+
+  @override
+  Future<Map<AppSpace, List<ProductModel>>> getActiveBatchesAllSpaces() {
+    return productRemoteDataSource.getActiveBatchesAllSpaces();
   }
 
   @override

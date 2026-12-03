@@ -7,6 +7,8 @@ import 'package:firebase_storage/firebase_storage.dart';
 import '../../../../core/observers/logger.dart';
 import '../../../../core/utils/image_compress_info.dart';
 import '../../../../shared/extensions/product_sort_parsing.dart';
+import '../../../../core/space/space_service.dart';
+import '../../../../service_locator.dart';
 import '../models/dashboard_summary.dart';
 import '../models/product_model.dart';
 import '../models/stock_allocation.dart';
@@ -40,7 +42,9 @@ abstract class ProductRemoteDataSource {
   Future<void> confirmFinal({
     required String batchId,
     required String answer,
+    AppSpace space = AppSpace.pribadi,
   });
+  Future<Map<AppSpace, List<ProductModel>>> getActiveBatchesAllSpaces();
   Future<List<ProductModel>> getGlobalProducts({
     required int limit,
     String? startFromId,
@@ -74,9 +78,15 @@ class ProductRemoteDataSourceImpl implements ProductRemoteDataSource {
     required this.imageCompressInfo,
   });
 
-  static const _batchesName = 'products';
-  static const _archivedName = 'archived_products';
-  static const _movementsName = 'stock_movements';
+  // Nama koleksi tergantung ruang aktif (Pribadi / UMKM).
+  AppSpace get _space => sl<SpaceService>().current.value;
+  String get _batchesName => '${_space.collectionPrefix}products';
+  String get _archivedName => '${_space.collectionPrefix}archived_products';
+  String get _movementsName => '${_space.collectionPrefix}stock_movements';
+
+  CollectionReference<Map<String, dynamic>> _batchesOf(AppSpace space) {
+    return _userDocument.collection('${space.collectionPrefix}products');
+  }
 
   DocumentReference<Map<String, dynamic>> get _userDocument {
     return firebaseFirestore
@@ -121,9 +131,13 @@ class ProductRemoteDataSourceImpl implements ProductRemoteDataSource {
     required String type,
     required double quantity,
     String? reason,
+    AppSpace? space,
   }) {
+    final name = space == null
+        ? _movementsName
+        : '${space.collectionPrefix}stock_movements';
     transaction.set(
-      _userDocument.collection(_movementsName).doc(),
+      _userDocument.collection(name).doc(),
       {
         'batch_id': batchId,
         'batch_code': batchData['batch_code'],
@@ -143,9 +157,13 @@ class ProductRemoteDataSourceImpl implements ProductRemoteDataSource {
     required Transaction transaction,
     required DocumentReference<Map<String, dynamic>> batchRef,
     required Map<String, dynamic> batchData,
+    AppSpace? space,
   }) {
+    final name = space == null
+        ? _archivedName
+        : '${space.collectionPrefix}archived_products';
     transaction.set(
-      _userDocument.collection(_archivedName).doc(batchRef.id),
+      _userDocument.collection(name).doc(batchRef.id),
       {
         ...batchData,
         'quantity': 0.0,
@@ -219,9 +237,7 @@ class ProductRemoteDataSourceImpl implements ProductRemoteDataSource {
       Logger.info(
           'getMyProducts params: limit $limit, startFromId $startFromId, barcode $barcode, name $name, categoryId $categoryId, locationId $locationId, sort $sort');
 
-      final user = firebaseAuth.currentUser;
-      final userDocument = firebaseFirestore.collection('users').doc(user?.uid);
-      final userProductsCollection = userDocument.collection('products');
+      final userProductsCollection = _batchesCollection;
 
       // QUERY START
       Query<Map<String, dynamic>> query;
@@ -584,11 +600,12 @@ class ProductRemoteDataSourceImpl implements ProductRemoteDataSource {
   Future<void> confirmFinal({
     required String batchId,
     required String answer,
+    AppSpace space = AppSpace.pribadi,
   }) async {
     try {
       Logger.info('confirmFinal params: batchId $batchId, answer $answer');
 
-      final batchRef = _batchesCollection.doc(batchId);
+      final batchRef = _batchesOf(space).doc(batchId);
 
       await firebaseFirestore.runTransaction((transaction) async {
         final snapshot = await transaction.get(batchRef);
@@ -618,12 +635,14 @@ class ProductRemoteDataSourceImpl implements ProductRemoteDataSource {
             type: reason.movementType,
             quantity: quantity,
             reason: reason.value,
+            space: space,
           );
         }
         _archiveBatch(
           transaction: transaction,
           batchRef: batchRef,
           batchData: {...data, 'final_confirmation': answer},
+          space: space,
         );
       });
 
@@ -633,6 +652,25 @@ class ProductRemoteDataSourceImpl implements ProductRemoteDataSource {
 
       rethrow;
     }
+  }
+
+  @override
+  Future<Map<AppSpace, List<ProductModel>>> getActiveBatchesAllSpaces() async {
+    final result = <AppSpace, List<ProductModel>>{};
+    for (final space in AppSpace.values) {
+      try {
+        final snapshot = await _batchesOf(space).get();
+        result[space] = snapshot.docs.map((doc) {
+          return ProductModel.fromJson(doc.data(), id: doc.id);
+        }).where((batch) {
+          return (batch.quantity ?? 0) > 0;
+        }).toList();
+      } catch (error) {
+        Logger.error('getActiveBatchesAllSpaces $space error $error');
+        result[space] = [];
+      }
+    }
+    return result;
   }
 
   @override
