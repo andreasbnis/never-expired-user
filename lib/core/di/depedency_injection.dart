@@ -1,3 +1,4 @@
+import '../notifications/expiry_reminder_service.dart';
 import '../../service_locator.dart';
 import '../networks/network_info.dart';
 import '../notifications/firebase_messaging_info.dart';
@@ -84,6 +85,14 @@ class CoreDI {
     sl.registerLazySingleton<LocalNotificationInfo>(() {
       return LocalNotificationInfoImpl(
         flutterLocalNotificationsPlugin: sl(),
+      );
+    });
+
+    // pengingat kedaluwarsa
+    sl.registerLazySingleton<ExpiryReminderService>(() {
+      return ExpiryReminderService(
+        plugin: sl(),
+        sharedPreferences: sl(),
       );
     });
 

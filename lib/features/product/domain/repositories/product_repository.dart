@@ -31,6 +31,10 @@ abstract class ProductRepository {
     required StockReason reason,
   });
   Future<DashboardSummary> getDashboard();
+  Future<void> confirmFinal({
+    required String batchId,
+    required String answer,
+  });
   Future<List<ProductModel>> getGlobalProducts({
     required int limit,
     String? startFromId,

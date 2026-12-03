@@ -235,5 +235,20 @@
     "movementOut": "Keluar",
     "movementAdjust": "Penyesuaian",
     "selectProduct": "Pilih barang",
-    "batch": "batch"
+    "batch": "batch",
+    "reminderTitle": "Pengingat kedaluwarsa",
+    "reminderIn6Months": "kedaluwarsa 6 bulan lagi",
+    "reminderIn3Months": "kedaluwarsa 3 bulan lagi",
+    "reminderIn1Month": "kedaluwarsa 1 bulan lagi",
+    "reminderIn7Days": "kedaluwarsa 7 hari lagi",
+    "reminderTomorrow": "kedaluwarsa besok. Barang ini masih ada?",
+    "reminderToday": "kedaluwarsa hari ini. Barang ini masih ada?",
+    "answerUsedUp": "Sudah terpakai",
+    "answerDiscarded": "Dibuang",
+    "answerStillHave": "Masih ada",
+    "answerSaved": "Jawaban disimpan",
+    "reminderSettings": "Pengingat kedaluwarsa",
+    "reminderEnabled": "Aktifkan pengingat",
+    "reminderSchedule": "Dikirim 6 bulan, 3 bulan, 1 bulan, 7 hari, dan 1 hari sebelum kedaluwarsa, serta pada hari kedaluwarsa.",
+    "reminderTime": "Jam pengingat"
 }

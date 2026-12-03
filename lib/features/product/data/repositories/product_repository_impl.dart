@@ -130,6 +130,27 @@ class ProductRepositoryImpl implements ProductRepository {
   }
 
   @override
+  Future<void> confirmFinal({
+    required String batchId,
+    required String answer,
+  }) async {
+    if (await networkInfo.isConnected) {
+      try {
+        await productRemoteDataSource.confirmFinal(
+          batchId: batchId,
+          answer: answer,
+        );
+      } catch (error) {
+        throw ServerException(
+          code: error,
+        );
+      }
+    } else {
+      throw const NetworkException();
+    }
+  }
+
+  @override
   Future<void> deleteMyProduct({
     required ProductModel product,
   }) async {

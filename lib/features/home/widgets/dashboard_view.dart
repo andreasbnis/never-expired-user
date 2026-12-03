@@ -2,7 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/notifications/expiry_reminder_service.dart';
+import '../../../core/utils/toast_info.dart';
 import '../../../service_locator.dart';
+import '../../../shared/configs/toast_type_parsing.dart';
 import '../../../shared/configs/route_config.dart';
 import '../../../shared/configs/size_config.dart';
 import '../../../shared/extensions/context_parsing.dart';
@@ -52,7 +55,63 @@ class _DashboardViewState extends State<DashboardView> {
   void initState() {
     super.initState();
 
-    _load();
+    sl<ExpiryReminderService>().pendingAnswer.addListener(_onAnswer);
+    _load().then((_) => _onAnswer());
+  }
+
+  @override
+  void dispose() {
+    sl<ExpiryReminderService>().pendingAnswer.removeListener(_onAnswer);
+
+    super.dispose();
+  }
+
+  /// Jawaban dari tombol notifikasi "Barang ini masih ada?".
+  Future<void> _onAnswer() async {
+    final service = sl<ExpiryReminderService>();
+    final answer = service.pendingAnswer.value;
+    if (answer == null || !mounted) {
+      return;
+    }
+    service.pendingAnswer.value = null;
+
+    try {
+      await sl<ProductRepository>().confirmFinal(
+        batchId: answer.batchId,
+        answer: answer.answer,
+      );
+      if (!mounted) return;
+      sl<ToastInfo>().showToast(
+        type: ToastType.success,
+        message: context.locale.answerSaved,
+      );
+      BlocProvider.of<MyProductsCubit>(context).init();
+    } catch (error) {
+      if (!mounted) return;
+      sl<ToastInfo>().showToast(
+        type: ToastType.error,
+        message: error.message,
+      );
+    }
+  }
+
+  void _reschedule(DashboardSummary summary) {
+    final locale = context.locale;
+    sl<ExpiryReminderService>().reschedule(
+      batches: summary.batches,
+      texts: ReminderTexts(
+        title: locale.reminderTitle,
+        in6Months: locale.reminderIn6Months,
+        in3Months: locale.reminderIn3Months,
+        in1Month: locale.reminderIn1Month,
+        in7Days: locale.reminderIn7Days,
+        tomorrow: locale.reminderTomorrow,
+        today: locale.reminderToday,
+        usedUp: locale.answerUsedUp,
+        discarded: locale.answerDiscarded,
+        stillHave: locale.answerStillHave,
+      ),
+    );
   }
 
   Future<void> _load() async {
@@ -63,6 +122,7 @@ class _DashboardViewState extends State<DashboardView> {
         _summary = summary;
         _error = null;
       });
+      _reschedule(summary);
     } catch (error) {
       if (!mounted) return;
       setState(() {

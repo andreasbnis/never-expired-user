@@ -1,3 +1,4 @@
+import '../../../../core/notifications/expiry_reminder_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -52,6 +53,9 @@ class _SplashPageState extends State<SplashPage> {
         // get ads
         BlocProvider.of<AdsCubit>(context).getAds(),
       ]);
+
+      // pengingat kedaluwarsa (setelah notifikasi FCM siap)
+      await sl<ExpiryReminderService>().init();
 
       // check login status
       final isLogin = await _onCheckLoginStatus();
