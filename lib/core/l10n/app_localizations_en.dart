@@ -533,4 +533,88 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get totalStock => 'Total stock';
+
+  @override
+  String get summary => 'Summary';
+
+  @override
+  String get inventory => 'Inventory';
+
+  @override
+  String get totalItems => 'Total Items';
+
+  @override
+  String get uniqueProducts => 'Unique products';
+
+  @override
+  String get totalBatches => 'Total Batches';
+
+  @override
+  String get activeBatches => 'Active batches';
+
+  @override
+  String get attention => 'Needs attention';
+
+  @override
+  String get recall => 'Recall';
+
+  @override
+  String get expiredLast7Days => 'Expired (7 days)';
+
+  @override
+  String get within0To7Days => '0–7 days';
+
+  @override
+  String get within8To30Days => '8–30 days';
+
+  @override
+  String get minimumStock => 'Minimum stock';
+
+  @override
+  String get nearestExpiry => 'Expiring Soonest';
+
+  @override
+  String get seeAll => 'See all';
+
+  @override
+  String get quickAccess => 'Quick Access';
+
+  @override
+  String get stockIn => 'Stock In';
+
+  @override
+  String get scan => 'Scan';
+
+  @override
+  String get recentActivity => 'Recent Activity';
+
+  @override
+  String get last3Days => '3 days';
+
+  @override
+  String get noActivity => 'No activity yet';
+
+  @override
+  String get expiredTag => 'Expired';
+
+  @override
+  String get today => 'Today';
+
+  @override
+  String get days => 'days';
+
+  @override
+  String get movementIn => 'In';
+
+  @override
+  String get movementOut => 'Out';
+
+  @override
+  String get movementAdjust => 'Adjustment';
+
+  @override
+  String get selectProduct => 'Select product';
+
+  @override
+  String get batch => 'batch';
 }

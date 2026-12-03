@@ -5,6 +5,7 @@ import '../../../../core/networks/network_info.dart';
 import '../../../../shared/extensions/product_sort_parsing.dart';
 import '../../domain/repositories/product_repository.dart';
 import '../datasources/product_remote_datasource.dart';
+import '../models/dashboard_summary.dart';
 import '../models/product_model.dart';
 import '../models/stock_allocation.dart';
 
@@ -103,6 +104,21 @@ class ProductRepositoryImpl implements ProductRepository {
           allocations: allocations,
           reason: reason,
         );
+      } catch (error) {
+        throw ServerException(
+          code: error,
+        );
+      }
+    } else {
+      throw const NetworkException();
+    }
+  }
+
+  @override
+  Future<DashboardSummary> getDashboard() async {
+    if (await networkInfo.isConnected) {
+      try {
+        return await productRemoteDataSource.getDashboard();
       } catch (error) {
         throw ServerException(
           code: error,

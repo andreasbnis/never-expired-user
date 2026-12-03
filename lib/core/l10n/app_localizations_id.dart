@@ -536,4 +536,88 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get totalStock => 'Total stok';
+
+  @override
+  String get summary => 'Ringkasan';
+
+  @override
+  String get inventory => 'Inventaris';
+
+  @override
+  String get totalItems => 'Total Item';
+
+  @override
+  String get uniqueProducts => 'Produk unik';
+
+  @override
+  String get totalBatches => 'Total Batch';
+
+  @override
+  String get activeBatches => 'Batch aktif';
+
+  @override
+  String get attention => 'Perhatian';
+
+  @override
+  String get recall => 'Recall';
+
+  @override
+  String get expiredLast7Days => 'Expired (7 hari)';
+
+  @override
+  String get within0To7Days => '0–7 hari';
+
+  @override
+  String get within8To30Days => '8–30 hari';
+
+  @override
+  String get minimumStock => 'Stok minimum';
+
+  @override
+  String get nearestExpiry => 'Kedaluwarsa Terdekat';
+
+  @override
+  String get seeAll => 'Lihat semua';
+
+  @override
+  String get quickAccess => 'Akses Cepat';
+
+  @override
+  String get stockIn => 'Stok Masuk';
+
+  @override
+  String get scan => 'Scan';
+
+  @override
+  String get recentActivity => 'Aktivitas Terakhir';
+
+  @override
+  String get last3Days => '3 hari';
+
+  @override
+  String get noActivity => 'Belum ada aktivitas';
+
+  @override
+  String get expiredTag => 'Kedaluwarsa';
+
+  @override
+  String get today => 'Hari ini';
+
+  @override
+  String get days => 'hari';
+
+  @override
+  String get movementIn => 'Masuk';
+
+  @override
+  String get movementOut => 'Keluar';
+
+  @override
+  String get movementAdjust => 'Penyesuaian';
+
+  @override
+  String get selectProduct => 'Pilih barang';
+
+  @override
+  String get batch => 'batch';
 }

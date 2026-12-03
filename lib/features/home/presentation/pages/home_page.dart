@@ -13,6 +13,9 @@ import '../../../product/presentation/cubit/my_products/my_products_cubit.dart';
 import '../../../setting/presentation/cubit/profile/profile_cubit.dart';
 import '../../widgets/my_product_filter_widget.dart';
 import '../../widgets/my_product_widget.dart';
+import '../../widgets/dashboard_view.dart';
+import '../../../../shared/extensions/bottom_navigation_item_parsing.dart';
+import '../../../main/presentation/cubit/bottom_navigation/bottom_navigation_cubit.dart';
 import '../cubit/my_products_filter/my_products_filter_cubit.dart';
 
 class HomePage extends StatefulWidget {
@@ -28,6 +31,9 @@ class _HomePageState extends State<HomePage> {
   final _refreshController = RefreshController(
     initialRefresh: false,
   );
+
+  // 0 = Ringkasan (dashboard), 1 = Inventaris (daftar batch)
+  int _tab = 0;
 
   @override
   void initState() {
@@ -111,7 +117,81 @@ class _HomePageState extends State<HomePage> {
               title: title,
               context: context,
             ),
-            body: Padding(
+            body: Column(
+              children: [
+                _tabSwitcher(context),
+                Expanded(
+                  child: _tab == 0
+                      ? DashboardView(
+                          onOpenInventory: () => setState(() => _tab = 1),
+                          onScan: () {
+                            BlocProvider.of<BottomNavigationCubit>(context)
+                                .onChanged(BottomNavigationItem.scan);
+                          },
+                        )
+                      : _inventory(context),
+                ),
+              ],
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  Widget _tabSwitcher(BuildContext context) {
+    Widget tab(int index, String label) {
+      final selected = _tab == index;
+      return Expanded(
+        child: GestureDetector(
+          onTap: () => setState(() => _tab = index),
+          child: Container(
+            height: 36,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: selected ? Colors.white : Colors.transparent,
+              borderRadius: BorderRadius.circular(9),
+            ),
+            child: Text(
+              label,
+              style: TextStyle(
+                fontSize: 14,
+                fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
+                color: selected
+                    ? const Color(0xFF134E4A)
+                    : const Color(0xFF5B635F),
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+
+    return Padding(
+      padding: EdgeInsets.fromLTRB(
+        SizeConfig.horizontalPadding,
+        4,
+        SizeConfig.horizontalPadding,
+        8,
+      ),
+      child: Container(
+        padding: const EdgeInsets.all(4),
+        decoration: BoxDecoration(
+          color: const Color(0xFFE6E9E7),
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Row(
+          children: [
+            tab(0, context.locale.summary),
+            tab(1, context.locale.inventory),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _inventory(BuildContext context) {
+    return Padding(
               padding: EdgeInsets.symmetric(
                 horizontal: SizeConfig.horizontalPadding,
               ),
@@ -172,11 +252,7 @@ class _HomePageState extends State<HomePage> {
                   ),
                 ],
               ),
-            ),
-          );
-        },
-      ),
-    );
+            );
   }
 
   Future<void> _onRefresh() async {
