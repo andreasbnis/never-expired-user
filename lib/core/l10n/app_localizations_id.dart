@@ -674,4 +674,52 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get testNotificationBody => 'Ini notifikasi uji dari Never Expired';
+
+  @override
+  String get documents => 'Dokumen';
+
+  @override
+  String get documentSim => 'SIM';
+
+  @override
+  String get documentStnk => 'STNK';
+
+  @override
+  String get documentPassport => 'Paspor';
+
+  @override
+  String get addDocument => 'Tambah Dokumen';
+
+  @override
+  String get editDocument => 'Ubah Dokumen';
+
+  @override
+  String get documentLabel => 'Label (opsional)';
+
+  @override
+  String get documentLabelHint => 'misal SIM C, STNK motor';
+
+  @override
+  String get validUntil => 'Berlaku sampai';
+
+  @override
+  String get noDocuments => 'Belum ada dokumen';
+
+  @override
+  String get deleteDocument => 'Hapus dokumen';
+
+  @override
+  String get documentPrivacyNote => 'Hanya jenis, label, dan tanggal berlaku yang disimpan. Tanpa nomor dokumen atau foto.';
+
+  @override
+  String get documentReminderTitle => 'Pengingat dokumen';
+
+  @override
+  String get docExpiresTomorrow => 'habis masa berlakunya besok';
+
+  @override
+  String get docExpiresToday => 'habis masa berlakunya hari ini';
+
+  @override
+  String get docExpired => 'Sudah habis';
 }

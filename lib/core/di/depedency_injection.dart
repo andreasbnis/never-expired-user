@@ -1,3 +1,4 @@
+import '../../features/document/data/document_repository.dart';
 import '../notifications/expiry_reminder_service.dart';
 import '../../service_locator.dart';
 import '../networks/network_info.dart';
@@ -93,6 +94,14 @@ class CoreDI {
       return ExpiryReminderService(
         plugin: sl(),
         sharedPreferences: sl(),
+      );
+    });
+
+    // dokumen (SIM/STNK/Paspor)
+    sl.registerLazySingleton<DocumentRepository>(() {
+      return DocumentRepository(
+        firebaseFirestore: sl(),
+        firebaseAuth: sl(),
       );
     });
 

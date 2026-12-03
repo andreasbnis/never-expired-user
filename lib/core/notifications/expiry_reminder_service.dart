@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timezone/data/latest_all.dart' as tz_data;
 import 'package:timezone/timezone.dart' as tz;
 
+import '../../features/document/data/document_model.dart';
 import '../../features/product/data/models/product_model.dart';
 import '../observers/logger.dart';
 
@@ -60,6 +61,7 @@ class ExpiryReminderService {
 
   static const _channelId = 'expiry_reminder';
   static const _payloadPrefix = 'expiry|';
+  static const _documentPrefix = 'document|';
   static const _enabledKey = 'reminder_enabled';
   static const _hourKey = 'reminder_hour';
   static const _minuteKey = 'reminder_minute';
@@ -84,7 +86,9 @@ class ExpiryReminderService {
     try {
       final pending = await plugin.pendingNotificationRequests();
       return pending
-          .where((request) => (request.payload ?? '').startsWith(_payloadPrefix))
+          .where((request) =>
+              (request.payload ?? '').startsWith(_payloadPrefix) ||
+              (request.payload ?? '').startsWith(_documentPrefix))
           .length;
     } catch (error) {
       lastError = '$error';
@@ -210,15 +214,98 @@ class ExpiryReminderService {
 
   /// Hapus semua pengingat kedaluwarsa yang sudah terjadwal.
   Future<void> cancelAll() async {
+    await _cancelPrefix(_payloadPrefix);
+    await _cancelPrefix(_documentPrefix);
+  }
+
+  Future<void> _cancelPrefix(String prefix) async {
     try {
       final pending = await plugin.pendingNotificationRequests();
       for (final request in pending) {
-        if ((request.payload ?? '').startsWith(_payloadPrefix)) {
+        if ((request.payload ?? '').startsWith(prefix)) {
           await plugin.cancel(request.id);
         }
       }
     } catch (error) {
-      Logger.error('ExpiryReminderService cancelAll error $error');
+      Logger.error('ExpiryReminderService cancel error $error');
+    }
+  }
+
+  /// Jadwalkan ulang pengingat dokumen (SIM/STNK/Paspor).
+  /// Di layar kunci isinya disembunyikan (visibility private).
+  Future<void> rescheduleDocuments({
+    required List<DocumentModel> documents,
+    required String title,
+    required Map<DocumentType, String> typeNames,
+    required ReminderTexts texts,
+    required String tomorrow,
+    required String today,
+  }) async {
+    if (!_initialized) {
+      await init();
+    }
+    await _cancelPrefix(_documentPrefix);
+    if (!isEnabled) {
+      return;
+    }
+
+    try {
+      final now = DateTime.now();
+      var count = 0;
+      for (final document in documents) {
+        final id = document.id;
+        final expiry = document.expiryDate?.toDate();
+        if (id == null || expiry == null) {
+          continue;
+        }
+        final day = DateTime(expiry.year, expiry.month, expiry.day);
+        final label = (document.label ?? '').trim();
+        final name = label.isEmpty ? typeNames[document.type] ?? '' : label;
+        final points = <(DateTime, String)>[
+          (_addMonths(day, -6), texts.in6Months),
+          (_addMonths(day, -3), texts.in3Months),
+          (_addMonths(day, -1), texts.in1Month),
+          (day.subtract(const Duration(days: 7)), texts.in7Days),
+          (day.subtract(const Duration(days: 1)), tomorrow),
+          (day, today),
+        ];
+
+        for (var index = 0; index < points.length; index++) {
+          final (date, text) = points[index];
+          final at = DateTime(date.year, date.month, date.day, hour, minute);
+          if (!at.isAfter(now)) {
+            continue;
+          }
+          final body = '$name $text';
+          await plugin.zonedSchedule(
+            0x40000000 + ((id.hashCode & 0x7FFFFF) * 8) + index,
+            title,
+            body,
+            tz.TZDateTime.from(at.toUtc(), tz.UTC),
+            NotificationDetails(
+              android: AndroidNotificationDetails(
+                _channelId,
+                'Pengingat kedaluwarsa',
+                channelDescription: 'Pengingat sebelum barang kedaluwarsa',
+                importance: Importance.high,
+                priority: Priority.high,
+                visibility: NotificationVisibility.private,
+                styleInformation: BigTextStyleInformation(body),
+              ),
+              iOS: const DarwinNotificationDetails(),
+            ),
+            payload: '$_documentPrefix$id|$index',
+            androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+            uiLocalNotificationDateInterpretation:
+                UILocalNotificationDateInterpretation.absoluteTime,
+          );
+          count++;
+        }
+      }
+      Logger.success('ExpiryReminderService scheduled $count document reminders');
+    } catch (error) {
+      lastError = '$error';
+      Logger.error('ExpiryReminderService rescheduleDocuments error $error');
     }
   }
 
@@ -238,7 +325,7 @@ class ExpiryReminderService {
     if (!_initialized) {
       await init();
     }
-    await cancelAll();
+    await _cancelPrefix(_payloadPrefix);
     if (!isEnabled) {
       return;
     }

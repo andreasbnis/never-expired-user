@@ -253,5 +253,21 @@
     "reminderTime": "Reminder time",
     "scheduledReminders": "Scheduled reminders",
     "sendTestNotification": "Send test notification",
-    "testNotificationBody": "This is a test notification from Never Expired"
+    "testNotificationBody": "This is a test notification from Never Expired",
+    "documents": "Documents",
+    "documentSim": "Driving licence (SIM)",
+    "documentStnk": "Vehicle registration (STNK)",
+    "documentPassport": "Passport",
+    "addDocument": "Add Document",
+    "editDocument": "Edit Document",
+    "documentLabel": "Label (optional)",
+    "documentLabelHint": "e.g. SIM C, motorbike STNK",
+    "validUntil": "Valid until",
+    "noDocuments": "No documents yet",
+    "deleteDocument": "Delete document",
+    "documentPrivacyNote": "Only the type, label and expiry date are stored. No document numbers or photos.",
+    "documentReminderTitle": "Document reminder",
+    "docExpiresTomorrow": "expires tomorrow",
+    "docExpiresToday": "expires today",
+    "docExpired": "Expired"
 }
