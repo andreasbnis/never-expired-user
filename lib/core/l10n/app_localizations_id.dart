@@ -620,4 +620,58 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get batch => 'batch';
+
+  @override
+  String get reminderTitle => 'Pengingat kedaluwarsa';
+
+  @override
+  String get reminderIn6Months => 'kedaluwarsa 6 bulan lagi';
+
+  @override
+  String get reminderIn3Months => 'kedaluwarsa 3 bulan lagi';
+
+  @override
+  String get reminderIn1Month => 'kedaluwarsa 1 bulan lagi';
+
+  @override
+  String get reminderIn7Days => 'kedaluwarsa 7 hari lagi';
+
+  @override
+  String get reminderTomorrow => 'kedaluwarsa besok. Barang ini masih ada?';
+
+  @override
+  String get reminderToday => 'kedaluwarsa hari ini. Barang ini masih ada?';
+
+  @override
+  String get answerUsedUp => 'Sudah terpakai';
+
+  @override
+  String get answerDiscarded => 'Dibuang';
+
+  @override
+  String get answerStillHave => 'Masih ada';
+
+  @override
+  String get answerSaved => 'Jawaban disimpan';
+
+  @override
+  String get reminderSettings => 'Pengingat kedaluwarsa';
+
+  @override
+  String get reminderEnabled => 'Aktifkan pengingat';
+
+  @override
+  String get reminderSchedule => 'Dikirim 6 bulan, 3 bulan, 1 bulan, 7 hari, dan 1 hari sebelum kedaluwarsa, serta pada hari kedaluwarsa.';
+
+  @override
+  String get reminderTime => 'Jam pengingat';
+
+  @override
+  String get scheduledReminders => 'Pengingat terjadwal';
+
+  @override
+  String get sendTestNotification => 'Kirim notifikasi uji';
+
+  @override
+  String get testNotificationBody => 'Ini notifikasi uji dari Never Expired';
 }

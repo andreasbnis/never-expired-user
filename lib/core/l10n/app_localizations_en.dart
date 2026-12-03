@@ -617,4 +617,58 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get batch => 'batch';
+
+  @override
+  String get reminderTitle => 'Expiry reminder';
+
+  @override
+  String get reminderIn6Months => 'expires in 6 months';
+
+  @override
+  String get reminderIn3Months => 'expires in 3 months';
+
+  @override
+  String get reminderIn1Month => 'expires in 1 month';
+
+  @override
+  String get reminderIn7Days => 'expires in 7 days';
+
+  @override
+  String get reminderTomorrow => 'expires tomorrow. Do you still have it?';
+
+  @override
+  String get reminderToday => 'expires today. Do you still have it?';
+
+  @override
+  String get answerUsedUp => 'Used up';
+
+  @override
+  String get answerDiscarded => 'Discarded';
+
+  @override
+  String get answerStillHave => 'Still have it';
+
+  @override
+  String get answerSaved => 'Answer saved';
+
+  @override
+  String get reminderSettings => 'Expiry reminders';
+
+  @override
+  String get reminderEnabled => 'Turn on reminders';
+
+  @override
+  String get reminderSchedule => 'Sent 6 months, 3 months, 1 month, 7 days and 1 day before expiry, and on the expiry day.';
+
+  @override
+  String get reminderTime => 'Reminder time';
+
+  @override
+  String get scheduledReminders => 'Scheduled reminders';
+
+  @override
+  String get sendTestNotification => 'Send test notification';
+
+  @override
+  String get testNotificationBody => 'This is a test notification from Never Expired';
 }

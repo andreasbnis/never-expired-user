@@ -24,6 +24,7 @@ import '../../../product/presentation/cubit/submitted_new_products/submitted_new
 import '../cubit/profile/profile_cubit.dart';
 import '../widgets/profile_loading_widget.dart';
 import '../widgets/setting_item_widget.dart';
+import 'notification_settings_page.dart';
 
 class SettingsPage extends StatefulWidget {
   const SettingsPage({super.key});
@@ -208,7 +209,11 @@ class _SettingsPageState extends State<SettingsPage> {
   }
 
   void _onNotifications() {
-    // TODO: go to notification settings
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (context) => const NotificationSettingsPage(),
+      ),
+    );
   }
 
   void _onDisplays() {

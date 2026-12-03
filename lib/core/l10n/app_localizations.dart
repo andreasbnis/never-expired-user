@@ -530,6 +530,114 @@ abstract class AppLocalizations {
   /// **'Front and back photos are required'**
   String get photosRequired;
 
+  /// No description provided for @scheduledReminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled reminders'**
+  String get scheduledReminders;
+
+  /// No description provided for @sendTestNotification.
+  ///
+  /// In en, this message translates to:
+  /// **'Send test notification'**
+  String get sendTestNotification;
+
+  /// No description provided for @testNotificationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This is a test notification from Never Expired'**
+  String get testNotificationBody;
+
+  /// No description provided for @reminderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Expiry reminder'**
+  String get reminderTitle;
+
+  /// No description provided for @reminderIn6Months.
+  ///
+  /// In en, this message translates to:
+  /// **'expires in 6 months'**
+  String get reminderIn6Months;
+
+  /// No description provided for @reminderIn3Months.
+  ///
+  /// In en, this message translates to:
+  /// **'expires in 3 months'**
+  String get reminderIn3Months;
+
+  /// No description provided for @reminderIn1Month.
+  ///
+  /// In en, this message translates to:
+  /// **'expires in 1 month'**
+  String get reminderIn1Month;
+
+  /// No description provided for @reminderIn7Days.
+  ///
+  /// In en, this message translates to:
+  /// **'expires in 7 days'**
+  String get reminderIn7Days;
+
+  /// No description provided for @reminderTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'expires tomorrow. Do you still have it?'**
+  String get reminderTomorrow;
+
+  /// No description provided for @reminderToday.
+  ///
+  /// In en, this message translates to:
+  /// **'expires today. Do you still have it?'**
+  String get reminderToday;
+
+  /// No description provided for @answerUsedUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Used up'**
+  String get answerUsedUp;
+
+  /// No description provided for @answerDiscarded.
+  ///
+  /// In en, this message translates to:
+  /// **'Discarded'**
+  String get answerDiscarded;
+
+  /// No description provided for @answerStillHave.
+  ///
+  /// In en, this message translates to:
+  /// **'Still have it'**
+  String get answerStillHave;
+
+  /// No description provided for @answerSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer saved'**
+  String get answerSaved;
+
+  /// No description provided for @reminderSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Expiry reminders'**
+  String get reminderSettings;
+
+  /// No description provided for @reminderEnabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on reminders'**
+  String get reminderEnabled;
+
+  /// No description provided for @reminderSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent 6 months, 3 months, 1 month, 7 days and 1 day before expiry, and on the expiry day.'**
+  String get reminderSchedule;
+
+  /// No description provided for @reminderTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder time'**
+  String get reminderTime;
+
   /// No description provided for @summary.
   ///
   /// In en, this message translates to:

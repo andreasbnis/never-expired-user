@@ -37,6 +37,10 @@ abstract class ProductRemoteDataSource {
     required StockReason reason,
   });
   Future<DashboardSummary> getDashboard();
+  Future<void> confirmFinal({
+    required String batchId,
+    required String answer,
+  });
   Future<List<ProductModel>> getGlobalProducts({
     required int limit,
     String? startFromId,
@@ -571,6 +575,61 @@ class ProductRemoteDataSourceImpl implements ProductRemoteDataSource {
       );
     } catch (error) {
       Logger.error('getDashboard error $error');
+
+      rethrow;
+    }
+  }
+
+  @override
+  Future<void> confirmFinal({
+    required String batchId,
+    required String answer,
+  }) async {
+    try {
+      Logger.info('confirmFinal params: batchId $batchId, answer $answer');
+
+      final batchRef = _batchesCollection.doc(batchId);
+
+      await firebaseFirestore.runTransaction((transaction) async {
+        final snapshot = await transaction.get(batchRef);
+        final data = snapshot.data();
+        if (data == null) {
+          // batch sudah habis/diarsipkan
+          return;
+        }
+
+        if (answer == 'masih_ada') {
+          transaction.update(batchRef, {
+            'final_confirmation': answer,
+            'updated': FieldValue.serverTimestamp(),
+          });
+          return;
+        }
+
+        // terpakai / dibuang: sisa stok dikeluarkan dan batch diarsipkan
+        final quantity = _toDouble(data['quantity']);
+        final reason =
+            answer == 'dibuang' ? StockReason.discarded : StockReason.used;
+        if (quantity > 0) {
+          _addMovement(
+            transaction: transaction,
+            batchId: batchRef.id,
+            batchData: data,
+            type: reason.movementType,
+            quantity: quantity,
+            reason: reason.value,
+          );
+        }
+        _archiveBatch(
+          transaction: transaction,
+          batchRef: batchRef,
+          batchData: {...data, 'final_confirmation': answer},
+        );
+      });
+
+      Logger.success('confirmFinal');
+    } catch (error) {
+      Logger.error('confirmFinal error $error');
 
       rethrow;
     }
