@@ -253,5 +253,21 @@
     "reminderTime": "Jam pengingat",
     "scheduledReminders": "Pengingat terjadwal",
     "sendTestNotification": "Kirim notifikasi uji",
-    "testNotificationBody": "Ini notifikasi uji dari Never Expired"
+    "testNotificationBody": "Ini notifikasi uji dari Never Expired",
+    "documents": "Dokumen",
+    "documentSim": "SIM",
+    "documentStnk": "STNK",
+    "documentPassport": "Paspor",
+    "addDocument": "Tambah Dokumen",
+    "editDocument": "Ubah Dokumen",
+    "documentLabel": "Label (opsional)",
+    "documentLabelHint": "misal SIM C, STNK motor",
+    "validUntil": "Berlaku sampai",
+    "noDocuments": "Belum ada dokumen",
+    "deleteDocument": "Hapus dokumen",
+    "documentPrivacyNote": "Hanya jenis, label, dan tanggal berlaku yang disimpan. Tanpa nomor dokumen atau foto.",
+    "documentReminderTitle": "Pengingat dokumen",
+    "docExpiresTomorrow": "habis masa berlakunya besok",
+    "docExpiresToday": "habis masa berlakunya hari ini",
+    "docExpired": "Sudah habis"
 }

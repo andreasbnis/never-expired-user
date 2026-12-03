@@ -6,6 +6,7 @@ import '../../../../shared/configs/size_config.dart';
 import '../../../../shared/configs/text_style_config.dart';
 import '../../../../shared/extensions/context_parsing.dart';
 import '../../../../shared/widgets/app_bars/app_bar_widget.dart';
+import '../../../document/presentation/document_reminders.dart';
 import '../../../product/domain/repositories/product_repository.dart';
 
 /// Pengaturan pengingat kedaluwarsa: aktif/nonaktif dan jam kirim.
@@ -162,8 +163,10 @@ class _NotificationSettingsPageState extends State<NotificationSettingsPage> {
         discarded: locale.answerDiscarded,
         stillHave: locale.answerStillHave,
       );
+      final documentsFuture = rescheduleDocumentReminders(context);
       final summary = await sl<ProductRepository>().getDashboard();
       await _service.reschedule(batches: summary.batches, texts: texts);
+      await documentsFuture;
       await _refreshPending();
     } catch (_) {
       // dijadwalkan ulang saat beranda dibuka

@@ -25,6 +25,7 @@ import '../cubit/profile/profile_cubit.dart';
 import '../widgets/profile_loading_widget.dart';
 import '../widgets/setting_item_widget.dart';
 import 'notification_settings_page.dart';
+import '../../../document/presentation/documents_page.dart';
 
 class SettingsPage extends StatefulWidget {
   const SettingsPage({super.key});
@@ -119,6 +120,10 @@ class _SettingsPageState extends State<SettingsPage> {
               ),
             ),
             SettingItemWidget(
+              label: context.locale.documents,
+              onTap: _onDocuments,
+            ),
+            SettingItemWidget(
               label: context.locale.productLocations,
               onTap: _onProductLocations,
             ),
@@ -206,6 +211,14 @@ class _SettingsPageState extends State<SettingsPage> {
 
   void _onProductLocations() {
     context.goNamed(RouteConfig.productLocationSetting.name);
+  }
+
+  void _onDocuments() {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (context) => const DocumentsPage(),
+      ),
+    );
   }
 
   void _onNotifications() {

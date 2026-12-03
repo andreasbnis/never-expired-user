@@ -671,4 +671,52 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get testNotificationBody => 'This is a test notification from Never Expired';
+
+  @override
+  String get documents => 'Documents';
+
+  @override
+  String get documentSim => 'Driving licence (SIM)';
+
+  @override
+  String get documentStnk => 'Vehicle registration (STNK)';
+
+  @override
+  String get documentPassport => 'Passport';
+
+  @override
+  String get addDocument => 'Add Document';
+
+  @override
+  String get editDocument => 'Edit Document';
+
+  @override
+  String get documentLabel => 'Label (optional)';
+
+  @override
+  String get documentLabelHint => 'e.g. SIM C, motorbike STNK';
+
+  @override
+  String get validUntil => 'Valid until';
+
+  @override
+  String get noDocuments => 'No documents yet';
+
+  @override
+  String get deleteDocument => 'Delete document';
+
+  @override
+  String get documentPrivacyNote => 'Only the type, label and expiry date are stored. No document numbers or photos.';
+
+  @override
+  String get documentReminderTitle => 'Document reminder';
+
+  @override
+  String get docExpiresTomorrow => 'expires tomorrow';
+
+  @override
+  String get docExpiresToday => 'expires today';
+
+  @override
+  String get docExpired => 'Expired';
 }

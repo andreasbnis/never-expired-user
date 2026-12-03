@@ -14,6 +14,7 @@ import '../../../shared/extensions/string_parsing.dart';
 import '../../../shared/extensions/timestamp_parsing.dart';
 import '../../../shared/widgets/images/network_image_widget.dart';
 import '../../../shared/widgets/states/state_error_widget.dart';
+import '../../document/presentation/document_reminders.dart';
 import '../../product/data/models/dashboard_summary.dart';
 import '../../product/data/models/product_model.dart';
 import '../../product/domain/repositories/product_repository.dart';
@@ -123,6 +124,7 @@ class _DashboardViewState extends State<DashboardView> {
         _error = null;
       });
       _reschedule(summary);
+      rescheduleDocumentReminders(context);
     } catch (error) {
       if (!mounted) return;
       setState(() {

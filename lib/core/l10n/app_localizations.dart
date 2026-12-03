@@ -530,6 +530,102 @@ abstract class AppLocalizations {
   /// **'Front and back photos are required'**
   String get photosRequired;
 
+  /// No description provided for @documents.
+  ///
+  /// In en, this message translates to:
+  /// **'Documents'**
+  String get documents;
+
+  /// No description provided for @documentSim.
+  ///
+  /// In en, this message translates to:
+  /// **'Driving licence (SIM)'**
+  String get documentSim;
+
+  /// No description provided for @documentStnk.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle registration (STNK)'**
+  String get documentStnk;
+
+  /// No description provided for @documentPassport.
+  ///
+  /// In en, this message translates to:
+  /// **'Passport'**
+  String get documentPassport;
+
+  /// No description provided for @addDocument.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Document'**
+  String get addDocument;
+
+  /// No description provided for @editDocument.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Document'**
+  String get editDocument;
+
+  /// No description provided for @documentLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Label (optional)'**
+  String get documentLabel;
+
+  /// No description provided for @documentLabelHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. SIM C, motorbike STNK'**
+  String get documentLabelHint;
+
+  /// No description provided for @validUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Valid until'**
+  String get validUntil;
+
+  /// No description provided for @noDocuments.
+  ///
+  /// In en, this message translates to:
+  /// **'No documents yet'**
+  String get noDocuments;
+
+  /// No description provided for @deleteDocument.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete document'**
+  String get deleteDocument;
+
+  /// No description provided for @documentPrivacyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the type, label and expiry date are stored. No document numbers or photos.'**
+  String get documentPrivacyNote;
+
+  /// No description provided for @documentReminderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Document reminder'**
+  String get documentReminderTitle;
+
+  /// No description provided for @docExpiresTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'expires tomorrow'**
+  String get docExpiresTomorrow;
+
+  /// No description provided for @docExpiresToday.
+  ///
+  /// In en, this message translates to:
+  /// **'expires today'**
+  String get docExpiresToday;
+
+  /// No description provided for @docExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get docExpired;
+
   /// No description provided for @scheduledReminders.
   ///
   /// In en, this message translates to:
