@@ -159,6 +159,11 @@ class ProductRepositoryImpl implements ProductRepository {
   }
 
   @override
+  Future<List<StockMovementModel>> getMovements({int days = 90}) {
+    return productRemoteDataSource.getMovements(days: days);
+  }
+
+  @override
   Future<void> deleteMyProduct({
     required ProductModel product,
   }) async {

@@ -271,5 +271,13 @@
     "docExpiresToday": "habis masa berlakunya hari ini",
     "docExpired": "Sudah habis",
     "spacePersonal": "Pribadi",
-    "spaceBusiness": "UMKM"
+    "spaceBusiness": "UMKM",
+    "purchasePrice": "Harga beli per satuan (opsional)",
+    "purchasePriceHint": "misal 15000",
+    "stockValue": "Nilai stok",
+    "riskValue": "Nilai berisiko",
+    "riskValueCaption": "Kedaluwarsa / ≤30 hari",
+    "stockValueCaption": "Dari harga beli",
+    "exportExcel": "Ekspor Excel",
+    "exportExcelCaption": "Daftar stok + riwayat 90 hari"
 }

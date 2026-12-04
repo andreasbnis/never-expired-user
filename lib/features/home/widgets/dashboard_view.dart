@@ -21,7 +21,9 @@ import '../../product/data/models/product_model.dart';
 import '../../product/domain/repositories/product_repository.dart';
 import '../../product/presentation/cubit/my_products/my_products_cubit.dart';
 import '../../product/presentation/pages/product_details_page.dart';
+import '../../product/presentation/export_excel.dart';
 import '../../product/presentation/pages/stock_out_page.dart';
+import 'package:intl/intl.dart';
 
 /// Warna mengikuti prototipe dashboard.
 class _DashColors {
@@ -212,6 +214,30 @@ class _DashboardViewState extends State<DashboardView> {
             ),
           ],
         ),
+        if (sl<SpaceService>().current.value == AppSpace.umkm) ...[
+          const SizedBox(height: 10),
+          Row(
+            children: [
+              Expanded(
+                child: _moneyCard(
+                  locale.stockValue,
+                  summary.stockValue,
+                  locale.stockValueCaption,
+                  _DashColors.text,
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: _moneyCard(
+                  locale.riskValue,
+                  summary.riskValue,
+                  locale.riskValueCaption,
+                  const Color(0xFF991B1B),
+                ),
+              ),
+            ],
+          ),
+        ],
         const SizedBox(height: 16),
         _sectionTitle(locale.attention),
         const SizedBox(height: 8),
@@ -311,6 +337,39 @@ class _DashboardViewState extends State<DashboardView> {
             ),
           ],
         ),
+        const SizedBox(height: 8),
+        Material(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(14),
+          child: ListTile(
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(14),
+            ),
+            leading: const Icon(
+              Icons.table_chart_outlined,
+              color: _DashColors.accent,
+            ),
+            title: Text(
+              locale.exportExcel,
+              style: const TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            subtitle: Text(
+              locale.exportExcelCaption,
+              style: const TextStyle(fontSize: 12),
+            ),
+            trailing: _exporting
+                ? const SizedBox(
+                    width: 20,
+                    height: 20,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  )
+                : const Icon(Icons.ios_share, color: _DashColors.muted),
+            onTap: _exporting ? null : () => _onExport(summary),
+          ),
+        ),
         const SizedBox(height: 16),
         Text.rich(
           TextSpan(
@@ -375,6 +434,71 @@ class _DashboardViewState extends State<DashboardView> {
         ],
       ),
     );
+  }
+
+  Widget _moneyCard(String title, double value, String caption, Color color) {
+    final text = NumberFormat.currency(
+      locale: 'id',
+      symbol: 'Rp ',
+      decimalDigits: 0,
+    ).format(value);
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(14),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            title,
+            style: const TextStyle(fontSize: 12, color: _DashColors.muted),
+          ),
+          const SizedBox(height: 4),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerLeft,
+            child: Text(
+              text,
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.w700,
+                color: color,
+              ),
+            ),
+          ),
+          const SizedBox(height: 2),
+          Text(
+            caption,
+            style: const TextStyle(fontSize: 11, color: _DashColors.muted),
+          ),
+        ],
+      ),
+    );
+  }
+
+  bool _exporting = false;
+
+  Future<void> _onExport(DashboardSummary summary) async {
+    setState(() => _exporting = true);
+    try {
+      final movements = await sl<ProductRepository>().getMovements(days: 90);
+      await exportStockToExcel(
+        space: sl<SpaceService>().current.value,
+        batches: summary.batches,
+        movements: movements,
+      );
+    } catch (error) {
+      if (mounted) {
+        sl<ToastInfo>().showToast(
+          type: ToastType.error,
+          message: error.message,
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _exporting = false);
+    }
   }
 
   Widget _attention(String label, String value, Color bg, Color fg) {

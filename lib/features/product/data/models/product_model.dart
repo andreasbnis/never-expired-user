@@ -24,6 +24,7 @@ class ProductModel extends ProductEntity {
     super.expiryDate,
     super.batchCode,
     super.initialQuantity,
+    super.purchasePrice,
     super.submitStatus,
   });
 
@@ -58,6 +59,7 @@ class ProductModel extends ProductEntity {
       expiryDate: json['expiry_date'],
       batchCode: json['batch_code'],
       initialQuantity: DynamicParsing(json['initial_quantity']).dynamicToDouble,
+      purchasePrice: DynamicParsing(json['purchase_price']).dynamicToDouble,
       submitStatus: json['submit_status'],
     );
   }
@@ -80,6 +82,7 @@ class ProductModel extends ProductEntity {
     Timestamp? expiryDate,
     String? batchCode,
     double? initialQuantity,
+    double? purchasePrice,
     String? submitStatus,
   }) {
     return ProductModel(
@@ -100,6 +103,7 @@ class ProductModel extends ProductEntity {
       expiryDate: expiryDate ?? this.expiryDate,
       batchCode: batchCode ?? this.batchCode,
       initialQuantity: initialQuantity ?? this.initialQuantity,
+      purchasePrice: purchasePrice ?? this.purchasePrice,
       submitStatus: submitStatus ?? this.submitStatus,
     );
   }
@@ -126,6 +130,7 @@ class ProductModel extends ProductEntity {
         location: location?.location,
       ).toJson(),
       'expiry_date': expiryDate,
+      if (purchasePrice != null) 'purchase_price': purchasePrice,
     };
   }
 

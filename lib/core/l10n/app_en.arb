@@ -271,5 +271,13 @@
     "docExpiresToday": "expires today",
     "docExpired": "Expired",
     "spacePersonal": "Personal",
-    "spaceBusiness": "Business (UMKM)"
+    "spaceBusiness": "Business (UMKM)",
+    "purchasePrice": "Purchase price per unit (optional)",
+    "purchasePriceHint": "e.g. 15000",
+    "stockValue": "Stock value",
+    "riskValue": "Value at risk",
+    "riskValueCaption": "Expired or ≤30 days",
+    "stockValueCaption": "From purchase prices",
+    "exportExcel": "Export to Excel",
+    "exportExcelCaption": "Stock list + last 90 days history"
 }
