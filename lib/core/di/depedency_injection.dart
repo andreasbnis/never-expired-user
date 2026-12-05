@@ -1,3 +1,4 @@
+import '../../features/temp_barcode/temp_barcode_repository.dart';
 import '../space/space_service.dart';
 import '../../features/document/data/document_repository.dart';
 import '../notifications/expiry_reminder_service.dart';
@@ -109,6 +110,14 @@ class CoreDI {
     // ruang aktif (Pribadi / UMKM)
     sl.registerLazySingleton<SpaceService>(() {
       return SpaceService(sharedPreferences: sl());
+    });
+
+    // barcode sementara UMKM
+    sl.registerLazySingleton<TempBarcodeRepository>(() {
+      return TempBarcodeRepository(
+        firebaseFirestore: sl(),
+        firebaseAuth: sl(),
+      );
     });
 
     // open app info

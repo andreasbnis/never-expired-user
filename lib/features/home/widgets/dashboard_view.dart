@@ -22,6 +22,7 @@ import '../../product/domain/repositories/product_repository.dart';
 import '../../product/presentation/cubit/my_products/my_products_cubit.dart';
 import '../../product/presentation/pages/product_details_page.dart';
 import '../../product/presentation/export_excel.dart';
+import '../../temp_barcode/temp_barcode_page.dart';
 import '../../product/presentation/pages/stock_out_page.dart';
 import 'package:intl/intl.dart';
 
@@ -370,6 +371,42 @@ class _DashboardViewState extends State<DashboardView> {
             onTap: _exporting ? null : () => _onExport(summary),
           ),
         ),
+        if (sl<SpaceService>().current.value == AppSpace.umkm) ...[
+          const SizedBox(height: 8),
+          Material(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(14),
+            child: ListTile(
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(14),
+              ),
+              leading: const Icon(
+                Icons.qr_code_2,
+                color: _DashColors.accent,
+              ),
+              title: Text(
+                locale.tempBarcode,
+                style: const TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              subtitle: Text(
+                locale.tempBarcodeCaption,
+                style: const TextStyle(fontSize: 12),
+              ),
+              trailing: const Icon(
+                Icons.chevron_right,
+                color: _DashColors.muted,
+              ),
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (context) => const TempBarcodePage(),
+                ),
+              ),
+            ),
+          ),
+        ],
         const SizedBox(height: 16),
         Text.rich(
           TextSpan(

@@ -752,4 +752,25 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get exportExcelCaption => 'Daftar stok + riwayat 90 hari';
+
+  @override
+  String get tempBarcode => 'Barcode sementara';
+
+  @override
+  String get tempBarcodeInfo => 'Untuk produk buatan sendiri yang belum punya barcode resmi. Kode diawali angka 2 (rentang GS1 untuk peredaran terbatas), jadi tidak bentrok dengan barcode resmi. Cetak labelnya, lalu daftarkan produknya supaya bisa di-scan.';
+
+  @override
+  String get noTempBarcode => 'Belum ada barcode sementara';
+
+  @override
+  String get createTempBarcode => 'Buat barcode baru';
+
+  @override
+  String get shareOrPrint => 'Bagikan / Cetak';
+
+  @override
+  String get registerProduct => 'Daftarkan produk';
+
+  @override
+  String get tempBarcodeCaption => 'Untuk produk tanpa barcode resmi';
 }
