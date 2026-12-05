@@ -530,6 +530,48 @@ abstract class AppLocalizations {
   /// **'Front and back photos are required'**
   String get photosRequired;
 
+  /// No description provided for @tempBarcode.
+  ///
+  /// In en, this message translates to:
+  /// **'Temporary barcode'**
+  String get tempBarcode;
+
+  /// No description provided for @tempBarcodeInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'For your own products without an official barcode. Codes start with 2 (GS1 range for limited circulation), so they never clash with official barcodes. Print the label, then register the product so it can be scanned.'**
+  String get tempBarcodeInfo;
+
+  /// No description provided for @noTempBarcode.
+  ///
+  /// In en, this message translates to:
+  /// **'No temporary barcodes yet'**
+  String get noTempBarcode;
+
+  /// No description provided for @createTempBarcode.
+  ///
+  /// In en, this message translates to:
+  /// **'Create new barcode'**
+  String get createTempBarcode;
+
+  /// No description provided for @shareOrPrint.
+  ///
+  /// In en, this message translates to:
+  /// **'Share / Print'**
+  String get shareOrPrint;
+
+  /// No description provided for @registerProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Register product'**
+  String get registerProduct;
+
+  /// No description provided for @tempBarcodeCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'For products without an official barcode'**
+  String get tempBarcodeCaption;
+
   /// No description provided for @purchasePrice.
   ///
   /// In en, this message translates to:

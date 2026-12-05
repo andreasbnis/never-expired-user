@@ -279,5 +279,12 @@
     "riskValueCaption": "Expired or ≤30 days",
     "stockValueCaption": "From purchase prices",
     "exportExcel": "Export to Excel",
-    "exportExcelCaption": "Stock list + last 90 days history"
+    "exportExcelCaption": "Stock list + last 90 days history",
+    "tempBarcode": "Temporary barcode",
+    "tempBarcodeInfo": "For your own products without an official barcode. Codes start with 2 (GS1 range for limited circulation), so they never clash with official barcodes. Print the label, then register the product so it can be scanned.",
+    "noTempBarcode": "No temporary barcodes yet",
+    "createTempBarcode": "Create new barcode",
+    "shareOrPrint": "Share / Print",
+    "registerProduct": "Register product",
+    "tempBarcodeCaption": "For products without an official barcode"
 }

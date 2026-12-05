@@ -279,5 +279,12 @@
     "riskValueCaption": "Kedaluwarsa / ≤30 hari",
     "stockValueCaption": "Dari harga beli",
     "exportExcel": "Ekspor Excel",
-    "exportExcelCaption": "Daftar stok + riwayat 90 hari"
+    "exportExcelCaption": "Daftar stok + riwayat 90 hari",
+    "tempBarcode": "Barcode sementara",
+    "tempBarcodeInfo": "Untuk produk buatan sendiri yang belum punya barcode resmi. Kode diawali angka 2 (rentang GS1 untuk peredaran terbatas), jadi tidak bentrok dengan barcode resmi. Cetak labelnya, lalu daftarkan produknya supaya bisa di-scan.",
+    "noTempBarcode": "Belum ada barcode sementara",
+    "createTempBarcode": "Buat barcode baru",
+    "shareOrPrint": "Bagikan / Cetak",
+    "registerProduct": "Daftarkan produk",
+    "tempBarcodeCaption": "Untuk produk tanpa barcode resmi"
 }

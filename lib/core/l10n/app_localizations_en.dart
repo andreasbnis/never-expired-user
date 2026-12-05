@@ -749,4 +749,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get exportExcelCaption => 'Stock list + last 90 days history';
+
+  @override
+  String get tempBarcode => 'Temporary barcode';
+
+  @override
+  String get tempBarcodeInfo => 'For your own products without an official barcode. Codes start with 2 (GS1 range for limited circulation), so they never clash with official barcodes. Print the label, then register the product so it can be scanned.';
+
+  @override
+  String get noTempBarcode => 'No temporary barcodes yet';
+
+  @override
+  String get createTempBarcode => 'Create new barcode';
+
+  @override
+  String get shareOrPrint => 'Share / Print';
+
+  @override
+  String get registerProduct => 'Register product';
+
+  @override
+  String get tempBarcodeCaption => 'For products without an official barcode';
 }
