@@ -269,5 +269,7 @@
     "documentReminderTitle": "Document reminder",
     "docExpiresTomorrow": "expires tomorrow",
     "docExpiresToday": "expires today",
-    "docExpired": "Expired"
+    "docExpired": "Expired",
+    "spacePersonal": "Personal",
+    "spaceBusiness": "Business (UMKM)"
 }

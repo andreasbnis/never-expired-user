@@ -530,6 +530,18 @@ abstract class AppLocalizations {
   /// **'Front and back photos are required'**
   String get photosRequired;
 
+  /// No description provided for @spacePersonal.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal'**
+  String get spacePersonal;
+
+  /// No description provided for @spaceBusiness.
+  ///
+  /// In en, this message translates to:
+  /// **'Business (UMKM)'**
+  String get spaceBusiness;
+
   /// No description provided for @documents.
   ///
   /// In en, this message translates to:

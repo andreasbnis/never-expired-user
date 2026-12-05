@@ -1,3 +1,4 @@
+import '../space/space_service.dart';
 import '../../features/document/data/document_repository.dart';
 import '../notifications/expiry_reminder_service.dart';
 import '../../service_locator.dart';
@@ -103,6 +104,11 @@ class CoreDI {
         firebaseFirestore: sl(),
         firebaseAuth: sl(),
       );
+    });
+
+    // ruang aktif (Pribadi / UMKM)
+    sl.registerLazySingleton<SpaceService>(() {
+      return SpaceService(sharedPreferences: sl());
     });
 
     // open app info

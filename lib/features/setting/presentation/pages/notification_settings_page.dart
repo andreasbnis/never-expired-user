@@ -164,8 +164,9 @@ class _NotificationSettingsPageState extends State<NotificationSettingsPage> {
         stillHave: locale.answerStillHave,
       );
       final documentsFuture = rescheduleDocumentReminders(context);
-      final summary = await sl<ProductRepository>().getDashboard();
-      await _service.reschedule(batches: summary.batches, texts: texts);
+      final batchesBySpace =
+          await sl<ProductRepository>().getActiveBatchesAllSpaces();
+      await _service.reschedule(batchesBySpace: batchesBySpace, texts: texts);
       await documentsFuture;
       await _refreshPending();
     } catch (_) {

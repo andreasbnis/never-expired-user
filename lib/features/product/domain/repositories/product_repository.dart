@@ -1,3 +1,4 @@
+import '../../../../core/space/space_service.dart';
 import 'dart:io';
 
 import '../../../../shared/extensions/product_sort_parsing.dart';
@@ -34,7 +35,9 @@ abstract class ProductRepository {
   Future<void> confirmFinal({
     required String batchId,
     required String answer,
+    AppSpace space = AppSpace.pribadi,
   });
+  Future<Map<AppSpace, List<ProductModel>>> getActiveBatchesAllSpaces();
   Future<List<ProductModel>> getGlobalProducts({
     required int limit,
     String? startFromId,

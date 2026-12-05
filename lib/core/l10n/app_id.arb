@@ -269,5 +269,7 @@
     "documentReminderTitle": "Pengingat dokumen",
     "docExpiresTomorrow": "habis masa berlakunya besok",
     "docExpiresToday": "habis masa berlakunya hari ini",
-    "docExpired": "Sudah habis"
+    "docExpired": "Sudah habis",
+    "spacePersonal": "Pribadi",
+    "spaceBusiness": "UMKM"
 }
