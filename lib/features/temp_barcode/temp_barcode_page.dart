@@ -18,7 +18,7 @@ import '../../shared/extensions/object_parsing.dart';
 import '../../shared/widgets/app_bars/app_bar_widget.dart';
 import '../../shared/widgets/buttons/normal_text_button_widget.dart';
 import '../product/data/models/product_model.dart';
-import '../product/presentation/cubit/add_product/add_product_cubit.dart';
+import '../../shared/extensions/add_product_type_parsing.dart';
 import '../product/presentation/pages/add_product/add_product_page.dart';
 import 'temp_barcode_repository.dart';
 
