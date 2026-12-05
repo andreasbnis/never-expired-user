@@ -27,6 +27,7 @@ class ThirdStepWidget extends StatefulWidget {
 class _ThirdStepWidgetState extends State<ThirdStepWidget> {
   final quantityController = TextEditingController();
   final expiryDateController = TextEditingController();
+  final priceController = TextEditingController();
 
   @override
   void initState() {
@@ -46,6 +47,7 @@ class _ThirdStepWidgetState extends State<ThirdStepWidget> {
     // text controller
     final addProductState = BlocProvider.of<AddProductCubit>(context).state;
     quantityController.text = addProductState.quantity;
+    priceController.text = addProductState.purchasePrice;
     if (addProductState.expiryDate != null) {
       expiryDateController.text = addProductState.expiryDate!.toDateApi;
     }
@@ -61,6 +63,7 @@ class _ThirdStepWidgetState extends State<ThirdStepWidget> {
 
     quantityController.dispose();
     expiryDateController.dispose();
+    priceController.dispose();
   }
 
   @override
@@ -96,6 +99,21 @@ class _ThirdStepWidgetState extends State<ThirdStepWidget> {
                     onChanged: (val) {
                       BlocProvider.of<AddProductCubit>(context).setQuantity(
                         quantity: val,
+                      );
+                    },
+                  ),
+                  const SizedBox(
+                    height: 10,
+                  ),
+                  TextFormFieldWidget(
+                    controller: priceController,
+                    title: context.locale.purchasePrice,
+                    hintText: context.locale.purchasePriceHint,
+                    keyboardType: TextInputType.number,
+                    onChanged: (val) {
+                      BlocProvider.of<AddProductCubit>(context)
+                          .setPurchasePrice(
+                        purchasePrice: val,
                       );
                     },
                   ),

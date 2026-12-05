@@ -16,6 +16,7 @@ class AddProductState extends Equatable {
   final String weightUnit;
   final GlobalKey<FormState> thirdStepFormKey;
   final String quantity;
+  final String purchasePrice;
   final LocationModel? location;
   final DateTime? expiryDate;
 
@@ -36,6 +37,7 @@ class AddProductState extends Equatable {
     required this.thirdStepFormKey,
     this.location,
     required this.quantity,
+    this.purchasePrice = '',
     this.expiryDate,
   });
 
@@ -54,6 +56,7 @@ class AddProductState extends Equatable {
     String? weightUnit,
     LocationModel? location,
     String? quantity,
+    String? purchasePrice,
     DateTime? expiryDate,
   }) {
     return AddProductState(
@@ -73,6 +76,7 @@ class AddProductState extends Equatable {
       thirdStepFormKey: thirdStepFormKey,
       location: location ?? this.location,
       quantity: quantity ?? this.quantity,
+      purchasePrice: purchasePrice ?? this.purchasePrice,
       expiryDate: expiryDate ?? this.expiryDate,
     );
   }
@@ -93,6 +97,7 @@ class AddProductState extends Equatable {
         thirdStepFormKey,
         location,
         quantity,
+        purchasePrice,
         expiryDate,
       ];
 }

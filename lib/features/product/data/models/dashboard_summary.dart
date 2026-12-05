@@ -87,6 +87,24 @@ class DashboardSummary {
 
   int get within8To30Days => _count((days) => days >= 8 && days <= 30);
 
+  /// Nilai stok (jumlah × harga beli), hanya batch yang punya harga.
+  double get stockValue {
+    return batches.fold(0, (sum, batch) {
+      return sum + (batch.quantity ?? 0) * (batch.purchasePrice ?? 0);
+    });
+  }
+
+  /// Nilai stok berisiko: sudah kedaluwarsa (7 hari terakhir) atau
+  /// kedaluwarsa dalam 30 hari.
+  double get riskValue {
+    return batches.where((batch) {
+      final days = daysLeft(batch);
+      return days != null && days >= -7 && days <= 30;
+    }).fold(0, (sum, batch) {
+      return sum + (batch.quantity ?? 0) * (batch.purchasePrice ?? 0);
+    });
+  }
+
   /// Lima batch dengan kedaluwarsa terdekat.
   List<ProductModel> get nearest => batches.take(5).toList();
 

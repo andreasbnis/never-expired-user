@@ -530,6 +530,54 @@ abstract class AppLocalizations {
   /// **'Front and back photos are required'**
   String get photosRequired;
 
+  /// No description provided for @purchasePrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase price per unit (optional)'**
+  String get purchasePrice;
+
+  /// No description provided for @purchasePriceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. 15000'**
+  String get purchasePriceHint;
+
+  /// No description provided for @stockValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock value'**
+  String get stockValue;
+
+  /// No description provided for @riskValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Value at risk'**
+  String get riskValue;
+
+  /// No description provided for @riskValueCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired or ≤30 days'**
+  String get riskValueCaption;
+
+  /// No description provided for @stockValueCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'From purchase prices'**
+  String get stockValueCaption;
+
+  /// No description provided for @exportExcel.
+  ///
+  /// In en, this message translates to:
+  /// **'Export to Excel'**
+  String get exportExcel;
+
+  /// No description provided for @exportExcelCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock list + last 90 days history'**
+  String get exportExcelCaption;
+
   /// No description provided for @spacePersonal.
   ///
   /// In en, this message translates to:

@@ -175,6 +175,14 @@ class AddProductCubit extends Cubit<AddProductState> {
     ));
   }
 
+  void setPurchasePrice({
+    required String purchasePrice,
+  }) {
+    emit(state.copyWith(
+      purchasePrice: purchasePrice,
+    ));
+  }
+
   void setExpiryDate({
     required DateTime date,
   }) {
@@ -198,6 +206,9 @@ class AddProductCubit extends Cubit<AddProductState> {
             weightPerUnit: double.tryParse(state.weightPerUnit),
             unit: state.weightUnit.isEmpty ? null : state.weightUnit,
             quantity: double.tryParse(state.quantity),
+            purchasePrice: double.tryParse(
+              state.purchasePrice.replaceAll('.', '').replaceAll(',', ''),
+            ),
             expiryDate: Timestamp.fromDate(state.expiryDate!),
             category: state.category,
             location: state.location,

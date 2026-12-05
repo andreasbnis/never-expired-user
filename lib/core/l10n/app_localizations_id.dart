@@ -728,4 +728,28 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get spaceBusiness => 'UMKM';
+
+  @override
+  String get purchasePrice => 'Harga beli per satuan (opsional)';
+
+  @override
+  String get purchasePriceHint => 'misal 15000';
+
+  @override
+  String get stockValue => 'Nilai stok';
+
+  @override
+  String get riskValue => 'Nilai berisiko';
+
+  @override
+  String get riskValueCaption => 'Kedaluwarsa / ≤30 hari';
+
+  @override
+  String get stockValueCaption => 'Dari harga beli';
+
+  @override
+  String get exportExcel => 'Ekspor Excel';
+
+  @override
+  String get exportExcelCaption => 'Daftar stok + riwayat 90 hari';
 }

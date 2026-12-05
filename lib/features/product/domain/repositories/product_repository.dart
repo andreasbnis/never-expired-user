@@ -38,6 +38,7 @@ abstract class ProductRepository {
     AppSpace space = AppSpace.pribadi,
   });
   Future<Map<AppSpace, List<ProductModel>>> getActiveBatchesAllSpaces();
+  Future<List<StockMovementModel>> getMovements({int days = 90});
   Future<List<ProductModel>> getGlobalProducts({
     required int limit,
     String? startFromId,

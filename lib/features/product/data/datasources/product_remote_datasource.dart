@@ -45,6 +45,7 @@ abstract class ProductRemoteDataSource {
     AppSpace space = AppSpace.pribadi,
   });
   Future<Map<AppSpace, List<ProductModel>>> getActiveBatchesAllSpaces();
+  Future<List<StockMovementModel>> getMovements({int days = 90});
   Future<List<ProductModel>> getGlobalProducts({
     required int limit,
     String? startFromId,
@@ -671,6 +672,28 @@ class ProductRemoteDataSourceImpl implements ProductRemoteDataSource {
       }
     }
     return result;
+  }
+
+  @override
+  Future<List<StockMovementModel>> getMovements({int days = 90}) async {
+    try {
+      final since = Timestamp.fromDate(
+        DateTime.now().subtract(Duration(days: days)),
+      );
+      final snapshot = await _userDocument
+          .collection(_movementsName)
+          .where('created', isGreaterThanOrEqualTo: since)
+          .orderBy('created', descending: true)
+          .limit(2000)
+          .get();
+      return snapshot.docs.map((doc) {
+        return StockMovementModel.fromJson(doc.data(), id: doc.id);
+      }).toList();
+    } catch (error) {
+      Logger.error('getMovements error $error');
+
+      rethrow;
+    }
   }
 
   @override

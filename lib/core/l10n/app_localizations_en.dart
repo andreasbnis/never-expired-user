@@ -725,4 +725,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get spaceBusiness => 'Business (UMKM)';
+
+  @override
+  String get purchasePrice => 'Purchase price per unit (optional)';
+
+  @override
+  String get purchasePriceHint => 'e.g. 15000';
+
+  @override
+  String get stockValue => 'Stock value';
+
+  @override
+  String get riskValue => 'Value at risk';
+
+  @override
+  String get riskValueCaption => 'Expired or ≤30 days';
+
+  @override
+  String get stockValueCaption => 'From purchase prices';
+
+  @override
+  String get exportExcel => 'Export to Excel';
+
+  @override
+  String get exportExcelCaption => 'Stock list + last 90 days history';
 }

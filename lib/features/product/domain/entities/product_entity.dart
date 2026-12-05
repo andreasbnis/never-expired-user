@@ -24,6 +24,7 @@ class ProductEntity extends Equatable {
   final Timestamp? expiryDate;
   final String? batchCode;
   final double? initialQuantity;
+  final double? purchasePrice;
 
   // for user who submit new product
   final String? submitStatus;
@@ -46,6 +47,7 @@ class ProductEntity extends Equatable {
     this.expiryDate,
     this.batchCode,
     this.initialQuantity,
+    this.purchasePrice,
     this.submitStatus,
   });
 
@@ -68,6 +70,7 @@ class ProductEntity extends Equatable {
         expiryDate,
         batchCode,
         initialQuantity,
+        purchasePrice,
         submitStatus,
       ];
 }
