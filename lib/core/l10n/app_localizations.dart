@@ -530,6 +530,42 @@ abstract class AppLocalizations {
   /// **'Front and back photos are required'**
   String get photosRequired;
 
+  /// No description provided for @moveLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Move location'**
+  String get moveLocation;
+
+  /// No description provided for @moveToLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Move to which location?'**
+  String get moveToLocation;
+
+  /// No description provided for @noOtherLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'No other location yet. Add one in Settings > Locations.'**
+  String get noOtherLocation;
+
+  /// No description provided for @movedToLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Moved to'**
+  String get movedToLocation;
+
+  /// No description provided for @moveAllItemsHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Move all items in this location to…'**
+  String get moveAllItemsHere;
+
+  /// No description provided for @movementMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Moved'**
+  String get movementMove;
+
   /// No description provided for @enterPin.
   ///
   /// In en, this message translates to:

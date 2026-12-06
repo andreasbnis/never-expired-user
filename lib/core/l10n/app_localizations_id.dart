@@ -812,4 +812,22 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get activeDeviceCaption => 'Satu akun hanya bisa dipakai di satu perangkat. Login di HP lain akan mengeluarkan HP ini.';
+
+  @override
+  String get moveLocation => 'Pindah lokasi';
+
+  @override
+  String get moveToLocation => 'Pindah ke lokasi mana?';
+
+  @override
+  String get noOtherLocation => 'Belum ada lokasi lain. Tambahkan dulu di Settings > Lokasi.';
+
+  @override
+  String get movedToLocation => 'Dipindah ke';
+
+  @override
+  String get moveAllItemsHere => 'Pindahkan semua barang di lokasi ini ke…';
+
+  @override
+  String get movementMove => 'Pindah';
 }

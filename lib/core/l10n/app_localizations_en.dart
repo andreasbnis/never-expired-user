@@ -809,4 +809,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get activeDeviceCaption => 'An account can be used on one device at a time. Logging in on another phone logs this one out.';
+
+  @override
+  String get moveLocation => 'Move location';
+
+  @override
+  String get moveToLocation => 'Move to which location?';
+
+  @override
+  String get noOtherLocation => 'No other location yet. Add one in Settings > Locations.';
+
+  @override
+  String get movedToLocation => 'Moved to';
+
+  @override
+  String get moveAllItemsHere => 'Move all items in this location to…';
+
+  @override
+  String get movementMove => 'Moved';
 }

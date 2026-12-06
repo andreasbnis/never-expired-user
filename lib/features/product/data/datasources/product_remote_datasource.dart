@@ -10,6 +10,7 @@ import '../../../../shared/extensions/product_sort_parsing.dart';
 import '../../../../core/space/space_service.dart';
 import '../../../../service_locator.dart';
 import '../models/dashboard_summary.dart';
+import '../models/location_model.dart';
 import '../models/product_model.dart';
 import '../models/stock_allocation.dart';
 
@@ -46,6 +47,11 @@ abstract class ProductRemoteDataSource {
   });
   Future<Map<AppSpace, List<ProductModel>>> getActiveBatchesAllSpaces();
   Future<List<StockMovementModel>> getMovements({int days = 90});
+  Future<int> moveLocation({
+    List<String>? batchIds,
+    String? fromLocationId,
+    required LocationModel to,
+  });
   Future<List<ProductModel>> getGlobalProducts({
     required int limit,
     String? startFromId,
@@ -691,6 +697,85 @@ class ProductRemoteDataSourceImpl implements ProductRemoteDataSource {
       }).toList();
     } catch (error) {
       Logger.error('getMovements error $error');
+
+      rethrow;
+    }
+  }
+
+  /// Pindahkan batch ke lokasi lain (ruang aktif). Pilih batch lewat
+  /// [batchIds], atau semua batch di lokasi [fromLocationId].
+  /// Mengembalikan jumlah batch yang dipindah.
+  @override
+  Future<int> moveLocation({
+    List<String>? batchIds,
+    String? fromLocationId,
+    required LocationModel to,
+  }) async {
+    try {
+      Logger.info(
+          'moveLocation batchIds $batchIds, from $fromLocationId, to ${to.id}');
+
+      final docs = <DocumentSnapshot<Map<String, dynamic>>>[];
+      if (batchIds != null) {
+        for (final id in batchIds) {
+          final doc = await _batchesCollection.doc(id).get();
+          if (doc.exists) docs.add(doc);
+        }
+      } else if (fromLocationId != null) {
+        final snapshot = await _batchesCollection
+            .where('location.id', isEqualTo: fromLocationId)
+            .get();
+        docs.addAll(snapshot.docs);
+      }
+
+      final target = {
+        'id': to.id,
+        'location': to.location,
+        'created': to.created,
+        'updated': to.updated,
+      };
+
+      var writeBatch = firebaseFirestore.batch();
+      var count = 0;
+      var moved = 0;
+      for (final doc in docs) {
+        final data = doc.data() ?? {};
+        final from = data['location'] is Map ? data['location']['location'] : null;
+        if (data['location'] is Map && data['location']['id'] == to.id) {
+          continue;
+        }
+        writeBatch.update(doc.reference, {
+          'location': target,
+          'updated': FieldValue.serverTimestamp(),
+        });
+        writeBatch.set(_userDocument.collection(_movementsName).doc(), {
+          'batch_id': doc.id,
+          'batch_code': data['batch_code'],
+          'product_id': data['product_id'],
+          'barcode': data['barcode'],
+          'name': data['name'],
+          'type': 'pindah',
+          'quantity': _toDouble(data['quantity']),
+          'reason': '${from ?? '-'} → ${to.location ?? '-'}',
+          'created': FieldValue.serverTimestamp(),
+        });
+        count += 2;
+        moved++;
+        if (count >= 400) {
+          await writeBatch.commit();
+          writeBatch = firebaseFirestore.batch();
+          count = 0;
+        }
+      }
+      if (count > 0) {
+        await writeBatch.commit();
+      }
+
+      Logger.success('moveLocation $moved');
+
+      return moved;
+    } catch (error) {
+      Logger.error('moveLocation error $error');
 
       rethrow;
     }

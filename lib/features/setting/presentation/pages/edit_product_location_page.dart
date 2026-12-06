@@ -6,6 +6,7 @@ import '../../../../core/utils/toast_info.dart';
 import '../../../../service_locator.dart';
 import '../../../../shared/configs/color_config.dart';
 import '../../../../shared/configs/size_config.dart';
+import '../../../product/presentation/widgets/move_location.dart';
 import '../../../../shared/configs/toast_type_parsing.dart';
 import '../../../../shared/extensions/context_parsing.dart';
 import '../../../../shared/extensions/object_parsing.dart';
@@ -128,6 +129,17 @@ class __BodyState extends State<_Body> {
                   ),
                   SizedBox(
                     height: SizeConfig.bottomPadding,
+                  ),
+                  TextButton.icon(
+                    icon: const Icon(Icons.drive_file_move_outline),
+                    label: Text(context.locale.moveAllItemsHere),
+                    onPressed: () => moveToLocation(
+                      context,
+                      fromLocationId: widget.params?.location?.id,
+                    ),
+                  ),
+                  const SizedBox(
+                    height: 8,
                   ),
                   Row(
                     children: [

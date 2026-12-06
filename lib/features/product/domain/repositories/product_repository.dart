@@ -3,6 +3,7 @@ import 'dart:io';
 
 import '../../../../shared/extensions/product_sort_parsing.dart';
 import '../../data/models/dashboard_summary.dart';
+import '../../data/models/location_model.dart';
 import '../../data/models/product_model.dart';
 import '../../data/models/stock_allocation.dart';
 
@@ -39,6 +40,11 @@ abstract class ProductRepository {
   });
   Future<Map<AppSpace, List<ProductModel>>> getActiveBatchesAllSpaces();
   Future<List<StockMovementModel>> getMovements({int days = 90});
+  Future<int> moveLocation({
+    List<String>? batchIds,
+    String? fromLocationId,
+    required LocationModel to,
+  });
   Future<List<ProductModel>> getGlobalProducts({
     required int limit,
     String? startFromId,

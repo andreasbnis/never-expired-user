@@ -299,5 +299,11 @@
     "appPinCaption": "Asked every time the app is opened or left for more than 1 minute. Stored only on this phone.",
     "changePin": "Change PIN",
     "activeDevice": "Active device: this phone",
-    "activeDeviceCaption": "An account can be used on one device at a time. Logging in on another phone logs this one out."
+    "activeDeviceCaption": "An account can be used on one device at a time. Logging in on another phone logs this one out.",
+    "moveLocation": "Move location",
+    "moveToLocation": "Move to which location?",
+    "noOtherLocation": "No other location yet. Add one in Settings > Locations.",
+    "movedToLocation": "Moved to",
+    "moveAllItemsHere": "Move all items in this location to…",
+    "movementMove": "Moved"
 }

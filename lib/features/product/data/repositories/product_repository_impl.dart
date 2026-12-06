@@ -7,6 +7,7 @@ import '../../../../shared/extensions/product_sort_parsing.dart';
 import '../../domain/repositories/product_repository.dart';
 import '../datasources/product_remote_datasource.dart';
 import '../models/dashboard_summary.dart';
+import '../models/location_model.dart';
 import '../models/product_model.dart';
 import '../models/stock_allocation.dart';
 
@@ -161,6 +162,29 @@ class ProductRepositoryImpl implements ProductRepository {
   @override
   Future<List<StockMovementModel>> getMovements({int days = 90}) {
     return productRemoteDataSource.getMovements(days: days);
+  }
+
+  @override
+  Future<int> moveLocation({
+    List<String>? batchIds,
+    String? fromLocationId,
+    required LocationModel to,
+  }) async {
+    if (await networkInfo.isConnected) {
+      try {
+        return await productRemoteDataSource.moveLocation(
+          batchIds: batchIds,
+          fromLocationId: fromLocationId,
+          to: to,
+        );
+      } catch (error) {
+        throw ServerException(
+          code: error,
+        );
+      }
+    } else {
+      throw const NetworkException();
+    }
   }
 
   @override
