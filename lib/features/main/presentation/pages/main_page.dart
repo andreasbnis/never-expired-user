@@ -14,9 +14,7 @@ import '../../../product/presentation/cubit/my_products/my_products_cubit.dart';
 import '../../../security/pin_lock_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
 
-import '../../../../shared/configs/route_config.dart';
 import '../../../../shared/extensions/bottom_navigation_item_parsing.dart';
 import '../../../../shared/widgets/box_shadow/box_shadows.dart';
 import '../../../product/presentation/cubit/product_category/product_category_cubit.dart';
