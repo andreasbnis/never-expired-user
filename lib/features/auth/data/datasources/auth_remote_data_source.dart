@@ -1,3 +1,5 @@
+import '../../../../core/security/device_session_service.dart';
+import '../../../../service_locator.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:expiring_products_user/core/notifications/firebase_messaging_info.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -80,6 +82,17 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
         throw Exception('User not authorized');
       }
 
+      // satu perangkat aktif per akun
+      final session = sl<DeviceSessionService>();
+      if (user.data()?['active_device'] == null) {
+        // akun lama: perangkat ini menjadi perangkat aktif
+        await userDocument.update({'active_device': session.activeDeviceJson});
+      } else if (!session.isThisDevice(user.data())) {
+        await signOut();
+
+        throw Exception(DeviceSessionService.anotherDeviceMessage);
+      }
+
       return true;
     } catch (error) {
       Logger.error('checkSignInStatus error: $error');
@@ -95,8 +108,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
     required String password,
   }) async {
     try {
-      Logger.info(
-          'signUp params: name $name, email $email, password $password');
+      Logger.info('signUp params: name $name, email $email');
 
       // create user
       final result = await firebaseAuth.createUserWithEmailAndPassword(
@@ -161,7 +173,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
     required String password,
   }) async {
     try {
-      Logger.info('signIn params: email $email, password $password');
+      Logger.info('signIn params: email $email');
 
       final result = await firebaseAuth.signInWithEmailAndPassword(
         email: email,
@@ -214,6 +226,8 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       final fcmToken = await firebaseMessagingInfo.getToken();
       await userDocument.update({
         'fcm_token': fcmToken,
+        // login terbaru menjadi satu-satunya perangkat aktif
+        'active_device': sl<DeviceSessionService>().activeDeviceJson,
       });
 
       Logger.success('signIn result: $result');

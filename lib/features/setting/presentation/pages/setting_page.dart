@@ -25,6 +25,9 @@ import '../cubit/profile/profile_cubit.dart';
 import '../widgets/profile_loading_widget.dart';
 import '../widgets/setting_item_widget.dart';
 import 'notification_settings_page.dart';
+import '../../../security/security_settings_page.dart';
+import '../../../../core/security/device_session_service.dart';
+import '../../../../core/security/pin_service.dart';
 import '../../../document/presentation/documents_page.dart';
 
 class SettingsPage extends StatefulWidget {
@@ -120,6 +123,14 @@ class _SettingsPageState extends State<SettingsPage> {
               ),
             ),
             SettingItemWidget(
+              label: context.locale.accountSecurity,
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (context) => const SecuritySettingsPage(),
+                ),
+              ),
+            ),
+            SettingItemWidget(
               label: context.locale.documents,
               onTap: _onDocuments,
             ),
@@ -178,7 +189,9 @@ class _SettingsPageState extends State<SettingsPage> {
       // show full screen loading
       context.showFullScreenLoading();
 
-      // logout
+      // logout (PIN di HP ini ikut dihapus)
+      sl<DeviceSessionService>().stopWatching();
+      await sl<PinService>().clear();
       await sl<SignOutUseCase>().call(NoParams());
 
       // show success toast

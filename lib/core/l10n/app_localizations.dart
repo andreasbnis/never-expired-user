@@ -530,6 +530,78 @@ abstract class AppLocalizations {
   /// **'Front and back photos are required'**
   String get photosRequired;
 
+  /// No description provided for @enterPin.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your PIN'**
+  String get enterPin;
+
+  /// No description provided for @createPin.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a 6-digit PIN'**
+  String get createPin;
+
+  /// No description provided for @confirmPin.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-enter your PIN'**
+  String get confirmPin;
+
+  /// No description provided for @pinMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'PINs do not match, try again'**
+  String get pinMismatch;
+
+  /// No description provided for @wrongPin.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong PIN, attempts left'**
+  String get wrongPin;
+
+  /// No description provided for @forgotPin.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot PIN? Log out'**
+  String get forgotPin;
+
+  /// No description provided for @accountSecurity.
+  ///
+  /// In en, this message translates to:
+  /// **'Account & security'**
+  String get accountSecurity;
+
+  /// No description provided for @appPin.
+  ///
+  /// In en, this message translates to:
+  /// **'App PIN'**
+  String get appPin;
+
+  /// No description provided for @appPinCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'Asked every time the app is opened or left for more than 1 minute. Stored only on this phone.'**
+  String get appPinCaption;
+
+  /// No description provided for @changePin.
+  ///
+  /// In en, this message translates to:
+  /// **'Change PIN'**
+  String get changePin;
+
+  /// No description provided for @activeDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Active device: this phone'**
+  String get activeDevice;
+
+  /// No description provided for @activeDeviceCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'An account can be used on one device at a time. Logging in on another phone logs this one out.'**
+  String get activeDeviceCaption;
+
   /// No description provided for @tempBarcodeUsed.
   ///
   /// In en, this message translates to:
