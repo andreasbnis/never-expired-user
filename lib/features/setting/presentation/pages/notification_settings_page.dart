@@ -1,3 +1,5 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../core/notifications/expiry_reminder_service.dart';
@@ -22,6 +24,32 @@ class _NotificationSettingsPageState extends State<NotificationSettingsPage> {
   final _service = sl<ExpiryReminderService>();
 
   late bool _enabled = _service.isEnabled;
+  bool? _emailEnabled;
+
+  DocumentReference<Map<String, dynamic>> get _userDocument {
+    return FirebaseFirestore.instance
+        .collection('users')
+        .doc(FirebaseAuth.instance.currentUser?.uid);
+  }
+
+  Future<void> _loadEmailSetting() async {
+    try {
+      final snapshot = await _userDocument.get();
+      if (!mounted) return;
+      setState(() {
+        _emailEnabled = snapshot.data()?['email_reminder'] != false;
+      });
+    } catch (_) {}
+  }
+
+  Future<void> _onEmailChanged(bool value) async {
+    setState(() => _emailEnabled = value);
+    try {
+      await _userDocument.update({'email_reminder': value});
+    } catch (_) {
+      if (mounted) setState(() => _emailEnabled = !value);
+    }
+  }
   int? _pending;
 
   @override
@@ -29,6 +57,7 @@ class _NotificationSettingsPageState extends State<NotificationSettingsPage> {
     super.initState();
 
     _refreshPending();
+    _loadEmailSetting();
   }
 
   Future<void> _refreshPending() async {
@@ -67,6 +96,17 @@ class _NotificationSettingsPageState extends State<NotificationSettingsPage> {
             subtitle: Text(context.locale.reminderSchedule),
             value: _enabled,
             onChanged: _onEnabledChanged,
+          ),
+          const Divider(),
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            title: Text(
+              context.locale.emailReminder,
+              style: TextStyleConfig.title3,
+            ),
+            subtitle: Text(context.locale.emailReminderCaption),
+            value: _emailEnabled ?? true,
+            onChanged: _emailEnabled == null ? null : _onEmailChanged,
           ),
           const Divider(),
           ListTile(

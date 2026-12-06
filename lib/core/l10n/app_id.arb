@@ -305,5 +305,7 @@
     "noOtherLocation": "Belum ada lokasi lain. Tambahkan dulu di Settings > Lokasi.",
     "movedToLocation": "Dipindah ke",
     "moveAllItemsHere": "Pindahkan semua barang di lokasi ini ke…",
-    "movementMove": "Pindah"
+    "movementMove": "Pindah",
+    "emailReminder": "Email pengingat harian",
+    "emailReminderCaption": "Satu email ringkasan jam 07.00 bila ada barang atau dokumen di titik pengingat."
 }

@@ -305,5 +305,7 @@
     "noOtherLocation": "No other location yet. Add one in Settings > Locations.",
     "movedToLocation": "Moved to",
     "moveAllItemsHere": "Move all items in this location to…",
-    "movementMove": "Moved"
+    "movementMove": "Moved",
+    "emailReminder": "Daily reminder email",
+    "emailReminderCaption": "One summary email at 07:00 when items or documents reach a reminder point."
 }

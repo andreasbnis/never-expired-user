@@ -827,4 +827,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get movementMove => 'Moved';
+
+  @override
+  String get emailReminder => 'Daily reminder email';
+
+  @override
+  String get emailReminderCaption => 'One summary email at 07:00 when items or documents reach a reminder point.';
 }
