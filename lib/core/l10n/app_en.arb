@@ -287,5 +287,17 @@
     "shareOrPrint": "Share / Print",
     "registerProduct": "Register product",
     "tempBarcodeCaption": "For products without an official barcode",
-    "tempBarcodeUsed": "Already used for"
+    "tempBarcodeUsed": "Already used for",
+    "enterPin": "Enter your PIN",
+    "createPin": "Create a 6-digit PIN",
+    "confirmPin": "Re-enter your PIN",
+    "pinMismatch": "PINs do not match, try again",
+    "wrongPin": "Wrong PIN, attempts left",
+    "forgotPin": "Forgot PIN? Log out",
+    "accountSecurity": "Account & security",
+    "appPin": "App PIN",
+    "appPinCaption": "Asked every time the app is opened or left for more than 1 minute. Stored only on this phone.",
+    "changePin": "Change PIN",
+    "activeDevice": "Active device: this phone",
+    "activeDeviceCaption": "An account can be used on one device at a time. Logging in on another phone logs this one out."
 }

@@ -773,4 +773,40 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tempBarcodeUsed => 'Already used for';
+
+  @override
+  String get enterPin => 'Enter your PIN';
+
+  @override
+  String get createPin => 'Create a 6-digit PIN';
+
+  @override
+  String get confirmPin => 'Re-enter your PIN';
+
+  @override
+  String get pinMismatch => 'PINs do not match, try again';
+
+  @override
+  String get wrongPin => 'Wrong PIN, attempts left';
+
+  @override
+  String get forgotPin => 'Forgot PIN? Log out';
+
+  @override
+  String get accountSecurity => 'Account & security';
+
+  @override
+  String get appPin => 'App PIN';
+
+  @override
+  String get appPinCaption => 'Asked every time the app is opened or left for more than 1 minute. Stored only on this phone.';
+
+  @override
+  String get changePin => 'Change PIN';
+
+  @override
+  String get activeDevice => 'Active device: this phone';
+
+  @override
+  String get activeDeviceCaption => 'An account can be used on one device at a time. Logging in on another phone logs this one out.';
 }

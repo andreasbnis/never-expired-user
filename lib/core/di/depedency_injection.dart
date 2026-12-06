@@ -1,3 +1,5 @@
+import '../security/device_session_service.dart';
+import '../security/pin_service.dart';
 import '../../features/temp_barcode/temp_barcode_repository.dart';
 import '../space/space_service.dart';
 import '../../features/document/data/document_repository.dart';
@@ -118,6 +120,14 @@ class CoreDI {
         firebaseFirestore: sl(),
         firebaseAuth: sl(),
       );
+    });
+
+    // keamanan: satu perangkat aktif & PIN aplikasi
+    sl.registerLazySingleton<DeviceSessionService>(() {
+      return DeviceSessionService(sharedPreferences: sl());
+    });
+    sl.registerLazySingleton<PinService>(() {
+      return PinService(sharedPreferences: sl());
     });
 
     // open app info

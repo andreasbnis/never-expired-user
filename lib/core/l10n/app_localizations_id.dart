@@ -776,4 +776,40 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get tempBarcodeUsed => 'Sudah dipakai untuk';
+
+  @override
+  String get enterPin => 'Masukkan PIN';
+
+  @override
+  String get createPin => 'Buat PIN 6 digit';
+
+  @override
+  String get confirmPin => 'Ulangi PIN';
+
+  @override
+  String get pinMismatch => 'PIN tidak sama, coba lagi';
+
+  @override
+  String get wrongPin => 'PIN salah, sisa percobaan';
+
+  @override
+  String get forgotPin => 'Lupa PIN? Keluar';
+
+  @override
+  String get accountSecurity => 'Akun & keamanan';
+
+  @override
+  String get appPin => 'PIN aplikasi';
+
+  @override
+  String get appPinCaption => 'Diminta setiap aplikasi dibuka atau ditinggal lebih dari 1 menit. Hanya disimpan di HP ini.';
+
+  @override
+  String get changePin => 'Ganti PIN';
+
+  @override
+  String get activeDevice => 'Perangkat aktif: HP ini';
+
+  @override
+  String get activeDeviceCaption => 'Satu akun hanya bisa dipakai di satu perangkat. Login di HP lain akan mengeluarkan HP ini.';
 }

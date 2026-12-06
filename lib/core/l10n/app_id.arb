@@ -287,5 +287,17 @@
     "shareOrPrint": "Bagikan / Cetak",
     "registerProduct": "Daftarkan produk",
     "tempBarcodeCaption": "Untuk produk tanpa barcode resmi",
-    "tempBarcodeUsed": "Sudah dipakai untuk"
+    "tempBarcodeUsed": "Sudah dipakai untuk",
+    "enterPin": "Masukkan PIN",
+    "createPin": "Buat PIN 6 digit",
+    "confirmPin": "Ulangi PIN",
+    "pinMismatch": "PIN tidak sama, coba lagi",
+    "wrongPin": "PIN salah, sisa percobaan",
+    "forgotPin": "Lupa PIN? Keluar",
+    "accountSecurity": "Akun & keamanan",
+    "appPin": "PIN aplikasi",
+    "appPinCaption": "Diminta setiap aplikasi dibuka atau ditinggal lebih dari 1 menit. Hanya disimpan di HP ini.",
+    "changePin": "Ganti PIN",
+    "activeDevice": "Perangkat aktif: HP ini",
+    "activeDeviceCaption": "Satu akun hanya bisa dipakai di satu perangkat. Login di HP lain akan mengeluarkan HP ini."
 }
