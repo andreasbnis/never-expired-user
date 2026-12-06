@@ -98,6 +98,30 @@ class LocationRemoteDataSourceImpl implements LocationRemoteDataSource {
         'location': name,
         'updated': Timestamp.now(),
       });
+
+      // Nama baru ikut berlaku untuk semua batch yang memakai lokasi ini
+      // (ruang Pribadi dan UMKM).
+      final userDocument = firebaseFirestore.collection('users').doc(user?.uid);
+      for (final collection in ['products', 'umkm_products']) {
+        final batches = await userDocument
+            .collection(collection)
+            .where('location.id', isEqualTo: id)
+            .get();
+        var writeBatch = firebaseFirestore.batch();
+        var count = 0;
+        for (final doc in batches.docs) {
+          writeBatch.update(doc.reference, {'location.location': name});
+          count++;
+          if (count == 450) {
+            await writeBatch.commit();
+            writeBatch = firebaseFirestore.batch();
+            count = 0;
+          }
+        }
+        if (count > 0) {
+          await writeBatch.commit();
+        }
+      }
       Logger.success('editLocation');
     } catch (error) {
       Logger.error('editLocation error: $error');

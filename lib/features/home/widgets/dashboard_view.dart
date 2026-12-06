@@ -743,6 +743,9 @@ class _DashboardViewState extends State<DashboardView> {
       case 'keluar':
         typeLabel = locale.movementOut;
         break;
+      case 'pindah':
+        typeLabel = locale.movementMove;
+        break;
       default:
         typeLabel = locale.movementAdjust;
     }
@@ -797,6 +800,21 @@ class _DashboardViewState extends State<DashboardView> {
               ],
             ),
           ),
+          if (movement.type == 'pindah')
+            ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 130),
+              child: Text(
+                movement.reason ?? '',
+                textAlign: TextAlign.right,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  fontSize: 12,
+                  color: _DashColors.muted,
+                ),
+              ),
+            )
+          else
           Text(
             '${isIn ? '+' : '−'}$quantity',
             style: TextStyle(

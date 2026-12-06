@@ -13,6 +13,7 @@ import '../../data/models/product_model.dart';
 import '../widgets/product_detail_widget.dart';
 import 'add_product/add_product_page.dart';
 import 'stock_out_page.dart';
+import '../widgets/move_location.dart';
 import '../../../../shared/widgets/buttons/normal_text_button_widget.dart';
 
 class ProductDetailsPageParams {
@@ -168,6 +169,23 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                     onTap: _onStockOut,
                   ),
                 ),
+                if (widget.params!.product!.batchCode != null) ...[
+                  const SizedBox(
+                    height: 10,
+                  ),
+                  Padding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: SizeConfig.horizontalPadding,
+                    ),
+                    child: NormalTextButtonWidget(
+                      text: context.locale.moveLocation,
+                      textColor: ColorConfig.main,
+                      backgroundColor: Colors.transparent,
+                      borderColor: ColorConfig.main,
+                      onTap: _onMoveLocation,
+                    ),
+                  ),
+                ],
               ],
             ],
             SizedBox(
@@ -177,6 +195,18 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
         ),
       ),
     );
+  }
+
+  Future<void> _onMoveLocation() async {
+    final product = widget.params?.product;
+    if (product?.id == null) return;
+    final moved = await moveToLocation(
+      context,
+      batchIds: [product!.id!],
+    );
+    if (moved && mounted) {
+      Navigator.of(context).maybePop();
+    }
   }
 
   Future<void> _onStockOut() async {
