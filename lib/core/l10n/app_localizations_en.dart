@@ -770,4 +770,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tempBarcodeCaption => 'For products without an official barcode';
+
+  @override
+  String get tempBarcodeUsed => 'Already used for';
 }

@@ -95,7 +95,19 @@ class _TempBarcodePageState extends State<TempBarcodePage> {
     }
   }
 
-  void _register(String code) {
+  Future<void> _register(String code) async {
+    // satu kode hanya untuk satu produk
+    final usedBy = await sl<TempBarcodeRepository>().findProductName(code);
+    if (!mounted) return;
+    if (usedBy != null) {
+      sl<ToastInfo>().showToast(
+        type: ToastType.warning,
+        message: '${context.locale.tempBarcodeUsed}: $usedBy',
+      );
+      _load();
+      return;
+    }
+
     context.goNamed(
       RouteConfig.addProduct.name,
       extra: {
@@ -201,11 +213,21 @@ class _TempBarcodePageState extends State<TempBarcodePage> {
               ),
               const SizedBox(width: 8),
               Expanded(
-                child: OutlinedButton.icon(
-                  icon: const Icon(Icons.add_box_outlined, size: 18),
-                  label: Text(context.locale.registerProduct),
-                  onPressed: () => _register(barcode.code),
-                ),
+                child: barcode.usedBy != null
+                    ? Text(
+                        '${context.locale.tempBarcodeUsed}:\n${barcode.usedBy}',
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
+                          color: Color(0xFF0F766E),
+                        ),
+                      )
+                    : OutlinedButton.icon(
+                        icon: const Icon(Icons.add_box_outlined, size: 18),
+                        label: Text(context.locale.registerProduct),
+                        onPressed: () => _register(barcode.code),
+                      ),
               ),
             ],
           ),

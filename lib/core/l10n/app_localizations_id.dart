@@ -773,4 +773,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get tempBarcodeCaption => 'Untuk produk tanpa barcode resmi';
+
+  @override
+  String get tempBarcodeUsed => 'Sudah dipakai untuk';
 }
