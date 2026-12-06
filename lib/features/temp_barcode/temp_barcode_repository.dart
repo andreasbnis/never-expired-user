@@ -7,7 +7,10 @@ class TempBarcode {
   final String code;
   final Timestamp? created;
 
-  const TempBarcode({required this.code, this.created});
+  /// Nama produk yang sudah memakai kode ini (data master atau pengajuan).
+  final String? usedBy;
+
+  const TempBarcode({required this.code, this.created, this.usedBy});
 }
 
 /// Barcode sementara untuk produk UMKM yang belum punya barcode resmi.
@@ -59,17 +62,50 @@ class TempBarcodeRepository {
     try {
       final snapshot =
           await _collection.orderBy('created', descending: true).get();
-      return snapshot.docs.map((doc) {
+      final result = <TempBarcode>[];
+      for (final doc in snapshot.docs) {
         final data = doc.data();
-        return TempBarcode(
-          code: data['code'] ?? doc.id,
+        final code = (data['code'] ?? doc.id) as String;
+        result.add(TempBarcode(
+          code: code,
           created: data['created'] is Timestamp ? data['created'] : null,
-        );
-      }).toList();
+          usedBy: await findProductName(code),
+        ));
+      }
+      return result;
     } catch (error) {
       Logger.error('TempBarcodeRepository getAll error $error');
       rethrow;
     }
+  }
+
+  /// Nama produk yang sudah memakai [code], atau null bila belum dipakai.
+  /// Dicek di data master dan di pengajuan milik user sendiri.
+  Future<String?> findProductName(String code) async {
+    try {
+      final global = await firebaseFirestore
+          .collection('global_products')
+          .where('barcode', isEqualTo: code)
+          .limit(1)
+          .get();
+      if (global.docs.isNotEmpty) {
+        return '${global.docs.first.data()['name'] ?? code}';
+      }
+      final submitted = await firebaseFirestore
+          .collection('new_products')
+          .where('creator_id', isEqualTo: firebaseAuth.currentUser?.uid)
+          .where('barcode', isEqualTo: code)
+          .limit(1)
+          .get();
+      for (final doc in submitted.docs) {
+        if (doc.data()['submit_status'] != 'rejected') {
+          return '${doc.data()['name'] ?? code}';
+        }
+      }
+    } catch (error) {
+      Logger.error('findProductName error $error');
+    }
+    return null;
   }
 
   /// Buat barcode baru. ID UMKM diberikan sekali per akun dari penghitung

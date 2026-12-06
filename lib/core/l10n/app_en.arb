@@ -286,5 +286,6 @@
     "createTempBarcode": "Create new barcode",
     "shareOrPrint": "Share / Print",
     "registerProduct": "Register product",
-    "tempBarcodeCaption": "For products without an official barcode"
+    "tempBarcodeCaption": "For products without an official barcode",
+    "tempBarcodeUsed": "Already used for"
 }

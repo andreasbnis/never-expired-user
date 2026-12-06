@@ -530,6 +530,12 @@ abstract class AppLocalizations {
   /// **'Front and back photos are required'**
   String get photosRequired;
 
+  /// No description provided for @tempBarcodeUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Already used for'**
+  String get tempBarcodeUsed;
+
   /// No description provided for @tempBarcode.
   ///
   /// In en, this message translates to:

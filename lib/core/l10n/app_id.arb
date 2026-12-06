@@ -286,5 +286,6 @@
     "createTempBarcode": "Buat barcode baru",
     "shareOrPrint": "Bagikan / Cetak",
     "registerProduct": "Daftarkan produk",
-    "tempBarcodeCaption": "Untuk produk tanpa barcode resmi"
+    "tempBarcodeCaption": "Untuk produk tanpa barcode resmi",
+    "tempBarcodeUsed": "Sudah dipakai untuk"
 }
