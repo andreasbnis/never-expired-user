@@ -530,6 +530,18 @@ abstract class AppLocalizations {
   /// **'Front and back photos are required'**
   String get photosRequired;
 
+  /// No description provided for @emailReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily reminder email'**
+  String get emailReminder;
+
+  /// No description provided for @emailReminderCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'One summary email at 07:00 when items or documents reach a reminder point.'**
+  String get emailReminderCaption;
+
   /// No description provided for @moveLocation.
   ///
   /// In en, this message translates to:

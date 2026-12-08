@@ -830,4 +830,10 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get movementMove => 'Pindah';
+
+  @override
+  String get emailReminder => 'Email pengingat harian';
+
+  @override
+  String get emailReminderCaption => 'Satu email ringkasan jam 07.00 bila ada barang atau dokumen di titik pengingat.';
 }
