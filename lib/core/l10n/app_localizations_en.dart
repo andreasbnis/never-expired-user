@@ -866,4 +866,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get userGuide => 'User guide';
+
+  @override
+  String get userGuideOpenFailed => 'Could not open the user guide.';
 }

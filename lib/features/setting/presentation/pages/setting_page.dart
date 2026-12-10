@@ -264,7 +264,7 @@ class _SettingsPageState extends State<SettingsPage> {
     if (!opened && mounted) {
       sl<ToastInfo>().showToast(
         type: ToastType.error,
-        message: context.locale.failed,
+        message: context.locale.userGuideOpenFailed,
       );
     }
   }

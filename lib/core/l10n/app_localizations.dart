@@ -530,6 +530,12 @@ abstract class AppLocalizations {
   /// **'Front and back photos are required'**
   String get photosRequired;
 
+  /// No description provided for @userGuideOpenFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the user guide.'**
+  String get userGuideOpenFailed;
+
   /// No description provided for @userGuide.
   ///
   /// In en, this message translates to:
