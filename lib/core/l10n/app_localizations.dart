@@ -530,6 +530,114 @@ abstract class AppLocalizations {
   /// **'Front and back photos are required'**
   String get photosRequired;
 
+  /// No description provided for @region.
+  ///
+  /// In en, this message translates to:
+  /// **'Region'**
+  String get region;
+
+  /// No description provided for @regionCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'Your district, used only for anonymous statistics per area.'**
+  String get regionCaption;
+
+  /// No description provided for @regionDetect.
+  ///
+  /// In en, this message translates to:
+  /// **'Detect automatically (GPS)'**
+  String get regionDetect;
+
+  /// No description provided for @regionManualTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Or fill in manually'**
+  String get regionManualTitle;
+
+  /// No description provided for @regionDistrict.
+  ///
+  /// In en, this message translates to:
+  /// **'District (kecamatan)'**
+  String get regionDistrict;
+
+  /// No description provided for @regionCity.
+  ///
+  /// In en, this message translates to:
+  /// **'City / regency'**
+  String get regionCity;
+
+  /// No description provided for @regionProvince.
+  ///
+  /// In en, this message translates to:
+  /// **'Province'**
+  String get regionProvince;
+
+  /// No description provided for @regionSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Region saved.'**
+  String get regionSaved;
+
+  /// No description provided for @regionPermissionDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Location permission denied. Allow it in app settings, or fill in manually.'**
+  String get regionPermissionDenied;
+
+  /// No description provided for @regionServiceOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Location is turned off. Turn it on, then try again.'**
+  String get regionServiceOff;
+
+  /// No description provided for @regionDetectFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not detect your region. Fill it in manually.'**
+  String get regionDetectFailed;
+
+  /// No description provided for @regionFillCityDistrict.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill in at least the district and city.'**
+  String get regionFillCityDistrict;
+
+  /// No description provided for @regionPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the area name is stored, never your exact location.'**
+  String get regionPrivacy;
+
+  /// No description provided for @regionPromptTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set your region?'**
+  String get regionPromptTitle;
+
+  /// No description provided for @regionPromptBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Never Expired uses your district for anonymous statistics per area. Only the area name is stored, never your exact location. You can change it anytime in Settings > Region.'**
+  String get regionPromptBody;
+
+  /// No description provided for @regionSetLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Region not set. You can set it later in Settings > Region.'**
+  String get regionSetLater;
+
+  /// No description provided for @later.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get later;
+
+  /// No description provided for @allow.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow'**
+  String get allow;
+
   /// No description provided for @userGuideOpenFailed.
   ///
   /// In en, this message translates to:

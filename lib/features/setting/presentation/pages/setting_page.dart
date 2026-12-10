@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/usecases/usecase.dart';
+import '../../../region/region_page.dart';
 import '../../../../core/utils/toast_info.dart';
 import '../../../../service_locator.dart';
 import '../../../../shared/configs/color_config.dart';
@@ -134,6 +135,12 @@ class _SettingsPageState extends State<SettingsPage> {
             SettingItemWidget(
               label: context.locale.documents,
               onTap: _onDocuments,
+            ),
+            SettingItemWidget(
+              label: context.locale.region,
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => const RegionPage()),
+              ),
             ),
             SettingItemWidget(
               label: context.locale.productLocations,
