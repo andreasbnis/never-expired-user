@@ -307,5 +307,15 @@
     "moveAllItemsHere": "Pindahkan semua barang di lokasi ini ke…",
     "movementMove": "Pindah",
     "emailReminder": "Email pengingat harian",
-    "emailReminderCaption": "Satu email ringkasan jam 07.00 bila ada barang atau dokumen di titik pengingat."
+    "emailReminderCaption": "Satu email ringkasan jam 07.00 bila ada barang atau dokumen di titik pengingat.",
+    "umkmLegalTitle": "Legalitas produk (UMKM)",
+    "umkmLegalHint": "Membantu admin memeriksa produk UMKM. Isi sesuai yang tertera di kemasan.",
+    "permitType": "Izin edar",
+    "selectPermitType": "Pilih jenis izin",
+    "permitNone": "Belum ada",
+    "permitOther": "Lainnya",
+    "permitNumber": "Nomor izin",
+    "inputPermitNumber": "mis. P-IRT 2063201010123-26",
+    "selfMadeStatement": "Saya menyatakan produk ini buatan usaha saya sendiri.",
+    "selfMadeRequired": "Wajib untuk produk dengan barcode sementara."
 }

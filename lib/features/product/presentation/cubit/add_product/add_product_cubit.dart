@@ -12,6 +12,7 @@ import '../../../data/models/location_model.dart';
 import '../../../data/models/product_model.dart';
 import '../../../domain/usecases/add_product_usecase.dart';
 import '../../../domain/usecases/submit_new_product_usecase.dart';
+import '../../../domain/umkm_permit.dart';
 
 part 'add_product_state.dart';
 
@@ -77,6 +78,9 @@ class AddProductCubit extends Cubit<AddProductState> {
           type: type,
           currentStep: AddProductStep.first,
           barcode: barcode,
+          permitType: '',
+          permitNumber: '',
+          selfMade: false,
         ));
 
         break;
@@ -157,6 +161,22 @@ class AddProductCubit extends Cubit<AddProductState> {
     emit(state.copyWith(
       weightUnit: unit,
     ));
+  }
+
+  // Legalitas produk UMKM
+  void setPermitType(String type) {
+    emit(state.copyWith(
+      permitType: type,
+      permitNumber: type == UmkmPermit.none ? '' : null,
+    ));
+  }
+
+  void setPermitNumber(String number) {
+    emit(state.copyWith(permitNumber: number));
+  }
+
+  void setSelfMade(bool value) {
+    emit(state.copyWith(selfMade: value));
   }
 
   void setLocation({
@@ -240,6 +260,11 @@ class AddProductCubit extends Cubit<AddProductState> {
 
           await submitNewProductUseCase(SubmitNewProductParams(
             product: product,
+            extra: UmkmPermit.submissionFields(
+              permitType: state.permitType,
+              permitNumber: state.permitNumber,
+              selfMade: state.selfMade,
+            ),
             frontImage: state.frontImage,
             backImage: state.backImage,
           ));

@@ -833,4 +833,34 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get emailReminderCaption => 'One summary email at 07:00 when items or documents reach a reminder point.';
+
+  @override
+  String get umkmLegalTitle => 'Product legality (MSME)';
+
+  @override
+  String get umkmLegalHint => 'Helps the admin verify MSME products. Fill in according to the packaging.';
+
+  @override
+  String get permitType => 'Distribution permit';
+
+  @override
+  String get selectPermitType => 'Select permit type';
+
+  @override
+  String get permitNone => 'None yet';
+
+  @override
+  String get permitOther => 'Other';
+
+  @override
+  String get permitNumber => 'Permit number';
+
+  @override
+  String get inputPermitNumber => 'e.g. P-IRT 2063201010123-26';
+
+  @override
+  String get selfMadeStatement => 'I declare this product is made by my own business.';
+
+  @override
+  String get selfMadeRequired => 'Required for products with a temporary barcode.';
 }

@@ -57,6 +57,7 @@ abstract class ProductRepository {
     required ProductModel product,
     required File? frontImage,
     required File? backImage,
+    Map<String, dynamic> extra = const {},
   });
   Future<List<ProductModel>> getSubmittedNewProducts({
     required int limit,
