@@ -43,6 +43,8 @@ enum RegionDetectResult { saved, permissionDenied, serviceOff, notFound, failed 
 
 class RegionService {
   static const _promptKey = 'region_prompt_shown';
+  static const _lastAutoKey = 'region_last_auto_ms';
+  static const _autoInterval = Duration(days: 7);
 
   DocumentReference<Map<String, dynamic>>? get _userDoc {
     final uid = FirebaseAuth.instance.currentUser?.uid;
@@ -110,6 +112,35 @@ class RegionService {
       return RegionDetectResult.saved;
     } catch (_) {
       return RegionDetectResult.failed;
+    }
+  }
+
+  /// Pembaruan diam-diam saat aplikasi dibuka: hanya bila izin lokasi SUDAH
+  /// diberikan, lokasi HP aktif, wilayah tidak diisi manual, dan pembaruan
+  /// terakhir lebih dari 7 hari lalu. Tidak pernah memunculkan dialog izin.
+  Future<void> autoRefresh() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final last = prefs.getInt(_lastAutoKey) ?? 0;
+      final now = DateTime.now().millisecondsSinceEpoch;
+      if (now - last < _autoInterval.inMilliseconds) return;
+
+      final permission = await Geolocator.checkPermission();
+      if (permission != LocationPermission.always &&
+          permission != LocationPermission.whileInUse) {
+        return;
+      }
+      if (!await Geolocator.isLocationServiceEnabled()) return;
+
+      final current = await load();
+      if (current.source == 'manual') return;
+
+      final result = await detectAndSave();
+      if (result == RegionDetectResult.saved) {
+        await prefs.setInt(_lastAutoKey, now);
+      }
+    } catch (_) {
+      // diam-diam: abaikan bila gagal, coba lagi saat aplikasi dibuka berikutnya
     }
   }
 

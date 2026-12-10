@@ -95,7 +95,12 @@ class _MainPageState extends State<MainPage> with WidgetsBindingObserver {
   /// Sekali saja: ajak pengguna mengisi wilayah (kecamatan) dari GPS.
   Future<void> _askRegionIfNeeded() async {
     final service = sl<RegionService>();
-    if (!mounted || !await service.shouldPrompt() || !mounted) return;
+    if (!await service.shouldPrompt()) {
+      // sudah pernah ditanya: perbarui otomatis bila izin lokasi ada
+      await service.autoRefresh();
+      return;
+    }
+    if (!mounted) return;
     await service.markPrompted();
     if (!mounted) return;
     final l = context.locale;
