@@ -2,7 +2,9 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/region/region_service.dart';
 import '../../../../core/security/device_session_service.dart';
+import '../../../../shared/extensions/context_parsing.dart';
 import '../../../../core/security/pin_service.dart';
 import '../../../../core/usecases/usecase.dart';
 import '../../../../core/utils/toast_info.dart';
@@ -84,7 +86,49 @@ class _MainPageState extends State<MainPage> with WidgetsBindingObserver {
       );
     }
 
-    WidgetsBinding.instance.addPostFrameCallback((_) => _showPinIfNeeded());
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      await _showPinIfNeeded();
+      await _askRegionIfNeeded();
+    });
+  }
+
+  /// Sekali saja: ajak pengguna mengisi wilayah (kecamatan) dari GPS.
+  Future<void> _askRegionIfNeeded() async {
+    final service = sl<RegionService>();
+    if (!mounted || !await service.shouldPrompt() || !mounted) return;
+    await service.markPrompted();
+    if (!mounted) return;
+    final l = context.locale;
+    final allow = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        icon: const Icon(Icons.place_outlined),
+        title: Text(l.regionPromptTitle),
+        content: Text(l.regionPromptBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: Text(l.later),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: Text(l.allow),
+          ),
+        ],
+      ),
+    );
+    if (allow == true) {
+      final result = await service.detectAndSave();
+      if (!mounted) return;
+      sl<ToastInfo>().showToast(
+        type: result == RegionDetectResult.saved
+            ? ToastType.success
+            : ToastType.warning,
+        message: result == RegionDetectResult.saved
+            ? l.regionSaved
+            : l.regionSetLater,
+      );
+    }
   }
 
   Future<void> _showPinIfNeeded() async {

@@ -872,4 +872,58 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get userGuideOpenFailed => 'Panduan tidak bisa dibuka.';
+
+  @override
+  String get region => 'Wilayah';
+
+  @override
+  String get regionCaption => 'Kecamatan Anda, hanya dipakai untuk statistik anonim per wilayah.';
+
+  @override
+  String get regionDetect => 'Deteksi otomatis (GPS)';
+
+  @override
+  String get regionManualTitle => 'Atau isi manual';
+
+  @override
+  String get regionDistrict => 'Kecamatan';
+
+  @override
+  String get regionCity => 'Kota / kabupaten';
+
+  @override
+  String get regionProvince => 'Provinsi';
+
+  @override
+  String get regionSaved => 'Wilayah tersimpan.';
+
+  @override
+  String get regionPermissionDenied => 'Izin lokasi ditolak. Izinkan di pengaturan aplikasi, atau isi manual.';
+
+  @override
+  String get regionServiceOff => 'Lokasi HP mati. Nyalakan, lalu coba lagi.';
+
+  @override
+  String get regionDetectFailed => 'Wilayah tidak terdeteksi. Silakan isi manual.';
+
+  @override
+  String get regionFillCityDistrict => 'Isi minimal kecamatan dan kota/kabupaten.';
+
+  @override
+  String get regionPrivacy => 'Hanya nama wilayah yang disimpan, bukan titik lokasi Anda.';
+
+  @override
+  String get regionPromptTitle => 'Isi wilayah Anda?';
+
+  @override
+  String get regionPromptBody => 'Never Expired memakai kecamatan Anda untuk statistik anonim per wilayah. Hanya nama wilayah yang disimpan, bukan titik lokasi Anda. Bisa diubah kapan saja di Settings > Wilayah.';
+
+  @override
+  String get regionSetLater => 'Wilayah belum terisi. Bisa diisi nanti di Settings > Wilayah.';
+
+  @override
+  String get later => 'Nanti';
+
+  @override
+  String get allow => 'Izinkan';
 }

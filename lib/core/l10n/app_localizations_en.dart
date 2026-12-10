@@ -869,4 +869,58 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get userGuideOpenFailed => 'Could not open the user guide.';
+
+  @override
+  String get region => 'Region';
+
+  @override
+  String get regionCaption => 'Your district, used only for anonymous statistics per area.';
+
+  @override
+  String get regionDetect => 'Detect automatically (GPS)';
+
+  @override
+  String get regionManualTitle => 'Or fill in manually';
+
+  @override
+  String get regionDistrict => 'District (kecamatan)';
+
+  @override
+  String get regionCity => 'City / regency';
+
+  @override
+  String get regionProvince => 'Province';
+
+  @override
+  String get regionSaved => 'Region saved.';
+
+  @override
+  String get regionPermissionDenied => 'Location permission denied. Allow it in app settings, or fill in manually.';
+
+  @override
+  String get regionServiceOff => 'Location is turned off. Turn it on, then try again.';
+
+  @override
+  String get regionDetectFailed => 'Could not detect your region. Fill it in manually.';
+
+  @override
+  String get regionFillCityDistrict => 'Fill in at least the district and city.';
+
+  @override
+  String get regionPrivacy => 'Only the area name is stored, never your exact location.';
+
+  @override
+  String get regionPromptTitle => 'Set your region?';
+
+  @override
+  String get regionPromptBody => 'Never Expired uses your district for anonymous statistics per area. Only the area name is stored, never your exact location. You can change it anytime in Settings > Region.';
+
+  @override
+  String get regionSetLater => 'Region not set. You can set it later in Settings > Region.';
+
+  @override
+  String get later => 'Later';
+
+  @override
+  String get allow => 'Allow';
 }

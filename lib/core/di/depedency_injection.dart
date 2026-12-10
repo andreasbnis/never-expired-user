@@ -17,6 +17,7 @@ import '../utils/directory_info.dart';
 import '../utils/image_compress_info.dart';
 import '../utils/local_picker_info.dart';
 import '../utils/open_app_info.dart';
+import '../region/region_service.dart';
 import '../utils/toast_info.dart';
 
 class CoreDI {
@@ -129,6 +130,9 @@ class CoreDI {
     sl.registerLazySingleton<PinService>(() {
       return PinService(sharedPreferences: sl());
     });
+
+    // wilayah pengguna (kecamatan) untuk rekap tren
+    sl.registerLazySingleton<RegionService>(() => RegionService());
 
     // open app info
     sl.registerLazySingleton<OpenAppInfo>(() {
