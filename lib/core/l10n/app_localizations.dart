@@ -530,6 +530,66 @@ abstract class AppLocalizations {
   /// **'Front and back photos are required'**
   String get photosRequired;
 
+  /// No description provided for @umkmLegalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Product legality (MSME)'**
+  String get umkmLegalTitle;
+
+  /// No description provided for @umkmLegalHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Helps the admin verify MSME products. Fill in according to the packaging.'**
+  String get umkmLegalHint;
+
+  /// No description provided for @permitType.
+  ///
+  /// In en, this message translates to:
+  /// **'Distribution permit'**
+  String get permitType;
+
+  /// No description provided for @selectPermitType.
+  ///
+  /// In en, this message translates to:
+  /// **'Select permit type'**
+  String get selectPermitType;
+
+  /// No description provided for @permitNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None yet'**
+  String get permitNone;
+
+  /// No description provided for @permitOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get permitOther;
+
+  /// No description provided for @permitNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Permit number'**
+  String get permitNumber;
+
+  /// No description provided for @inputPermitNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. P-IRT 2063201010123-26'**
+  String get inputPermitNumber;
+
+  /// No description provided for @selfMadeStatement.
+  ///
+  /// In en, this message translates to:
+  /// **'I declare this product is made by my own business.'**
+  String get selfMadeStatement;
+
+  /// No description provided for @selfMadeRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Required for products with a temporary barcode.'**
+  String get selfMadeRequired;
+
   /// No description provided for @emailReminder.
   ///
   /// In en, this message translates to:

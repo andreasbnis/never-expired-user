@@ -255,6 +255,7 @@ class ProductRepositoryImpl implements ProductRepository {
     required ProductModel product,
     required File? frontImage,
     required File? backImage,
+    Map<String, dynamic> extra = const {},
   }) async {
     if (await networkInfo.isConnected) {
       try {
@@ -262,6 +263,7 @@ class ProductRepositoryImpl implements ProductRepository {
           product: product,
           frontImage: frontImage,
           backImage: backImage,
+          extra: extra,
         );
       } catch (error) {
         throw ServerException(

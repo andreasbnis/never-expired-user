@@ -836,4 +836,34 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get emailReminderCaption => 'Satu email ringkasan jam 07.00 bila ada barang atau dokumen di titik pengingat.';
+
+  @override
+  String get umkmLegalTitle => 'Legalitas produk (UMKM)';
+
+  @override
+  String get umkmLegalHint => 'Membantu admin memeriksa produk UMKM. Isi sesuai yang tertera di kemasan.';
+
+  @override
+  String get permitType => 'Izin edar';
+
+  @override
+  String get selectPermitType => 'Pilih jenis izin';
+
+  @override
+  String get permitNone => 'Belum ada';
+
+  @override
+  String get permitOther => 'Lainnya';
+
+  @override
+  String get permitNumber => 'Nomor izin';
+
+  @override
+  String get inputPermitNumber => 'mis. P-IRT 2063201010123-26';
+
+  @override
+  String get selfMadeStatement => 'Saya menyatakan produk ini buatan usaha saya sendiri.';
+
+  @override
+  String get selfMadeRequired => 'Wajib untuk produk dengan barcode sementara.';
 }

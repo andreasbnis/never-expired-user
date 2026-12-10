@@ -64,6 +64,7 @@ abstract class ProductRemoteDataSource {
     required ProductModel product,
     required File? frontImage,
     required File? backImage,
+    Map<String, dynamic> extra = const {},
   });
   Future<List<ProductModel>> getSubmittedNewProducts({
     required int limit,
@@ -926,21 +927,26 @@ class ProductRemoteDataSourceImpl implements ProductRemoteDataSource {
     required ProductModel product,
     required File? frontImage,
     required File? backImage,
+    Map<String, dynamic> extra = const {},
   }) async {
     try {
       Logger.info('submitNewProduct product $product');
+      final space = sl<SpaceService>().current.value;
 
       final user = firebaseAuth.currentUser;
       final newProductsCollection =
           firebaseFirestore.collection('new_products');
 
       // submit new product
-      final resultSubmitProduct = await newProductsCollection.add(
-        product.newProductJson(
+      final resultSubmitProduct = await newProductsCollection.add({
+        ...product.newProductJson(
           creatorId: user?.uid, // for user who submit new product
           newSubmitStatus: 'pending', // add submit status
         ),
-      );
+        // ruang asal pengajuan: barang yang disetujui masuk ke ruang ini
+        'space': space.value,
+        if (space == AppSpace.umkm) ...extra,
+      });
       Logger.success(
           'submitNewProduct resultSubmitProduct $resultSubmitProduct');
 

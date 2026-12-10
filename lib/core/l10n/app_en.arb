@@ -307,5 +307,15 @@
     "moveAllItemsHere": "Move all items in this location to…",
     "movementMove": "Moved",
     "emailReminder": "Daily reminder email",
-    "emailReminderCaption": "One summary email at 07:00 when items or documents reach a reminder point."
+    "emailReminderCaption": "One summary email at 07:00 when items or documents reach a reminder point.",
+    "umkmLegalTitle": "Product legality (MSME)",
+    "umkmLegalHint": "Helps the admin verify MSME products. Fill in according to the packaging.",
+    "permitType": "Distribution permit",
+    "selectPermitType": "Select permit type",
+    "permitNone": "None yet",
+    "permitOther": "Other",
+    "permitNumber": "Permit number",
+    "inputPermitNumber": "e.g. P-IRT 2063201010123-26",
+    "selfMadeStatement": "I declare this product is made by my own business.",
+    "selfMadeRequired": "Required for products with a temporary barcode."
 }

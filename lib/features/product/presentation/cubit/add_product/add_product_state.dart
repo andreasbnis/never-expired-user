@@ -19,6 +19,9 @@ class AddProductState extends Equatable {
   final String purchasePrice;
   final LocationModel? location;
   final DateTime? expiryDate;
+  final String permitType;
+  final String permitNumber;
+  final bool selfMade;
 
   const AddProductState({
     required this.currentStep,
@@ -39,6 +42,9 @@ class AddProductState extends Equatable {
     required this.quantity,
     this.purchasePrice = '',
     this.expiryDate,
+    this.permitType = '',
+    this.permitNumber = '',
+    this.selfMade = false,
   });
 
   AddProductState copyWith({
@@ -58,6 +64,9 @@ class AddProductState extends Equatable {
     String? quantity,
     String? purchasePrice,
     DateTime? expiryDate,
+    String? permitType,
+    String? permitNumber,
+    bool? selfMade,
   }) {
     return AddProductState(
       currentStep: currentStep ?? this.currentStep,
@@ -78,6 +87,9 @@ class AddProductState extends Equatable {
       quantity: quantity ?? this.quantity,
       purchasePrice: purchasePrice ?? this.purchasePrice,
       expiryDate: expiryDate ?? this.expiryDate,
+      permitType: permitType ?? this.permitType,
+      permitNumber: permitNumber ?? this.permitNumber,
+      selfMade: selfMade ?? this.selfMade,
     );
   }
 
@@ -99,5 +111,8 @@ class AddProductState extends Equatable {
         quantity,
         purchasePrice,
         expiryDate,
+        permitType,
+        permitNumber,
+        selfMade,
       ];
 }

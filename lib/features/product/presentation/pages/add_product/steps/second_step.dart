@@ -8,7 +8,10 @@ import '../../../../../../shared/extensions/context_parsing.dart';
 import '../../../../../../shared/extensions/validator_parsing.dart';
 import '../../../../../../shared/widgets/dropdowns/string_dropdown_widget.dart';
 import '../../../../../../shared/widgets/forms/text_form_field_widget.dart';
+import '../../../../../../core/space/space_service.dart';
+import '../../../../../../service_locator.dart';
 import '../../../../data/models/category_model.dart';
+import '../../../../domain/umkm_permit.dart';
 import '../../../cubit/add_product/add_product_cubit.dart';
 import '../../../cubit/product_category/product_category_cubit.dart';
 
@@ -27,6 +30,7 @@ class _SecondStepWidgetState extends State<SecondStepWidget> {
   final productDescriptionController = TextEditingController();
   final weightPerUnitController = TextEditingController();
   final weightUnitController = TextEditingController();
+  final permitNumberController = TextEditingController();
 
   @override
   void initState() {
@@ -50,6 +54,7 @@ class _SecondStepWidgetState extends State<SecondStepWidget> {
     productDescriptionController.text = addProductState.productDescription;
     weightPerUnitController.text = addProductState.weightPerUnit;
     weightUnitController.text = addProductState.weightUnit;
+    permitNumberController.text = addProductState.permitNumber;
   }
 
   Future<void> _onGetCategories() async {
@@ -65,6 +70,7 @@ class _SecondStepWidgetState extends State<SecondStepWidget> {
     productDescriptionController.dispose();
     weightPerUnitController.dispose();
     weightUnitController.dispose();
+    permitNumberController.dispose();
   }
 
   @override
@@ -219,12 +225,114 @@ class _SecondStepWidgetState extends State<SecondStepWidget> {
                       ),
                     ],
                   ),
+                  if (state.type == AddProductType.submitNew &&
+                      sl<SpaceService>().current.value == AppSpace.umkm)
+                    _permitSection(context, state),
                 ],
               ),
             ),
           ),
         );
       },
+    );
+  }
+
+  Widget _permitSection(BuildContext context, AddProductState state) {
+    final l = context.locale;
+    final cubit = BlocProvider.of<AddProductCubit>(context);
+    final labels = {
+      UmkmPermit.none: l.permitNone,
+      UmkmPermit.pirt: 'P-IRT',
+      UmkmPermit.bpomMd: 'BPOM MD',
+      UmkmPermit.bpomMl: 'BPOM ML',
+      UmkmPermit.other: l.permitOther,
+    };
+    final selected = state.permitType.isEmpty ? null : state.permitType;
+    final needsNumber =
+        selected != null && selected != UmkmPermit.none;
+    final selfMadeRequired = UmkmPermit.isTempBarcode(state.barcode);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const SizedBox(height: 20),
+        const Divider(),
+        const SizedBox(height: 8),
+        Text(
+          l.umkmLegalTitle,
+          style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
+        ),
+        const SizedBox(height: 4),
+        Text(
+          l.umkmLegalHint,
+          style: const TextStyle(fontSize: 12, color: ColorConfig.textGrey3),
+        ),
+        const SizedBox(height: 10),
+        StringDropdownWidget(
+          title: l.permitType,
+          hintText: l.selectPermitType,
+          options: UmkmPermit.all.map((e) => labels[e]!).toList(),
+          selectedValue: selected == null ? null : labels[selected],
+          onChanged: (option) {
+            final type = labels.entries
+                .firstWhereOrNull((e) => e.value == option)
+                ?.key;
+            if (type == null) return;
+            if (type == UmkmPermit.none) permitNumberController.clear();
+            cubit.setPermitType(type);
+          },
+          validator: (_) {
+            if (state.permitType.isEmpty) return l.cannotBeEmpty;
+            return null;
+          },
+        ),
+        if (needsNumber) ...[
+          const SizedBox(height: 10),
+          TextFormFieldWidget(
+            controller: permitNumberController,
+            title: l.permitNumber,
+            hintText: l.inputPermitNumber,
+            validator: (_) {
+              return permitNumberController.cannotEmpty(context: context);
+            },
+            onChanged: cubit.setPermitNumber,
+          ),
+        ],
+        const SizedBox(height: 6),
+        FormField<bool>(
+          validator: (_) {
+            if (selfMadeRequired && !state.selfMade) {
+              return l.selfMadeRequired;
+            }
+            return null;
+          },
+          builder: (field) {
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                CheckboxListTile(
+                  contentPadding: EdgeInsets.zero,
+                  controlAffinity: ListTileControlAffinity.leading,
+                  value: state.selfMade,
+                  title: Text(
+                    l.selfMadeStatement,
+                    style: const TextStyle(fontSize: 13),
+                  ),
+                  onChanged: (value) {
+                    cubit.setSelfMade(value ?? false);
+                    field.didChange(value);
+                  },
+                ),
+                if (field.hasError)
+                  Text(
+                    field.errorText!,
+                    style: const TextStyle(color: Colors.red, fontSize: 12),
+                  ),
+              ],
+            );
+          },
+        ),
+      ],
     );
   }
 }
