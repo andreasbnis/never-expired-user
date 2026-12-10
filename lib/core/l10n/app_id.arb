@@ -337,5 +337,10 @@
     "regionPromptBody": "Never Expired memakai kecamatan Anda untuk statistik anonim per wilayah. Hanya nama wilayah yang disimpan, bukan titik lokasi Anda. Bisa diubah kapan saja di Settings > Wilayah.",
     "regionSetLater": "Wilayah belum terisi. Bisa diisi nanti di Settings > Wilayah.",
     "later": "Nanti",
-    "allow": "Izinkan"
+    "allow": "Izinkan",
+    "recallTitle": "PRODUK DITARIK (RECALL)",
+    "recallAdvice": "Jangan dikonsumsi, dipakai, atau dijual. Ikuti petunjuk produsen/BPOM.",
+    "recallSource": "Sumber",
+    "recallRecordAnyway": "Tetap catat",
+    "recallBannerText": "ditarik dari peredaran (RECALL) — ketuk untuk detail"
 }

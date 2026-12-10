@@ -29,6 +29,11 @@ class ProductEntity extends Equatable {
   // for user who submit new product
   final String? submitStatus;
 
+  // recall aktif: {id, reason, product_name, source_url} (diset server)
+  final Map<String, dynamic>? recall;
+
+  bool get isRecalled => recall != null;
+
   const ProductEntity({
     this.id,
     this.productId,
@@ -49,10 +54,12 @@ class ProductEntity extends Equatable {
     this.initialQuantity,
     this.purchasePrice,
     this.submitStatus,
+    this.recall,
   });
 
   @override
   List<Object?> get props => [
+        recall?['id'],
         id,
         productId,
         barcode,

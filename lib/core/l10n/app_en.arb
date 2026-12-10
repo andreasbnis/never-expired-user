@@ -337,5 +337,10 @@
     "regionPromptBody": "Never Expired uses your district for anonymous statistics per area. Only the area name is stored, never your exact location. You can change it anytime in Settings > Region.",
     "regionSetLater": "Region not set. You can set it later in Settings > Region.",
     "later": "Later",
-    "allow": "Allow"
+    "allow": "Allow",
+    "recallTitle": "PRODUCT RECALL",
+    "recallAdvice": "Do not consume, use, or sell this batch. Follow the instructions from the manufacturer/BPOM.",
+    "recallSource": "Source",
+    "recallRecordAnyway": "Record anyway",
+    "recallBannerText": "recalled (withdrawn from the market) — tap for details"
 }
