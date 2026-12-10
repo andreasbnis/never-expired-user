@@ -863,4 +863,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get selfMadeRequired => 'Required for products with a temporary barcode.';
+
+  @override
+  String get userGuide => 'User guide';
+
+  @override
+  String get userGuideOpenFailed => 'Could not open the user guide.';
 }

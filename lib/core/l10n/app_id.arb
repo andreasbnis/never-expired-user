@@ -317,5 +317,7 @@
     "permitNumber": "Nomor izin",
     "inputPermitNumber": "mis. P-IRT 2063201010123-26",
     "selfMadeStatement": "Saya menyatakan produk ini buatan usaha saya sendiri.",
-    "selfMadeRequired": "Wajib untuk produk dengan barcode sementara."
+    "selfMadeRequired": "Wajib untuk produk dengan barcode sementara.",
+    "userGuide": "Panduan pengguna",
+    "userGuideOpenFailed": "Panduan tidak bisa dibuka."
 }
