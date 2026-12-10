@@ -530,6 +530,12 @@ abstract class AppLocalizations {
   /// **'Front and back photos are required'**
   String get photosRequired;
 
+  /// No description provided for @userGuide.
+  ///
+  /// In en, this message translates to:
+  /// **'User guide'**
+  String get userGuide;
+
   /// No description provided for @umkmLegalTitle.
   ///
   /// In en, this message translates to:

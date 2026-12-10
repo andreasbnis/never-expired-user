@@ -317,5 +317,6 @@
     "permitNumber": "Permit number",
     "inputPermitNumber": "e.g. P-IRT 2063201010123-26",
     "selfMadeStatement": "I declare this product is made by my own business.",
-    "selfMadeRequired": "Required for products with a temporary barcode."
+    "selfMadeRequired": "Required for products with a temporary barcode.",
+    "userGuide": "User guide"
 }

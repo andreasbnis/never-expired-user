@@ -1,3 +1,4 @@
+import 'package:url_launcher/url_launcher.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -155,6 +156,12 @@ class _SettingsPageState extends State<SettingsPage> {
               ),
             ),
             SettingItemWidget(
+              iconData: Icons.menu_book_outlined,
+              label: context.locale.userGuide,
+              onTap: _onUserGuide,
+              isHideArrowIcon: true,
+            ),
+            SettingItemWidget(
               iconData: Icons.public,
               label: "Privacy Policy",
               onTap: _onPrivacyPolicy,
@@ -244,6 +251,22 @@ class _SettingsPageState extends State<SettingsPage> {
 
   void _onDisplays() {
     context.goNamed(RouteConfig.displaySettings.name);
+  }
+
+  /// Panduan pengguna (HTML + unduhan PDF) di Firebase Hosting.
+  static const _userGuideUrl = 'https://expiring-products.web.app/panduan/';
+
+  Future<void> _onUserGuide() async {
+    final opened = await launchUrl(
+      Uri.parse(_userGuideUrl),
+      mode: LaunchMode.externalApplication,
+    );
+    if (!opened && mounted) {
+      sl<ToastInfo>().showToast(
+        type: ToastType.error,
+        message: context.locale.failed,
+      );
+    }
   }
 
   void _onPrivacyPolicy() {

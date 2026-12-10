@@ -866,4 +866,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get selfMadeRequired => 'Wajib untuk produk dengan barcode sementara.';
+
+  @override
+  String get userGuide => 'Panduan pengguna';
 }
