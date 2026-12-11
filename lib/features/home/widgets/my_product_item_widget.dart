@@ -69,6 +69,14 @@ class _MyProductItemWidgetState extends State<MyProductItemWidget> {
                     Text.rich(
                       TextSpan(
                         children: [
+                          if (widget.product.isRecalled)
+                            const TextSpan(
+                              text: 'RECALL · ',
+                              style: TextStyle(
+                                fontWeight: FontWeight.w800,
+                                color: Color(0xFFB3261E),
+                              ),
+                            ),
                           if (widget.product.batchCode != null) ...[
                             TextSpan(
                               text: "${widget.product.batchCode} · ",

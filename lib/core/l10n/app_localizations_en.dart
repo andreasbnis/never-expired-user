@@ -923,4 +923,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get allow => 'Allow';
+
+  @override
+  String get recallTitle => 'PRODUCT RECALL';
+
+  @override
+  String get recallAdvice => 'Do not consume, use, or sell this batch. Follow the instructions from the manufacturer/BPOM.';
+
+  @override
+  String get recallSource => 'Source';
+
+  @override
+  String get recallRecordAnyway => 'Record anyway';
+
+  @override
+  String get recallBannerText => 'recalled (withdrawn from the market) — tap for details';
 }

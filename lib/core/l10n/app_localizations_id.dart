@@ -926,4 +926,19 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get allow => 'Izinkan';
+
+  @override
+  String get recallTitle => 'PRODUK DITARIK (RECALL)';
+
+  @override
+  String get recallAdvice => 'Jangan dikonsumsi, dipakai, atau dijual. Ikuti petunjuk produsen/BPOM.';
+
+  @override
+  String get recallSource => 'Sumber';
+
+  @override
+  String get recallRecordAnyway => 'Tetap catat';
+
+  @override
+  String get recallBannerText => 'ditarik dari peredaran (RECALL) — ketuk untuk detail';
 }

@@ -26,6 +26,7 @@ class ProductModel extends ProductEntity {
     super.initialQuantity,
     super.purchasePrice,
     super.submitStatus,
+    super.recall,
   });
 
   factory ProductModel.fromJson(
@@ -61,6 +62,9 @@ class ProductModel extends ProductEntity {
       initialQuantity: DynamicParsing(json['initial_quantity']).dynamicToDouble,
       purchasePrice: DynamicParsing(json['purchase_price']).dynamicToDouble,
       submitStatus: json['submit_status'],
+      recall: json['recall'] is Map
+          ? Map<String, dynamic>.from(json['recall'])
+          : null,
     );
   }
 
@@ -84,6 +88,7 @@ class ProductModel extends ProductEntity {
     double? initialQuantity,
     double? purchasePrice,
     String? submitStatus,
+    Map<String, dynamic>? recall,
   }) {
     return ProductModel(
       id: id ?? this.id,
@@ -105,6 +110,7 @@ class ProductModel extends ProductEntity {
       initialQuantity: initialQuantity ?? this.initialQuantity,
       purchasePrice: purchasePrice ?? this.purchasePrice,
       submitStatus: submitStatus ?? this.submitStatus,
+      recall: recall ?? this.recall,
     );
   }
 
@@ -131,6 +137,8 @@ class ProductModel extends ProductEntity {
       ).toJson(),
       'expiry_date': expiryDate,
       if (purchasePrice != null) 'purchase_price': purchasePrice,
+      // produk yang sedang di-recall: batch baru ikut ditandai
+      if (recall != null) 'recall': recall,
     };
   }
 

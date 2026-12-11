@@ -530,6 +530,36 @@ abstract class AppLocalizations {
   /// **'Front and back photos are required'**
   String get photosRequired;
 
+  /// No description provided for @recallBannerText.
+  ///
+  /// In en, this message translates to:
+  /// **'recalled (withdrawn from the market) — tap for details'**
+  String get recallBannerText;
+
+  /// No description provided for @recallTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'PRODUCT RECALL'**
+  String get recallTitle;
+
+  /// No description provided for @recallAdvice.
+  ///
+  /// In en, this message translates to:
+  /// **'Do not consume, use, or sell this batch. Follow the instructions from the manufacturer/BPOM.'**
+  String get recallAdvice;
+
+  /// No description provided for @recallSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Source'**
+  String get recallSource;
+
+  /// No description provided for @recallRecordAnyway.
+  ///
+  /// In en, this message translates to:
+  /// **'Record anyway'**
+  String get recallRecordAnyway;
+
   /// No description provided for @region.
   ///
   /// In en, this message translates to:

@@ -68,6 +68,42 @@ class _ProductDetailWidgetState extends State<ProductDetailWidget> {
           const SizedBox(
             height: 15,
           ),
+          if (_product.isRecalled)
+            Container(
+              width: double.infinity,
+              margin: const EdgeInsets.only(bottom: 12),
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: const Color(0xFFFDECEC),
+                borderRadius: BorderRadius.circular(10),
+                border: Border.all(color: const Color(0xFFB3261E)),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    context.locale.recallTitle,
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w800,
+                      color: Color(0xFFB3261E),
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    '${_product.recall?['reason'] ?? ''}\n'
+                    '${context.locale.recallAdvice}',
+                    style: const TextStyle(fontSize: 13),
+                  ),
+                  if ('${_product.recall?['source_url'] ?? ''}'.isNotEmpty)
+                    Text(
+                      '${context.locale.recallSource}: '
+                      '${_product.recall?['source_url']}',
+                      style: const TextStyle(
+                          fontSize: 12, color: Colors.blueGrey),
+                    ),
+                ],
+              ),
+            ),
           ProductItemDetailWidget(
             title: context.locale.barcodeNumber,
             value: _product.barcode,

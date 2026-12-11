@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../service_locator.dart';
+import '../../data/models/product_model.dart';
 import '../../../../shared/configs/route_config.dart';
 import '../../../../shared/configs/size_config.dart';
 import '../../../../shared/configs/text_style_config.dart';
@@ -93,7 +94,11 @@ class __BodyState extends State<_Body> {
 
             if (globalProduct != null) {
               // go to add product page
-              SchedulerBinding.instance.addPostFrameCallback((_) {
+              SchedulerBinding.instance.addPostFrameCallback((_) async {
+                if (globalProduct.isRecalled &&
+                    !await _confirmRecalled(globalProduct)) {
+                  return;
+                }
                 _onGoToPage(
                   route: RouteConfig.addProduct,
                   arguments: AddProductPageParams(
@@ -247,5 +252,32 @@ class __BodyState extends State<_Body> {
         ),
       },
     );
+  }
+
+  /// Peringatan saat barang yang di-scan sedang di-recall.
+  Future<bool> _confirmRecalled(ProductModel product) async {
+    final locale = context.locale;
+    final result = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        icon: const Icon(Icons.report, color: Color(0xFFB3261E)),
+        title: Text(locale.recallTitle),
+        content: Text(
+          '${product.name ?? ''}\n\n'
+          '${product.recall?['reason'] ?? ''}\n\n${locale.recallAdvice}',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(locale.cancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(locale.recallRecordAnyway),
+          ),
+        ],
+      ),
+    );
+    return result == true;
   }
 }

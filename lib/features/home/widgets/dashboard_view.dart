@@ -196,6 +196,8 @@ class _DashboardViewState extends State<DashboardView> {
         24,
       ),
       children: [
+        if (summary.batches.any((b) => b.isRecalled))
+          _recallBanner(summary.batches.where((b) => b.isRecalled).toList()),
         Row(
           children: [
             Expanded(
@@ -629,6 +631,12 @@ class _DashboardViewState extends State<DashboardView> {
       fg = _DashColors.muted;
     }
 
+    if (batch.isRecalled) {
+      tag = 'RECALL';
+      bg = const Color(0xFFB3261E);
+      fg = Colors.white;
+    }
+
     final quantity = batch.quantity ?? 0;
     final quantityText = quantity == quantity.roundToDouble()
         ? '${quantity.toInt()}'
@@ -824,6 +832,43 @@ class _DashboardViewState extends State<DashboardView> {
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  /// Peringatan recall di atas Ringkasan; ketuk untuk membuka batch pertama.
+  Widget _recallBanner(List<ProductModel> recalled) {
+    final locale = context.locale;
+    final names = recalled
+        .map((b) => b.name?.toCapitalizes() ?? '-')
+        .toSet()
+        .join(', ');
+    return InkWell(
+      onTap: () => _openDetails(recalled.first),
+      child: Container(
+        margin: const EdgeInsets.only(bottom: 12),
+        padding: const EdgeInsets.all(12),
+        decoration: BoxDecoration(
+          color: const Color(0xFFFDECEC),
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: const Color(0xFFB3261E)),
+        ),
+        child: Row(
+          children: [
+            const Icon(Icons.report, color: Color(0xFFB3261E)),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(
+                '${recalled.length} batch ${locale.recallBannerText}: $names',
+                style: const TextStyle(
+                  fontSize: 13,
+                  color: Color(0xFF7A1C1C),
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
