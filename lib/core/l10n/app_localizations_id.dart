@@ -907,7 +907,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get regionDetectFailed => 'Wilayah tidak terdeteksi. Silakan isi manual.';
 
   @override
-  String get regionFillCityDistrict => 'Isi minimal kecamatan dan kota/kabupaten.';
+  String get regionFillCityDistrict => 'Pilih provinsi, kota/kabupaten, dan kecamatan.';
 
   @override
   String get regionPrivacy => 'Hanya nama wilayah yang disimpan, bukan titik lokasi Anda.';

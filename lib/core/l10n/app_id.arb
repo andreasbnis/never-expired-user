@@ -331,7 +331,7 @@
     "regionPermissionDenied": "Izin lokasi ditolak. Izinkan di pengaturan aplikasi, atau isi manual.",
     "regionServiceOff": "Lokasi HP mati. Nyalakan, lalu coba lagi.",
     "regionDetectFailed": "Wilayah tidak terdeteksi. Silakan isi manual.",
-    "regionFillCityDistrict": "Isi minimal kecamatan dan kota/kabupaten.",
+    "regionFillCityDistrict": "Pilih provinsi, kota/kabupaten, dan kecamatan.",
     "regionPrivacy": "Hanya nama wilayah yang disimpan, bukan titik lokasi Anda.",
     "regionPromptTitle": "Isi wilayah Anda?",
     "regionPromptBody": "Never Expired memakai kecamatan Anda untuk statistik anonim per wilayah. Hanya nama wilayah yang disimpan, bukan titik lokasi Anda. Bisa diubah kapan saja di Settings > Wilayah.",

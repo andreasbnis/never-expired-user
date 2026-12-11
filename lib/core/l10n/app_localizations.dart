@@ -629,7 +629,7 @@ abstract class AppLocalizations {
   /// No description provided for @regionFillCityDistrict.
   ///
   /// In en, this message translates to:
-  /// **'Fill in at least the district and city.'**
+  /// **'Select province, city and district.'**
   String get regionFillCityDistrict;
 
   /// No description provided for @regionPrivacy.

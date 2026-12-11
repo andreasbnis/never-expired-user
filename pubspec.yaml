@@ -66,3 +66,4 @@ flutter:
     - assets/images/
     - assets/icons/
     - assets/illustrations/
+    - assets/data/wilayah.json
