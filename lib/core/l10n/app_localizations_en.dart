@@ -904,7 +904,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get regionDetectFailed => 'Could not detect your region. Fill it in manually.';
 
   @override
-  String get regionFillCityDistrict => 'Fill in at least the district and city.';
+  String get regionFillCityDistrict => 'Select province, city and district.';
 
   @override
   String get regionPrivacy => 'Only the area name is stored, never your exact location.';

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 
 import '../../core/region/region_service.dart';
+import '../../core/region/wilayah_repository.dart';
 import '../../core/utils/toast_info.dart';
 import '../../service_locator.dart';
 import '../../shared/configs/size_config.dart';
@@ -19,10 +20,10 @@ class RegionPage extends StatefulWidget {
 
 class _RegionPageState extends State<RegionPage> {
   final _service = sl<RegionService>();
-  final _province = TextEditingController();
-  final _city = TextEditingController();
-  final _district = TextEditingController();
   UserRegion? _region;
+  Wilayah? _province;
+  Wilayah? _city;
+  Wilayah? _district;
   bool _busy = false;
 
   @override
@@ -31,22 +32,23 @@ class _RegionPageState extends State<RegionPage> {
     _load();
   }
 
-  @override
-  void dispose() {
-    _province.dispose();
-    _city.dispose();
-    _district.dispose();
-    super.dispose();
-  }
-
   Future<void> _load() async {
     final region = await _service.load();
+    final repo = _service.wilayah;
+    final province = region.provinceCode.isEmpty
+        ? null
+        : await repo.byCode(region.provinceCode);
+    final city =
+        region.cityCode.isEmpty ? null : await repo.byCode(region.cityCode);
+    final district = region.districtCode.isEmpty
+        ? null
+        : await repo.byCode(region.districtCode);
     if (!mounted) return;
     setState(() {
       _region = region;
-      _province.text = region.province;
-      _city.text = region.city;
-      _district.text = region.district;
+      _province = province;
+      _city = city;
+      _district = district;
     });
   }
 
@@ -74,17 +76,14 @@ class _RegionPageState extends State<RegionPage> {
   }
 
   Future<void> _saveManual() async {
-    if (_city.text.trim().isEmpty || _district.text.trim().isEmpty) {
+    if (_province == null || _city == null || _district == null) {
       _toast(ToastType.warning, context.locale.regionFillCityDistrict);
       return;
     }
     setState(() => _busy = true);
-    await _service.save(UserRegion(
-      province: _province.text,
-      city: _city.text,
-      district: _district.text,
-      source: 'manual',
-    ));
+    await _service.save(
+      UserRegion.fromWilayah([_province!, _city!, _district!], 'manual'),
+    );
     if (!mounted) return;
     setState(() => _busy = false);
     _toast(ToastType.success, context.locale.regionSaved);
@@ -95,9 +94,39 @@ class _RegionPageState extends State<RegionPage> {
     sl<ToastInfo>().showToast(type: type, message: message);
   }
 
+  /// Daftar pilihan dengan kolom cari (bottom sheet).
+  Future<Wilayah?> _pick(String title, Future<List<Wilayah>> items) async {
+    final list = await items;
+    if (!mounted) return null;
+    return showModalBottomSheet<Wilayah>(
+      context: context,
+      isScrollControlled: true,
+      builder: (context) => _WilayahPicker(title: title, items: list),
+    );
+  }
+
+  Widget _selector({
+    required String label,
+    required Wilayah? value,
+    required VoidCallback? onTap,
+  }) {
+    return ListTile(
+      contentPadding: EdgeInsets.zero,
+      enabled: onTap != null,
+      title: Text(label, style: const TextStyle(fontSize: 12)),
+      subtitle: Text(
+        value?.name ?? '-',
+        style: const TextStyle(fontSize: 16, color: Colors.black87),
+      ),
+      trailing: const Icon(Icons.arrow_drop_down),
+      onTap: onTap,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = context.locale;
+    final repo = _service.wilayah;
 
     return Scaffold(
       appBar: AppBarWidget.defaultAppBar(context: context, title: l.region),
@@ -130,18 +159,45 @@ class _RegionPageState extends State<RegionPage> {
             l.regionManualTitle,
             style: const TextStyle(fontWeight: FontWeight.w600),
           ),
-          const SizedBox(height: 8),
-          TextField(
-            controller: _district,
-            decoration: InputDecoration(labelText: l.regionDistrict),
+          _selector(
+            label: l.regionProvince,
+            value: _province,
+            onTap: () async {
+              final picked = await _pick(l.regionProvince, repo.provinces());
+              if (picked == null) return;
+              setState(() {
+                _province = picked;
+                _city = null;
+                _district = null;
+              });
+            },
           ),
-          TextField(
-            controller: _city,
-            decoration: InputDecoration(labelText: l.regionCity),
+          _selector(
+            label: l.regionCity,
+            value: _city,
+            onTap: _province == null
+                ? null
+                : () async {
+                    final picked = await _pick(
+                        l.regionCity, repo.cities(_province!.code));
+                    if (picked == null) return;
+                    setState(() {
+                      _city = picked;
+                      _district = null;
+                    });
+                  },
           ),
-          TextField(
-            controller: _province,
-            decoration: InputDecoration(labelText: l.regionProvince),
+          _selector(
+            label: l.regionDistrict,
+            value: _district,
+            onTap: _city == null
+                ? null
+                : () async {
+                    final picked = await _pick(
+                        l.regionDistrict, repo.districts(_city!.code));
+                    if (picked == null) return;
+                    setState(() => _district = picked);
+                  },
           ),
           const SizedBox(height: 12),
           OutlinedButton(
@@ -154,6 +210,70 @@ class _RegionPageState extends State<RegionPage> {
             style: const TextStyle(fontSize: 12, color: Colors.grey),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _WilayahPicker extends StatefulWidget {
+  final String title;
+  final List<Wilayah> items;
+
+  const _WilayahPicker({required this.title, required this.items});
+
+  @override
+  State<_WilayahPicker> createState() => _WilayahPickerState();
+}
+
+class _WilayahPickerState extends State<_WilayahPicker> {
+  String _query = '';
+
+  @override
+  Widget build(BuildContext context) {
+    final q = _query.toLowerCase();
+    final items = widget.items
+        .where((w) => q.isEmpty || w.name.toLowerCase().contains(q))
+        .toList();
+    return SafeArea(
+      child: SizedBox(
+        height: MediaQuery.of(context).size.height * 0.8,
+        child: Padding(
+          padding: EdgeInsets.only(
+            left: 16,
+            right: 16,
+            top: 16,
+            bottom: MediaQuery.of(context).viewInsets.bottom,
+          ),
+          child: Column(
+            children: [
+              Text(
+                widget.title,
+                style:
+                    const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+              ),
+              const SizedBox(height: 8),
+              TextField(
+                autofocus: true,
+                decoration: const InputDecoration(
+                  prefixIcon: Icon(Icons.search),
+                  border: OutlineInputBorder(),
+                  isDense: true,
+                ),
+                onChanged: (v) => setState(() => _query = v),
+              ),
+              const SizedBox(height: 8),
+              Expanded(
+                child: ListView.builder(
+                  itemCount: items.length,
+                  itemBuilder: (context, i) => ListTile(
+                    title: Text(items[i].name),
+                    onTap: () => Navigator.pop(context, items[i]),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

@@ -331,7 +331,7 @@
     "regionPermissionDenied": "Location permission denied. Allow it in app settings, or fill in manually.",
     "regionServiceOff": "Location is turned off. Turn it on, then try again.",
     "regionDetectFailed": "Could not detect your region. Fill it in manually.",
-    "regionFillCityDistrict": "Fill in at least the district and city.",
+    "regionFillCityDistrict": "Select province, city and district.",
     "regionPrivacy": "Only the area name is stored, never your exact location.",
     "regionPromptTitle": "Set your region?",
     "regionPromptBody": "Never Expired uses your district for anonymous statistics per area. Only the area name is stored, never your exact location. You can change it anytime in Settings > Region.",
