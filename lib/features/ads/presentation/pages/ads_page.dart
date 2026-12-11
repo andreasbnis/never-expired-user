@@ -4,6 +4,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../shared/extensions/context_parsing.dart';
 import '../cubit/ads/ads_cubit.dart';
 import '../widgets/image_ads_widget.dart';
 
@@ -49,6 +50,31 @@ class _AdsPageState extends State<AdsPage> {
                   ImageAdsWidget(
                     url: imageUrl,
                     redirectUrl: redirectUrl,
+                  ),
+                  // label iklan wajib (kebijakan Google Play)
+                  Positioned(
+                    top: 5,
+                    left: 10,
+                    child: SafeArea(
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 4,
+                        ),
+                        decoration: BoxDecoration(
+                          color: Colors.black.withOpacity(0.55),
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: Text(
+                          context.locale.sponsored,
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                    ),
                   ),
                   Positioned(
                     top: 5,

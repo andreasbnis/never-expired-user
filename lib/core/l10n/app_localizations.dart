@@ -530,6 +530,12 @@ abstract class AppLocalizations {
   /// **'Front and back photos are required'**
   String get photosRequired;
 
+  /// No description provided for @sponsored.
+  ///
+  /// In en, this message translates to:
+  /// **'Sponsored'**
+  String get sponsored;
+
   /// No description provided for @recallBannerText.
   ///
   /// In en, this message translates to:

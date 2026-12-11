@@ -25,7 +25,7 @@ class AuthAppBarWidget extends StatelessWidget {
           width: 10,
         ),
         const Text(
-          'Expiring Products',
+          'Never Expired',
           style: TextStyleConfig.title4,
         ),
         if (context.isFirstRoute != true) ...[

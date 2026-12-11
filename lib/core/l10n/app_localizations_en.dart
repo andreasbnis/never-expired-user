@@ -938,4 +938,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get recallBannerText => 'recalled (withdrawn from the market) — tap for details';
+
+  @override
+  String get sponsored => 'Sponsored';
 }
