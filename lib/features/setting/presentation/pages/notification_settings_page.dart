@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../core/notifications/expiry_reminder_service.dart';
@@ -123,6 +124,8 @@ class _NotificationSettingsPageState extends State<NotificationSettingsPage> {
             onTap: _onPickTime,
           ),
           const Divider(),
+          // diagnostik: hanya di build debug
+          if (kDebugMode)
           ListTile(
             contentPadding: EdgeInsets.zero,
             title: Text(
@@ -135,7 +138,7 @@ class _NotificationSettingsPageState extends State<NotificationSettingsPage> {
             ),
             onTap: _refreshPending,
           ),
-          if (_service.lastError != null)
+          if (kDebugMode && _service.lastError != null)
             Padding(
               padding: const EdgeInsets.only(bottom: 8),
               child: Text(

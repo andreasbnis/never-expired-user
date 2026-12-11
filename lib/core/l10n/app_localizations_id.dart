@@ -941,4 +941,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get recallBannerText => 'ditarik dari peredaran (RECALL) — ketuk untuk detail';
+
+  @override
+  String get sponsored => 'Sponsor';
 }

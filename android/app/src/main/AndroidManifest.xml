@@ -18,7 +18,7 @@
         </intent>
     </queries>
     <application
-        android:label="Expiring Products"
+        android:label="Never Expired"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

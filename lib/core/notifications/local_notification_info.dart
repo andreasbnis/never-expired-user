@@ -8,7 +8,7 @@ import '../observers/logger.dart';
 const AndroidNotificationChannel channel = AndroidNotificationChannel(
   'custom_notification_channel_id',
   'Notification',
-  description: 'notifications from Expiring Products.',
+  description: 'Notifikasi dari Never Expired.',
   importance: Importance.high,
 );
 

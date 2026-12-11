@@ -342,5 +342,6 @@
     "recallAdvice": "Do not consume, use, or sell this batch. Follow the instructions from the manufacturer/BPOM.",
     "recallSource": "Source",
     "recallRecordAnyway": "Record anyway",
-    "recallBannerText": "recalled (withdrawn from the market) — tap for details"
+    "recallBannerText": "recalled (withdrawn from the market) — tap for details",
+    "sponsored": "Sponsored"
 }
