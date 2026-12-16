@@ -289,8 +289,14 @@ class _SettingsPageState extends State<SettingsPage> {
     }
   }
 
-  static const _privacyUrl = 'https://neverexpiredapp.web.app/privasi';
-  static const _termsUrl = 'https://neverexpiredapp.web.app/syarat';
+  bool get _isEnglish =>
+      Localizations.localeOf(context).languageCode == 'en';
+  String get _privacyUrl => _isEnglish
+      ? 'https://neverexpiredapp.com/en/privacy'
+      : 'https://neverexpiredapp.com/privasi';
+  String get _termsUrl => _isEnglish
+      ? 'https://neverexpiredapp.com/en/terms'
+      : 'https://neverexpiredapp.com/syarat';
 
   Future<void> _openWeb(String url) async {
     final opened = await launchUrl(
