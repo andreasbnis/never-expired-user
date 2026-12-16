@@ -38,8 +38,10 @@ class ProductModel extends ProductEntity {
       id: json['id'] ?? id,
       productId: json['product_id'] ?? productId,
       barcode: json['barcode'],
-      name: json['name'],
-      description: json['description'],
+      // display_name: nama persis seperti diketik (untuk tampilan);
+      // name: huruf kecil (untuk pencarian).
+      name: json['display_name'] ?? json['name'],
+      description: json['display_description'] ?? json['description'],
       frontImageUrl: json['front_image_url'],
       backImageUrl: json['back_image_url'],
       category: json['category'] == null
@@ -120,6 +122,8 @@ class ProductModel extends ProductEntity {
       'barcode': barcode,
       'name': name?.toLowerCase(),
       'description': description?.toLowerCase(),
+      'display_name': name?.trim(),
+      'display_description': description?.trim(),
       'front_image_url': frontImageUrl,
       'back_image_url': backImageUrl,
       'category': CategoryModel(
@@ -151,6 +155,8 @@ class ProductModel extends ProductEntity {
       'barcode': barcode,
       'name': name?.toLowerCase(),
       'description': description?.toLowerCase(),
+      'display_name': name?.trim(),
+      'display_description': description?.trim(),
       'front_image_url': frontImageUrl,
       'back_image_url': backImageUrl,
       'category': CategoryModel(

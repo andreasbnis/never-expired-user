@@ -343,5 +343,11 @@
     "recallSource": "Sumber",
     "recallRecordAnyway": "Tetap catat",
     "recallBannerText": "ditarik dari peredaran (RECALL) — ketuk untuk detail",
-    "sponsored": "Sponsor"
+    "sponsored": "Sponsor",
+    "deleteAccount": "Hapus akun",
+    "deleteAccountTitle": "Hapus akun Anda?",
+    "deleteAccountDesc": "Akun, seluruh barang, riwayat stok, dokumen, lokasi, dan notifikasi Anda akan dihapus permanen dan tidak bisa dikembalikan. Ketik HAPUS untuk mengonfirmasi.",
+    "deleteAccountDone": "Akun Anda telah dihapus",
+    "privacyPolicy": "Kebijakan Privasi",
+    "termsOfService": "Syarat & Ketentuan"
 }

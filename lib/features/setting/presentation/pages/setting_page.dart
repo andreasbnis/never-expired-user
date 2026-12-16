@@ -1,3 +1,4 @@
+import 'package:cloud_functions/cloud_functions.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -170,8 +171,20 @@ class _SettingsPageState extends State<SettingsPage> {
             ),
             SettingItemWidget(
               iconData: Icons.public,
-              label: "Privacy Policy",
-              onTap: _onPrivacyPolicy,
+              label: context.locale.privacyPolicy,
+              onTap: () => _openWeb(_privacyUrl),
+              isHideArrowIcon: true,
+            ),
+            SettingItemWidget(
+              iconData: Icons.description_outlined,
+              label: context.locale.termsOfService,
+              onTap: () => _openWeb(_termsUrl),
+              isHideArrowIcon: true,
+            ),
+            SettingItemWidget(
+              iconData: Icons.delete_forever_outlined,
+              label: context.locale.deleteAccount,
+              onTap: _onDeleteAccount,
               isHideArrowIcon: true,
             ),
           ],
@@ -276,7 +289,109 @@ class _SettingsPageState extends State<SettingsPage> {
     }
   }
 
-  void _onPrivacyPolicy() {
-    // TODO: go to privacy policy
+  static const _privacyUrl = 'https://neverexpiredapp.web.app/privasi';
+  static const _termsUrl = 'https://neverexpiredapp.web.app/syarat';
+
+  Future<void> _openWeb(String url) async {
+    final opened = await launchUrl(
+      Uri.parse(url),
+      mode: LaunchMode.externalApplication,
+    );
+    if (!opened && mounted) {
+      sl<ToastInfo>().showToast(
+        type: ToastType.error,
+        message: context.locale.userGuideOpenFailed,
+      );
+    }
+  }
+
+  /// Hapus akun permanen (wajib Google Play). Penghapusan dikerjakan
+  /// server (fungsi deleteMyAccount): data Firestore + akun login.
+  Future<void> _onDeleteAccount() async {
+    final controller = TextEditingController();
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(context.locale.deleteAccountTitle),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(context.locale.deleteAccountDesc),
+            const SizedBox(height: 12),
+            TextField(
+              controller: controller,
+              autofocus: true,
+              textCapitalization: TextCapitalization.characters,
+              decoration: const InputDecoration(
+                border: OutlineInputBorder(),
+                hintText: 'HAPUS',
+              ),
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: Text(context.locale.cancel),
+          ),
+          FilledButton(
+            style: FilledButton.styleFrom(backgroundColor: Colors.red),
+            onPressed: () {
+              final text = controller.text.trim().toUpperCase();
+              Navigator.of(dialogContext)
+                  .pop(text == 'HAPUS' || text == 'DELETE');
+            },
+            child: Text(context.locale.deleteAccount),
+          ),
+        ],
+      ),
+    );
+    controller.dispose();
+    if (confirmed != true || !mounted) return;
+
+    context.showFullScreenLoading();
+    try {
+      await FirebaseFunctions.instanceFor(region: 'us-central1')
+          .httpsCallable('deleteMyAccount')
+          .call();
+
+      sl<DeviceSessionService>().stopWatching();
+      await sl<PinService>().clear();
+      try {
+        await sl<SignOutUseCase>().call(NoParams());
+      } catch (_) {
+        // akun login sudah terhapus di server
+      }
+      if (!mounted) return;
+      sl<ToastInfo>().showToast(
+        type: ToastType.success,
+        message: context.locale.deleteAccountDone,
+      );
+      BlocProvider.of<ProfileCubit>(context).init();
+      BlocProvider.of<BottomNavigationCubit>(context).init();
+      BlocProvider.of<MyProductsCubit>(context).init();
+      BlocProvider.of<SubmittedNewProductsCubit>(context).init();
+      BlocProvider.of<NotificationsCubit>(context).init();
+      context.goNamed(RouteConfig.splash.name);
+    } on FirebaseFunctionsException catch (error) {
+      if (!mounted) return;
+      context.showDialog(
+        child: ErrorDialogWidget(
+          title: context.locale.failed(context.locale.deleteAccount),
+          description: error.message ?? error.code,
+        ),
+      );
+    } catch (error) {
+      if (!mounted) return;
+      context.showDialog(
+        child: ErrorDialogWidget(
+          title: context.locale.failed(context.locale.deleteAccount),
+          description: error.message,
+        ),
+      );
+    } finally {
+      if (mounted) context.hideFullScreenLoading;
+    }
   }
 }

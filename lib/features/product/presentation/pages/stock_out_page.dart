@@ -181,7 +181,7 @@ class _StockOutPageState extends State<StockOutPage> {
             padding: EdgeInsets.all(SizeConfig.horizontalPadding),
             children: [
               Text(
-                widget.product.name?.toCapitalizes() ?? '',
+                widget.product.name?.asDisplayName ?? '',
                 style: TextStyleConfig.title4,
               ),
               const SizedBox(height: 4),
