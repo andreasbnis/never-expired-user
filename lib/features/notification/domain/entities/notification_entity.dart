@@ -6,6 +6,7 @@ class NotificationEntity extends Equatable {
   final String? title;
   final String? body;
   final String? type;
+  final String? productName;
   final bool? isRead;
   final Timestamp? created;
 
@@ -14,6 +15,7 @@ class NotificationEntity extends Equatable {
     this.title,
     this.body,
     this.type,
+    this.productName,
     this.isRead,
     this.created,
   });
@@ -24,6 +26,7 @@ class NotificationEntity extends Equatable {
         title,
         body,
         type,
+        productName,
         isRead,
         created,
       ];

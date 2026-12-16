@@ -959,4 +959,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get termsOfService => 'Terms of Service';
+
+  @override
+  String get notifApprovedTitle => 'Product approved';
+
+  @override
+  String get notifApprovedPrefix => 'Your product';
+
+  @override
+  String get notifApprovedSuffix => 'has been approved and added to the catalog.';
 }
