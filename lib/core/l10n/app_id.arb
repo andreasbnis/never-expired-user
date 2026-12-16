@@ -349,5 +349,8 @@
     "deleteAccountDesc": "Akun, seluruh barang, riwayat stok, dokumen, lokasi, dan notifikasi Anda akan dihapus permanen dan tidak bisa dikembalikan. Ketik HAPUS untuk mengonfirmasi.",
     "deleteAccountDone": "Akun Anda telah dihapus",
     "privacyPolicy": "Kebijakan Privasi",
-    "termsOfService": "Syarat & Ketentuan"
+    "termsOfService": "Syarat & Ketentuan",
+    "notifApprovedTitle": "Produk disetujui",
+    "notifApprovedPrefix": "Produk",
+    "notifApprovedSuffix": "Anda telah disetujui dan masuk katalog."
 }

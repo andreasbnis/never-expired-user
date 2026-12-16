@@ -530,6 +530,24 @@ abstract class AppLocalizations {
   /// **'Front and back photos are required'**
   String get photosRequired;
 
+  /// No description provided for @notifApprovedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Product approved'**
+  String get notifApprovedTitle;
+
+  /// No description provided for @notifApprovedPrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'Your product'**
+  String get notifApprovedPrefix;
+
+  /// No description provided for @notifApprovedSuffix.
+  ///
+  /// In en, this message translates to:
+  /// **'has been approved and added to the catalog.'**
+  String get notifApprovedSuffix;
+
   /// No description provided for @deleteAccount.
   ///
   /// In en, this message translates to:

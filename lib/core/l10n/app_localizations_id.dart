@@ -962,4 +962,13 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get termsOfService => 'Syarat & Ketentuan';
+
+  @override
+  String get notifApprovedTitle => 'Produk disetujui';
+
+  @override
+  String get notifApprovedPrefix => 'Produk';
+
+  @override
+  String get notifApprovedSuffix => 'Anda telah disetujui dan masuk katalog.';
 }
