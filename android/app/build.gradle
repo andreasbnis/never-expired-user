@@ -31,7 +31,7 @@ android {
     }
 
     defaultConfig {
-        applicationId "com.expiringproducts.app"
+        applicationId "com.neverexpiredapp.app"
         minSdkVersion flutter.minSdkVersion
         targetSdkVersion flutter.targetSdkVersion
         versionCode flutter.versionCode

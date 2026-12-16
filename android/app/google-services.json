@@ -7,9 +7,47 @@
   "client": [
     {
       "client_info": {
+        "mobilesdk_app_id": "1:640994409691:android:9a19e7306b7cc7f36160fe",
+        "android_client_info": {
+          "package_name": "com.expiringproducts.admin.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDJZDg0xyZnPxYvzt2wNCUntvUS-xZCyFc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
         "mobilesdk_app_id": "1:640994409691:android:44e32ae8651c39006160fe",
         "android_client_info": {
           "package_name": "com.expiringproducts.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDJZDg0xyZnPxYvzt2wNCUntvUS-xZCyFc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:640994409691:android:31278e34b3e343866160fe",
+        "android_client_info": {
+          "package_name": "com.neverexpiredapp.app"
         }
       },
       "oauth_client": [],
