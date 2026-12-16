@@ -941,4 +941,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sponsored => 'Sponsored';
+
+  @override
+  String get deleteAccount => 'Delete account';
+
+  @override
+  String get deleteAccountTitle => 'Delete your account?';
+
+  @override
+  String get deleteAccountDesc => 'Your account, all items, stock history, documents, locations and notifications will be permanently deleted. This cannot be undone. Type HAPUS to confirm.';
+
+  @override
+  String get deleteAccountDone => 'Your account has been deleted';
+
+  @override
+  String get privacyPolicy => 'Privacy Policy';
+
+  @override
+  String get termsOfService => 'Terms of Service';
 }

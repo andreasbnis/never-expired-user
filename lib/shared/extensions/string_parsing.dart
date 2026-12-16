@@ -47,6 +47,23 @@ extension StringParsing on String {
     return "${this[0].toUpperCase()}${substring(1).toLowerCase()}";
   }
 
+
+  /// Nama produk untuk tampilan: bila sudah memuat huruf besar
+  /// (display_name dari admin) dipakai apa adanya; bila semua huruf kecil
+  /// (data lama), huruf depan tiap kata dibesarkan.
+  String get asDisplayName {
+    final t = trim();
+    if (t.isEmpty || t != t.toLowerCase()) return t;
+    return toCapitalizes().trim();
+  }
+
+  /// Seperti [asDisplayName] untuk deskripsi (huruf depan kalimat saja).
+  String get asDisplayText {
+    final t = trim();
+    if (t.isEmpty || t != t.toLowerCase()) return t;
+    return t.toCapitalize();
+  }
+
   String toCapitalizes() {
     if (length < 2) return toUpperCase();
     if (split(' ').length < 2) return toCapitalize();

@@ -50,7 +50,7 @@ class _ProductDetailWidgetState extends State<ProductDetailWidget> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            _product.name?.toCapitalizes() ?? "",
+            _product.name?.asDisplayName ?? "",
             style: TextStyleConfig.title4,
           ),
           if (_product.description != null &&
@@ -59,7 +59,7 @@ class _ProductDetailWidgetState extends State<ProductDetailWidget> {
               height: 5,
             ),
             Text(
-              _product.description?.toCapitalize() ?? "",
+              _product.description?.asDisplayText ?? "",
               style: TextStyleConfig.description4.copyWith(
                 color: ColorConfig.black3,
               ),

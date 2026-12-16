@@ -343,5 +343,11 @@
     "recallSource": "Source",
     "recallRecordAnyway": "Record anyway",
     "recallBannerText": "recalled (withdrawn from the market) — tap for details",
-    "sponsored": "Sponsored"
+    "sponsored": "Sponsored",
+    "deleteAccount": "Delete account",
+    "deleteAccountTitle": "Delete your account?",
+    "deleteAccountDesc": "Your account, all items, stock history, documents, locations and notifications will be permanently deleted. This cannot be undone. Type HAPUS to confirm.",
+    "deleteAccountDone": "Your account has been deleted",
+    "privacyPolicy": "Privacy Policy",
+    "termsOfService": "Terms of Service"
 }

@@ -49,7 +49,7 @@ class NewProductWidget extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      product.name?.toCapitalizes() ?? "",
+                      product.name?.asDisplayName ?? "",
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyleConfig.title3.copyWith(

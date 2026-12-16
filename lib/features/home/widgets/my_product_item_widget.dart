@@ -56,7 +56,7 @@ class _MyProductItemWidgetState extends State<MyProductItemWidget> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      widget.product.name?.toCapitalizes() ?? "",
+                      widget.product.name?.asDisplayName ?? "",
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyleConfig.title3.copyWith(

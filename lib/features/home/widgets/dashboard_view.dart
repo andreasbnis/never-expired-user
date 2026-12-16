@@ -663,7 +663,7 @@ class _DashboardViewState extends State<DashboardView> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    batch.name?.toCapitalizes() ?? '',
+                    batch.name?.asDisplayName ?? '',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
@@ -788,7 +788,7 @@ class _DashboardViewState extends State<DashboardView> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  '$typeLabel · ${movement.name?.toCapitalizes() ?? ''} (${movement.batchCode ?? '-'})',
+                  '$typeLabel · ${movement.name?.asDisplayName ?? ''} (${movement.batchCode ?? '-'})',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
@@ -840,7 +840,7 @@ class _DashboardViewState extends State<DashboardView> {
   Widget _recallBanner(List<ProductModel> recalled) {
     final locale = context.locale;
     final names = recalled
-        .map((b) => b.name?.toCapitalizes() ?? '-')
+        .map((b) => b.name?.asDisplayName ?? '-')
         .toSet()
         .join(', ');
     return InkWell(
@@ -921,7 +921,7 @@ class _DashboardViewState extends State<DashboardView> {
                           imageUrl:
                               product.frontImageUrl ?? product.backImageUrl,
                         ),
-                        title: Text(product.name?.toCapitalizes() ?? ''),
+                        title: Text(product.name?.asDisplayName ?? ''),
                         subtitle: Text(product.barcode ?? ''),
                         onTap: () => Navigator.of(context).pop(product),
                       );

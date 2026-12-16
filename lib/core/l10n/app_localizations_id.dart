@@ -944,4 +944,22 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get sponsored => 'Sponsor';
+
+  @override
+  String get deleteAccount => 'Hapus akun';
+
+  @override
+  String get deleteAccountTitle => 'Hapus akun Anda?';
+
+  @override
+  String get deleteAccountDesc => 'Akun, seluruh barang, riwayat stok, dokumen, lokasi, dan notifikasi Anda akan dihapus permanen dan tidak bisa dikembalikan. Ketik HAPUS untuk mengonfirmasi.';
+
+  @override
+  String get deleteAccountDone => 'Akun Anda telah dihapus';
+
+  @override
+  String get privacyPolicy => 'Kebijakan Privasi';
+
+  @override
+  String get termsOfService => 'Syarat & Ketentuan';
 }
