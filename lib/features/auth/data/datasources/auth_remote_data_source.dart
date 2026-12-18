@@ -77,9 +77,10 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       // pemisahan kewenangan: akun admin/super admin hanya untuk
       // panel admin web, tidak boleh dipakai di aplikasi pengguna.
       if (userRoles['admin'] == true || userRoles['super_admin'] == true) {
+        // sesi lama akun admin: keluarkan tanpa galat, ke halaman awal
         await signOut();
 
-        throw Exception(ErrorCode.adminAccount);
+        return false;
       }
 
       // check user role
