@@ -971,4 +971,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get notifApprovedSuffix => 'Anda telah disetujui dan masuk katalog.';
+
+  @override
+  String get adminAccountBlocked => 'Akun admin hanya dapat dipakai di panel admin web. Silakan daftar dengan email lain untuk memakai aplikasi.';
 }

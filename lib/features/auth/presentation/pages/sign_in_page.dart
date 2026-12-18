@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/errors/error_code.dart';
 import '../../../../service_locator.dart';
 import '../../../../shared/configs/color_config.dart';
 import '../../../../shared/configs/route_config.dart';
@@ -210,7 +211,9 @@ class _SignInPageState extends State<SignInPage> {
       context.showDialog(
         child: ErrorDialogWidget(
           title: context.locale.signInError,
-          description: error.message,
+          description: error.message == ErrorCode.adminAccount
+              ? context.locale.adminAccountBlocked
+              : error.message,
           onClose: () {
             Navigator.of(context).pop();
           },

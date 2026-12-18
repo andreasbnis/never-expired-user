@@ -968,4 +968,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notifApprovedSuffix => 'has been approved and added to the catalog.';
+
+  @override
+  String get adminAccountBlocked => 'Admin accounts can only be used in the web admin panel. Please register a different email to use the app.';
 }
