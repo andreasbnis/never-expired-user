@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../service_locator.dart';
 import '../../../../shared/configs/color_config.dart';
@@ -178,7 +179,7 @@ class _SignUpPageState extends State<SignUpPage> {
                                             "${context.locale.youAgreeToThe} ",
                                       ),
                                       TextSpan(
-                                        text: "Privacy Policy.",
+                                        text: "${context.locale.privacyPolicy}.",
                                         style: TextStyleConfig.link.copyWith(
                                           color: ColorConfig.blue,
                                           decorationColor: ColorConfig.blue,
@@ -218,8 +219,15 @@ class _SignUpPageState extends State<SignUpPage> {
     );
   }
 
-  void _onPrivacyPolicy() {
-    context.goNamed(RouteConfig.privacyPolicySignUp.name);
+  /// Persetujuan saat mendaftar: buka Kebijakan Privasi resmi di situs.
+  Future<void> _onPrivacyPolicy() async {
+    final english = Localizations.localeOf(context).languageCode == 'en';
+    await launchUrl(
+      Uri.parse(english
+          ? 'https://neverexpiredapp.com/en/privacy'
+          : 'https://neverexpiredapp.com/privasi'),
+      mode: LaunchMode.externalApplication,
+    );
   }
 
   Future<void> _onSignUp() async {

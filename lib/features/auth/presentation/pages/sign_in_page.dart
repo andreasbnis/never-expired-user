@@ -150,20 +150,6 @@ class _SignInPageState extends State<SignInPage> {
                               ),
                             ),
                             const SizedBox(
-                              height: 20,
-                            ),
-                            InkWell(
-                              onTap: _onPrivacyPolicy,
-                              child: Text(
-                                "Privacy Policy",
-                                style: TextStyleConfig.link.copyWith(
-                                  color: ColorConfig.textGrey1,
-                                  decorationColor: ColorConfig.textGrey1,
-                                  fontSize: 12,
-                                ),
-                              ),
-                            ),
-                            const SizedBox(
                               height: 26,
                             ),
                           ],
@@ -180,9 +166,6 @@ class _SignInPageState extends State<SignInPage> {
     );
   }
 
-  void _onPrivacyPolicy() {
-    context.goNamed(RouteConfig.privacyPolicySignIn.name);
-  }
 
   Future<void> _onSignIn() async {
     try {

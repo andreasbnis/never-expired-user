@@ -103,20 +103,6 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
                               onTap: _onResetPassword,
                             ),
                             const SizedBox(
-                              height: 15,
-                            ),
-                            InkWell(
-                              onTap: _onPrivacyPolicy,
-                              child: Text(
-                                "Privacy Policy",
-                                style: TextStyleConfig.link.copyWith(
-                                  color: ColorConfig.textGrey1,
-                                  decorationColor: ColorConfig.textGrey1,
-                                  fontSize: 12,
-                                ),
-                              ),
-                            ),
-                            const SizedBox(
                               height: 26,
                             ),
                           ],
@@ -133,9 +119,6 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
     );
   }
 
-  void _onPrivacyPolicy() {
-    context.goNamed(RouteConfig.privacyPolicySignIn.name);
-  }
 
   Future<void> _onResetPassword() async {
     try {
