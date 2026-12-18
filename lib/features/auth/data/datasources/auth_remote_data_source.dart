@@ -1,3 +1,4 @@
+import '../../../../core/errors/error_code.dart';
 import '../../../../core/security/device_session_service.dart';
 import '../../../../service_locator.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -71,6 +72,14 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
         await signOut();
 
         throw Exception('User not authorized');
+      }
+
+      // pemisahan kewenangan: akun admin/super admin hanya untuk
+      // panel admin web, tidak boleh dipakai di aplikasi pengguna.
+      if (userRoles['admin'] == true || userRoles['super_admin'] == true) {
+        await signOut();
+
+        throw Exception(ErrorCode.adminAccount);
       }
 
       // check user role
@@ -203,6 +212,14 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
         await signOut();
 
         throw Exception('User not authorized');
+      }
+
+      // pemisahan kewenangan: akun admin/super admin hanya untuk
+      // panel admin web, tidak boleh dipakai di aplikasi pengguna.
+      if (userRoles['admin'] == true || userRoles['super_admin'] == true) {
+        await signOut();
+
+        throw Exception(ErrorCode.adminAccount);
       }
 
       // check user role

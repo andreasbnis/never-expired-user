@@ -352,5 +352,6 @@
     "termsOfService": "Syarat & Ketentuan",
     "notifApprovedTitle": "Produk disetujui",
     "notifApprovedPrefix": "Produk",
-    "notifApprovedSuffix": "Anda telah disetujui dan masuk katalog."
+    "notifApprovedSuffix": "Anda telah disetujui dan masuk katalog.",
+    "adminAccountBlocked": "Akun admin hanya dapat dipakai di panel admin web. Silakan daftar dengan email lain untuk memakai aplikasi."
 }

@@ -530,6 +530,12 @@ abstract class AppLocalizations {
   /// **'Front and back photos are required'**
   String get photosRequired;
 
+  /// No description provided for @adminAccountBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin accounts can only be used in the web admin panel. Please register a different email to use the app.'**
+  String get adminAccountBlocked;
+
   /// No description provided for @notifApprovedTitle.
   ///
   /// In en, this message translates to:
