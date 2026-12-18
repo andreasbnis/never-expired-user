@@ -240,8 +240,14 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
         throw Exception('Email not verified');
       }
 
-      // save fcm token
-      final fcmToken = await firebaseMessagingInfo.getToken();
+      // save fcm token (gagal ambil token tidak boleh menggagalkan login;
+      // token diperbarui lagi saat aplikasi dibuka berikutnya)
+      String? fcmToken;
+      try {
+        fcmToken = await firebaseMessagingInfo.getToken();
+      } catch (error) {
+        Logger.error('signIn getToken error: $error');
+      }
       await userDocument.update({
         'fcm_token': fcmToken,
         // login terbaru menjadi satu-satunya perangkat aktif
@@ -281,8 +287,13 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
     try {
       Logger.info("signOut");
 
-      // delete fcm token
-      await firebaseMessagingInfo.deleteToken();
+      // delete fcm token (boleh gagal, mis. layanan Google Play sedang
+      // tidak tersedia; keluar dari akun harus tetap terjadi)
+      try {
+        await firebaseMessagingInfo.deleteToken();
+      } catch (error) {
+        Logger.error('signOut deleteToken error: $error');
+      }
 
       // sign out
       await firebaseAuth.signOut();
