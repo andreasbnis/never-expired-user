@@ -1,5 +1,6 @@
 import 'package:expiring_products_user/features/product/presentation/cubit/product_locations/product_locations_cubit.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/utils/toast_info.dart';
@@ -112,6 +113,11 @@ class __BodyState extends State<_Body> {
                             TextFormFieldWidget(
                               controller: _locationNameTextController,
                               hintText: context.locale.inputLocation,
+                              // Nama lokasi maksimal 20 karakter (termasuk
+                              // spasi dan tanda baca).
+                              inputFormatters: [
+                                LengthLimitingTextInputFormatter(20),
+                              ],
                               validator: (val) {
                                 return _locationNameTextController.cannotEmpty(
                                   context: context,
@@ -121,6 +127,19 @@ class __BodyState extends State<_Body> {
                                 // reload
                                 setState(() {});
                               },
+                            ),
+                            Align(
+                              alignment: Alignment.centerRight,
+                              child: Padding(
+                                padding: const EdgeInsets.only(top: 4),
+                                child: Text(
+                                  '${_locationNameTextController.text.characters.length}/20',
+                                  style: const TextStyle(
+                                    fontSize: 12,
+                                    color: Colors.grey,
+                                  ),
+                                ),
+                              ),
                             ),
                           ],
                         ),
