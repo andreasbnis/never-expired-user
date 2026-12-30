@@ -53,8 +53,10 @@ Future<void> init() async {
   await di.init();
 
   if (!kDebugMode) {
-    // init firebase crashlytics
-    await sl<FirebaseCrashlyticsCore>().init();
+    // init firebase crashlytics: gagal pun aplikasi tetap dibuka
+    try {
+      await sl<FirebaseCrashlyticsCore>().init();
+    } catch (_) {}
   }
 }
 
